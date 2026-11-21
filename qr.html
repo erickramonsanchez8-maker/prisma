@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR oficial | PRISMA Experience</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#102943;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}.sheet{width:min(760px,100%);background:#fff;border:1px solid #dce6ef;border-radius:18px;padding:48px;text-align:center;box-shadow:0 20px 60px #10294312}.brand{font-size:28px;font-weight:800;letter-spacing:5px;color:#0b2340}.tag{font-size:10px;letter-spacing:2px;color:#60758b;margin-top:7px}.mark{width:64px;height:64px;margin:0 auto 10px}.qr{display:inline-grid;place-items:center;padding:16px;background:#fff;border:1px solid #e3eaf1;border-radius:14px;margin:30px auto 18px;min-width:300px;min-height:300px}.qr img{display:block;max-width:100%}.hint{font-size:14px;color:#60758b;line-height:1.6}.url{font-size:12px;color:#0b5cad;overflow-wrap:anywhere;margin:18px 0}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}button{border:0;border-radius:7px;padding:13px 19px;background:#0b2340;color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#edf3f8;color:#0b2340}.foot{font-size:11px;color:#91a0ae;margin-top:30px}
+@media print{body{background:#fff;padding:0}.sheet{box-shadow:none;border:0;border-radius:0;width:100%;padding:20mm}.actions{display:none}.foot{color:#555}}
+</style></head><body><main class="sheet">
+<svg class="mark" viewBox="180 80 306 266" aria-hidden="true"><polygon points="332,86 365,149 331,207 297,150" fill="#0b5cad"/><polygon points="296,153 329,211 291,277 225,277" fill="#1e90ff"/><polygon points="368,153 437,277 374,277 337,213" fill="#f5a623"/><polygon points="292,280 257,341 187,341 222,280" fill="#38b6ff"/><polygon points="331,215 261,341 402,341 350,246" fill="#12a8c9"/><polygon points="373,280 441,280 476,341 407,341" fill="#ffcb47"/></svg>
+<div class="brand">PRISMA</div><div class="tag">MARKETING · FINANZAS · SUSTENTABILIDAD</div>
+<div class="qr" id="qr">Generando código QR…</div>
+<h1>Escanea y conoce PRISMA</h1><p class="hint">Descubre nuestro enfoque, conoce PRISMA Diagnóstico<br>y explora la demostración de PRISMA Lab.</p>
+<div class="url" id="target"></div><div class="actions"><button onclick="window.print()">Imprimir QR</button><button class="secondary" onclick="copyUrl()">Copiar enlace</button></div>
+<div class="foot">PRISMA · Mira tu negocio desde otro ángulo.</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const target='https://erickramonsanchez8-maker.github.io/prisma/';
+document.getElementById('target').textContent=target;
+const box=document.getElementById('qr');
+if(window.QRCode){box.innerHTML='';new QRCode(box,{text:target,width:270,height:270,colorDark:'#0b2340',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
+else{box.textContent='No se pudo cargar el generador. Verifica tu conexión e inténtalo de nuevo.';}
+function copyUrl(){navigator.clipboard?.writeText(target).then(()=>alert('Enlace copiado')).catch(()=>alert(target));}
+</script></body></html>
