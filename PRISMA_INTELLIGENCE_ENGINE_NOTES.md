@@ -43,7 +43,7 @@ Cada conexión se clasifica como una de las siguientes:
 - Asociación operativa.
 - Dependencia modelada.
 
-El valor numérico heredado del peso de una arista se presenta como **relevancia modelada**, no como confianza, probabilidad, correlación o evidencia causal. El panel muestra método, evidencia declarada, dirección descrita y limitaciones.
+El valor numérico heredado del peso de una arista se presenta como **relevancia modelada**, no como confianza, probabilidad, correlación o evidencia causal. El panel muestra método, evidencia declarada, dirección descrita y limitaciones. El mapa incluye filtro por tipo de relación y navegación clicable de variables entrantes (posibles antecedentes dentro del modelo) y salientes (variables relacionadas aguas abajo).
 
 ## Diagnóstico, riesgos y recomendaciones
 
@@ -66,7 +66,7 @@ Controles disponibles y límites:
 | Cambio de costo de insumos | -20% | +30% |
 | Cambio de caja | -50% | +50% |
 
-Los escenarios recalculan indicadores, nodos del mapa, riesgo y recomendaciones. Son análisis de sensibilidad; no pronósticos garantizados.
+Los escenarios recalculan indicadores, nodos del mapa, riesgo y recomendaciones. Los seis controles cubren precio, publicidad, energía, demanda, costo de insumos y caja disponible. Son análisis de sensibilidad; no pronósticos garantizados.
 
 ## Validaciones ejecutadas en esta iteración
 
@@ -76,6 +76,8 @@ Los escenarios recalculan indicadores, nodos del mapa, riesgo y recomendaciones.
 - Se verificaron 44 relaciones y todos sus extremos corresponden a nodos existentes.
 - Las ponderaciones del índice de riesgo suman 1.00.
 - Se verificó la presencia de los seis controles de simulación y sus límites.
+- Se verificó el filtro semántico de relaciones y la navegación de entradas/salidas desde cada nodo.
+- Se verificó la integración de recomendaciones y la fórmula de prioridad (impacto relativo, urgencia, viabilidad y costo cualitativo).
 - Se verificó que permanecen las funciones de renderizado del mapa y de la secuencia cinematográfica.
 
 Estas verificaciones son estáticas y estructurales. No equivalen a una prueba de navegador real ni sustituyen pruebas con archivos de clientes reales.
@@ -90,9 +92,9 @@ Estas verificaciones son estáticas y estructurales. No equivalen a una prueba d
 
 ## Siguientes fases
 
-- **Fase 2:** ampliar el modelo tipado de variables, filtros semánticos, navegación entrante/saliente y trazabilidad de nodos.
-- **Fase 3:** calibrar umbrales, formalizar oportunidades y mejorar la priorización con datos reales.
-- **Fase 4:** añadir comparación persistente de escenarios, sensibilidad por variable y pruebas de propagación.
+- **Fase 2 (primera entrega):** taxonomía de relaciones, filtro semántico, navegación entrante/saliente y trazabilidad ampliada de nodos. Pendiente enriquecer el esquema de metadatos de todas las variables.
+- **Fase 3 (primera entrega):** recomendaciones por reglas, con prioridad explicable y desglose de impacto, costo, urgencia, viabilidad, dependencias y efectos secundarios. Pendiente calibrar umbrales y contrastar acciones con datos reales.
+- **Fase 4 (primera entrega):** seis palancas what-if y propagación al mapa, riesgos y recomendaciones. Pendiente guardar/comparar escenarios y añadir pruebas de sensibilidad sistemáticas.
 - **Fase 5:** separar el motor en módulos versionados, añadir pruebas automatizadas y preparar el esquema multiempresa.
 
 ## Elementos preservados
