@@ -622,6 +622,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @media(max-width:900px){.simulator-grid{grid-template-columns:1fr}.simulator-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.simulator-control-actions{grid-column:1/-1}.simulator-toolbar{align-items:flex-start;flex-direction:column}.simulator-presets{justify-content:flex-start}.simulator-presets>span{text-align:left}}
 @media(max-width:620px){.simulator-controls{grid-template-columns:1fr}.simulator-toolbar{padding:16px}.sim-preset{font-size:10px;padding:8px}.sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-detail-grid,.sim-impact-list{grid-template-columns:1fr}.sim-bar-row{grid-template-columns:78px minmax(0,1fr) 82px;gap:7px}.sim-bar-row>span{font-size:10px}.sim-bar-row>b{font-size:11px}.sim-output-card{padding:15px}.sim-main-result{padding:19px!important}}
 
+
+#intelKpis.intel-kpis{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.sim-kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+
 </style></head>
 
 <body>
@@ -1714,6 +1718,13 @@ renderAll();
         const deg = (s / 100) * 360;
         document.getElementById('scoreRing').style.background =
             `conic-gradient(var(--blue) 0deg ${deg}deg, var(--track) ${deg}deg 360deg)`;
+        const scorePayload = {
+            value: Math.round(s),
+            note: String(state.scoreNota || ''),
+            demo: /ilustrativo|ficticio|ejemplo/i.test(String(state.scoreNota || ''))
+        };
+        window.__PRISMA_DIAGNOSTIC_SCORE = scorePayload;
+        window.dispatchEvent(new CustomEvent('prisma:score-updated', { detail: scorePayload }));
     }
 
     function renderAreas() {
@@ -2789,6 +2800,21 @@ const fmtNode=(v,unit)=>unit==='MXN'?fmt(v):unit==='%'?v.toFixed(1)+'%':unit==='
 const INTEL_MODEL_VERSION='1.1.0';
 const INTEL_SCENARIO_LIMITS={price:{min:-10,max:15},ads:{min:-50,max:100},energy:{min:0,max:40},demand:{min:-30,max:30},cost:{min:-20,max:30},cash:{min:-50,max:50},fixed:{min:0,max:25},waste:{min:0,max:60}};
 let analysisSnapshotCache=null;
+function getPrismaScoreSnapshot(){
+ const current=window.__PRISMA_DIAGNOSTIC_SCORE;
+ if(current&&Number.isFinite(Number(current.value))&&Number(current.value)>=0&&Number(current.value)<=100){
+  return {value:Number(current.value),note:String(current.note||''),demo:!!current.demo,source:current.demo?'Puntaje ilustrativo de demostración':'Puntaje recibido del diagnóstico'};
+ }
+ const el=document.getElementById('scoreNumber');
+ const noteEl=document.getElementById('scoreNota');
+ const value=el?Number(el.textContent.trim()):NaN;
+ if(Number.isFinite(value)&&value>=0&&value<=100){
+  const note=noteEl?noteEl.textContent.trim():'';
+  const demo=/ilustrativo|ficticio|ejemplo/i.test(note);
+  return {value,note,demo,source:demo?'Puntaje ilustrativo de demostración':'Puntaje recibido del diagnóstico'};
+ }
+ return {value:null,note:'Carga un Archivo PRISMA para consultar el puntaje de la empresa.',demo:false,source:'Diagnóstico pendiente'};
+}
 function validateIntelInputs(){
  const errors=[],required=[['ventas',revenue],['costos variables',variable],['gastos fijos',fixed],['clientes',customers],['merma',waste],['energía',energy],['publicidad',ads]];
  required.forEach(([name,values])=>{if(!Array.isArray(values)||values.length!==12||values.some(v=>!Number.isFinite(v)||v<0))errors.push(name+': se requieren 12 valores numéricos no negativos.')});
@@ -2980,7 +3006,7 @@ function validateRelationshipGraph(){
 const areaLayout={finanzas:{cx:265,cy:220},marketing:{cx:815,cy:220},operaciones:{cx:265,cy:570},sustentabilidad:{cx:815,cy:570}};
 const areaIndex={};nodes.forEach(n=>{const a=areaIndex[n.area]||0;areaIndex[n.area]=a+1;const p=areaLayout[n.area],col=a%3,row=Math.floor(a/3);n.x=p.cx-142+col*142;n.y=p.cy-105+row*51;});
 function nodeBy(id){return nodes.find(n=>n.id===id)}
-function renderKpis(){const c=calc(),r=riskModel();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
+function renderKpis(){const c=calc(),r=riskModel(),ps=getPrismaScoreSnapshot();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level],['Score PRISMA',ps.value===null?'Pendiente':ps.value+'/100',ps.source]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
 function intelAlerts(){
  const c=calc(),S={};
  if(c.wasteNow>3){S.waste=Math.min(1,(c.wasteNow-3)/4);S.wasteCost=S.waste;S.variable=S.waste*.8}
@@ -3010,7 +3036,8 @@ function renderMap(){
  defs+='<marker id="edgeArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#bff0ff"/></marker></defs>';
  let bg='';for(let i=0;i<70;i++){const x=(i*137.51+(i%7)*31)%1080,y=(i*83.71+(i%9)*19)%760;bg+='<circle class="space-dust" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%11===0?1.5:.7)+'"/>'}
  const first=!svg.dataset.drawn,zones=Object.keys(anchors).map(a=>{const[x,y]=anchors[a];return '<ellipse cx="'+x+'" cy="'+y+'" rx="250" ry="175" fill="url(#vn-'+a+')"/><text class="area-t" x="'+x+'" y="'+(y-150)+'" text-anchor="middle" fill="'+colors[a]+'">'+labels[a]+'</text><text class="area-s" x="'+x+'" y="'+(y-134)+'" text-anchor="middle">'+nodes.filter(n=>n.area===a).length+' VARIABLES</text>'}).join('');
- const core='<circle cx="540" cy="380" r="46" fill="none" stroke="#8fe3f4" stroke-opacity=".18"/><circle cx="540" cy="380" r="4" fill="#fff6d6" filter="url(#vGlow)"/><text x="540" y="406" text-anchor="middle" class="area-s" style="fill:#9fd8e8">PRISMA</text>';
+ const ps=getPrismaScoreSnapshot(),scoreLabel=ps.value===null?'SCORE PENDIENTE':'SCORE '+ps.value+'/100';
+ const core='<circle cx="540" cy="380" r="46" fill="none" stroke="#8fe3f4" stroke-opacity=".18"/><circle cx="540" cy="380" r="4" fill="#fff6d6" filter="url(#vGlow)"/><text x="540" y="401" text-anchor="middle" class="area-s" style="fill:#9fd8e8">PRISMA</text><text x="540" y="421" text-anchor="middle" font-size="10" font-weight="700" fill="#ffcb47">'+scoreLabel+'</text>';
  const sel=selected&&selected.type==='node'?selected.id:null,rel=new Set();
  if(sel){if(intelImpactMode){const q=[{id:sel,d:0}];rel.add(sel);while(q.length){const c=q.shift();if(c.d>=5)continue;edges.filter(e=>e[0]===c.id).forEach(e=>{if(!rel.has(e[1])){rel.add(e[1]);q.push({id:e[1],d:c.d+1})}})}}else edges.filter(e=>e[0]===sel||e[1]===sel).forEach(e=>{rel.add(e[0]);rel.add(e[1])})}
  const es=edges.map((e,i)=>{const a=nodeBy(e[0]),b=nodeBy(e[1]),pa=mp[e[0]],pb=mp[e[1]];if(!a||!b||!pa||!pb)return '';const meta=describeRelationship(e),dx=pb.x-pa.x,dy=pb.y-pa.y,len=Math.hypot(dx,dy)||1,bend=Math.min(40,len*.16)*(i%2?1:-1),mx=(pa.x+pb.x)/2-dy/len*bend,my=(pa.y+pb.y)/2+dx/len*bend,isSel=selected&&selected.type==='edge'&&selected.index===i,isRel=sel&&(intelImpactMode?rel.has(e[0])&&rel.has(e[1]):(e[0]===sel||e[1]===sel)),relDim=activeRelationFilter!=='all'&&meta.kind!==activeRelationFilter,dim=(activeFilter!=='all'&&a.area!==activeFilter&&b.area!==activeFilter)||relDim||(intelImpactMode&&sel&&!isRel),dash=meta.kind==='hipotesis'?'2 6':meta.kind==='supuesto_modelado'?'7 5':'none',d='M '+pa.x.toFixed(1)+' '+pa.y.toFixed(1)+' Q '+mx.toFixed(1)+' '+my.toFixed(1)+' '+pb.x.toFixed(1)+' '+pb.y.toFixed(1);
@@ -3051,11 +3078,13 @@ window.runIntelSimulation=()=>{
   document.getElementById('simProfit').textContent=fmt(c.profit);
   document.getElementById('simDelta').textContent=(c.profit>=baseProfit?'+':'')+fmt(c.profit-baseProfit)+' frente a la utilidad base';
   document.getElementById('simAssumptions').textContent='Escenario determinista de un mes sobre noviembre de 2026. Respuesta publicitaria, elasticidad de precio, asignación energética y ahorro por merma son supuestos; no son probabilidades ni pronósticos.';
+  const prismaScore=getPrismaScoreSnapshot();
   document.getElementById('simKpis').innerHTML=[
    ['Ventas del mes',fmt(c.sales),((c.sales/base.ventas-1)*100>=0?'+':'')+((c.sales/base.ventas-1)*100).toFixed(1)+'% frente a base'],
    ['Margen operativo',(c.margin*100).toFixed(1)+'%','Utilidad / ventas'],
    ['Órdenes estimadas',Math.round(c.ordersNow).toLocaleString('es-MX'),'Clientes × 91% de órdenes'],
-   ['Cobertura de caja',c.cashCoverage.toFixed(2)+' meses','Caja / costo operativo']
+   ['Cobertura de caja',c.cashCoverage.toFixed(2)+' meses','Caja / costo operativo'],
+   ['Score PRISMA',prismaScore.value===null?'Pendiente':prismaScore.value+'/100',prismaScore.source+' · no cambia al simular']
   ].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('');
   const maxBar=Math.max(1,Math.abs(baseProfit),Math.abs(c.profit));
   const bar=(name,val,cls)=>'<div class="sim-bar-row"><span>'+name+'</span><div class="sim-bar-track"><div class="sim-bar-fill '+cls+'" style="width:'+Math.max(1,Math.min(100,Math.abs(val)/maxBar*100)).toFixed(1)+'%"></div></div><b>'+fmt(val)+'</b></div>';
@@ -3168,6 +3197,7 @@ window.runIntelAnalysis=async()=>{
   await finish();
  }catch(err){label.textContent='No se pudo completar: '+err.message;explain.textContent='PRISMA detuvo el proceso para no mostrar resultados incompletos.';links.textContent='Revisa los datos y vuelve a ejecutar el análisis.';el.dataset.running='0';setTimeout(()=>el.classList.remove('show'),2600)}
 };
+window.addEventListener('prisma:score-updated',()=>{renderKpis();if(typeof window.runIntelSimulation==='function')window.runIntelSimulation()});
 function renderAllIntel(){renderKpis();renderMap();renderRisk();renderData();window.runIntelSimulation()}
 document.addEventListener('DOMContentLoaded',()=>{const name=document.getElementById('nombreEmpresa');if(name)name.textContent='Café Jhoon Deer Adams';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('intelmap').classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));const first=document.querySelector('.sidebar .nav-item');if(first)first.classList.add('active');renderAllIntel();});
 })();
