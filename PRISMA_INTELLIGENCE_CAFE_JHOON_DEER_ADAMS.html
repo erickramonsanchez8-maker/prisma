@@ -529,7 +529,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .intel-processing .intel-step-count{display:block!important;margin-top:7px!important;text-align:right!important;color:#829dad!important;font-size:8px!important;letter-spacing:.15em!important}
 @media(max-width:700px){.intel-processing .process-copy{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;max-width:none!important;max-height:26vh!important;padding:12px 14px 10px!important;border-radius:12px!important}.intel-processing .process-explanation{font-size:11px!important;margin:7px 0 4px!important}.intel-processing .process-links{font-size:9px!important}.intel-processing .intel-progress{margin-top:8px!important}}
 @media(max-height:560px) and (min-width:701px){.intel-processing .process-copy{max-height:34vh!important;padding:10px 16px!important;bottom:10px!important}.intel-processing .process-explanation{margin:5px 0 3px!important;font-size:11px!important}.intel-processing .process-links{font-size:9px!important}}
-@media(prefers-reduced-motion:reduce){.intel-processing.show{animation:none!important}.intel-processing .intel-progress i{transition:none!important}}</style></head>
+@media(prefers-reduced-motion:reduce){.intel-processing.show{animation:none!important}.intel-processing .intel-progress i{transition:none!important}}
+/* MAPA EXPLORABLE · zoom, paneo y vista adaptable */
+.intel-map-viewport{position:relative;width:100%;overflow:hidden;border-radius:18px;background:#050e1d;isolation:isolate;touch-action:pan-y}
+.intel-map-viewport .intel-map{display:block;width:100%;height:clamp(430px,68vh,820px);min-height:0!important;border:0!important;border-radius:18px;box-shadow:none!important;touch-action:none;cursor:grab;user-select:none}
+.intel-map-viewport .intel-map.is-panning{cursor:grabbing}
+.intel-map-zoom{position:absolute;z-index:5;top:14px;right:14px;display:flex;align-items:center;gap:5px;padding:5px;border:1px solid rgba(145,197,225,.22);border-radius:12px;background:rgba(3,12,24,.78);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.intel-map-zoom button{width:34px;height:32px;border:1px solid rgba(160,205,230,.16);border-radius:8px;background:rgba(120,180,215,.1);color:#eaf8ff;font-size:20px;line-height:1;cursor:pointer;transition:background .18s,transform .18s}
+.intel-map-zoom button:hover{background:rgba(70,170,220,.28);transform:translateY(-1px)}
+.intel-map-zoom span{min-width:48px;padding:0 5px;text-align:center;color:#b8d9ed;font-size:10px;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.intel-map-viewport .intel-map{height: min(68vh,620px);min-height:390px}.intel-map-zoom{top:9px;right:9px}.intel-map-zoom button{width:31px;height:30px}}
+</style></head>
 
 <body>
 
@@ -1144,7 +1154,15 @@ renderAll();
   <div class="intel-kpis" id="intelKpis"></div>
   <div class="intel-grid">
    <div class="intel-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><span class="intel-tag">MODELO EMPRESARIAL · 12 MESES</span><h3 style="margin:10px 0 0">Mapa de relaciones</h3></div><div class="intel-actions"><button class="intel-btn active" onclick="filterIntel('all',this)">Todo</button><button class="intel-btn" onclick="filterIntel('finanzas',this)">Finanzas</button><button class="intel-btn" onclick="filterIntel('marketing',this)">Marketing</button><button class="intel-btn" onclick="filterIntel('operaciones',this)">Operaciones</button><button class="intel-btn" onclick="filterIntel('sustentabilidad',this)">Sustentabilidad</button><button class="intel-btn" id="intelImpactToggle" type="button" onclick="toggleIntelImpactMode()">Modo impacto: apagado</button><button class="intel-btn" type="button" onclick="clearIntelSelection()">Limpiar selección</button><select class="intel-btn" aria-label="Filtrar tipo de relación" onchange="filterIntelRelation(this.value)"><option value="all">Todas las relaciones</option><option value="formula_deterministica">Fórmulas e identidades</option><option value="supuesto_modelado">Supuestos de escenario</option><option value="hipotesis">Hipótesis</option><option value="proxy">Variables proxy</option><option value="indicador_derivado">Indicadores derivados</option><option value="asociacion_operativa">Asociaciones operativas</option><option value="dependencia_modelada">Dependencias modeladas</option></select></div></div>
-    <svg id="intelSvg" class="intel-map" viewBox="0 0 1080 760" role="img" aria-label="Mapa interactivo de variables empresariales"></svg>
+    <div class="intel-map-viewport" id="intelMapViewport">
+    <div class="intel-map-zoom" role="group" aria-label="Controles de zoom del mapa">
+     <button type="button" onclick="zoomIntelMap(1.25)" aria-label="Acercar mapa" title="Acercar">+</button>
+     <button type="button" onclick="zoomIntelMap(.8)" aria-label="Alejar mapa" title="Alejar">−</button>
+     <button type="button" onclick="resetIntelMapView()" aria-label="Restablecer vista" title="Restablecer vista">↺</button>
+     <span id="intelZoomLevel">100%</span>
+    </div>
+    <svg id="intelSvg" class="intel-map" viewBox="0 0 1080 760" role="img" aria-label="Mapa interactivo de variables empresariales. Usa la rueda del ratón para acercar, arrastra para desplazarte."></svg>
+   </div>
     <div class="intel-legend"><span><i class="intel-dot" style="background:#2788db"></i>Finanzas</span><span><i class="intel-dot" style="background:#16a8c9"></i>Marketing</span><span><i class="intel-dot" style="background:#e5a52d"></i>Operaciones</span><span><i class="intel-dot" style="background:#32a77b"></i>Sustentabilidad</span></div>
     <div class="intel-source">Cada nodo corresponde a una variable calculada o registrada. Cada conexión representa una fórmula o relación definida en el modelo; no implica causalidad automática.</div>
    </div>
@@ -2885,8 +2903,14 @@ const areaLayout={finanzas:{cx:265,cy:220},marketing:{cx:815,cy:220},operaciones
 const areaIndex={};nodes.forEach(n=>{const a=areaIndex[n.area]||0;areaIndex[n.area]=a+1;const p=areaLayout[n.area],col=a%3,row=Math.floor(a/3);n.x=p.cx-142+col*142;n.y=p.cy-105+row*51;});
 function nodeBy(id){return nodes.find(n=>n.id===id)}
 function renderKpis(){const c=calc(),r=riskModel();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
+const intelMapView={x:0,y:0,w:1080,h:760,min:0.55,max:4,drag:null,moved:false,ready:false};
+function applyIntelMapView(){const svg=document.getElementById('intelSvg');if(!svg)return;svg.setAttribute('viewBox',[intelMapView.x,intelMapView.y,intelMapView.w,intelMapView.h].map(v=>Number(v.toFixed(2))).join(' '));const z=document.getElementById('intelZoomLevel');if(z)z.textContent=Math.round(1080/intelMapView.w*100)+'%';}
+function resetIntelMapView(){intelMapView.x=0;intelMapView.y=0;intelMapView.w=1080;intelMapView.h=760;applyIntelMapView();}
+function zoomIntelMap(factor,clientX,clientY){const svg=document.getElementById('intelSvg');if(!svg)return;const rect=svg.getBoundingClientRect(),oldW=intelMapView.w,oldH=intelMapView.h,newW=Math.max(1080/intelMapView.max,Math.min(1080/intelMapView.min,oldW/factor)),newH=newW*760/1080,px=clientX==null?.5:(clientX-rect.left)/rect.width,py=clientY==null?.5:(clientY-rect.top)/rect.height,anchorX=intelMapView.x+px*oldW,anchorY=intelMapView.y+py*oldH;intelMapView.w=newW;intelMapView.h=newH;intelMapView.x=anchorX-px*newW;intelMapView.y=anchorY-py*newH;const marginX=newW*.18,marginY=newH*.18;intelMapView.x=Math.max(-marginX,Math.min(1080-newW+marginX,intelMapView.x));intelMapView.y=Math.max(-marginY,Math.min(760-newH+marginY,intelMapView.y));applyIntelMapView();}
+window.zoomIntelMap=zoomIntelMap;window.resetIntelMapView=resetIntelMapView;
+function initIntelMapControls(){const svg=document.getElementById('intelSvg');if(!svg||svg.dataset.zoomReady)return;svg.dataset.zoomReady='1';svg.addEventListener('wheel',e=>{e.preventDefault();zoomIntelMap(e.deltaY<0?1.16:.86,e.clientX,e.clientY)},{passive:false});svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;intelMapView.drag={x:e.clientX,y:e.clientY,vx:intelMapView.x,vy:intelMapView.y};intelMapView.moved=false;svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(!intelMapView.drag)return;const r=svg.getBoundingClientRect(),dx=(e.clientX-intelMapView.drag.x)/r.width*intelMapView.w,dy=(e.clientY-intelMapView.drag.y)/r.height*intelMapView.h;if(Math.abs(dx)+Math.abs(dy)>3)intelMapView.moved=true;if(intelMapView.moved){intelMapView.x=intelMapView.drag.vx-dx;intelMapView.y=intelMapView.drag.vy-dy;applyIntelMapView()}});const end=e=>{if(intelMapView.drag){if(intelMapView.moved){svg.classList.remove('is-panning');svg.dataset.suppressClick='1';setTimeout(()=>delete svg.dataset.suppressClick,0)}intelMapView.drag=null}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);svg.addEventListener('pointerdown',()=>svg.classList.add('is-panning'));svg.addEventListener('click',e=>{if(svg.dataset.suppressClick==='1'){e.preventDefault();e.stopPropagation();delete svg.dataset.suppressClick}},true);applyIntelMapView();}
 function renderMap(){
- const svg=document.getElementById('intelSvg');if(!svg)return;
+ const svg=document.getElementById('intelSvg');if(!svg)return;initIntelMapControls();
  const colors={finanzas:'#2788db',marketing:'#16a8c9',operaciones:'#e5a52d',sustentabilidad:'#32a77b'};
  const labels={finanzas:'FINANZAS',marketing:'MARKETING',operaciones:'OPERACIONES',sustentabilidad:'SUSTENTABILIDAD'};
  const anchors={finanzas:[265,220],marketing:[815,220],operaciones:[265,570],sustentabilidad:[815,570]};
