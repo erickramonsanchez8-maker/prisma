@@ -441,13 +441,191 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @keyframes spl{to{opacity:1;transform:none}}
 @media(max-width:900px){.rail-tag{display:none}.brand-text{display:none}}
 @media(prefers-reduced-motion:reduce){.pm .f,.pm .sheen{animation:none!important}}
+
+/* PRISMA neural cinematic analysis */
+.intel-processing{position:fixed;inset:0;z-index:10000;display:none;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;background:#02060d!important;color:#edf8ff;overflow:hidden;opacity:0}
+.intel-processing.show{display:grid;animation:intelReveal .7s ease forwards}
+.intel-processing .process-universe{position:relative;grid-row:1;display:block;width:100%;height:100%;min-height:0;inset:auto;opacity:1;pointer-events:none}
+.intel-processing .process-copy{position:relative;grid-row:2;width:100%;max-width:none;max-height:31vh;overflow:auto;margin:0;padding:18px clamp(18px,5vw,72px) 20px;border:0;border-top:1px solid rgba(108,183,226,.18);border-radius:0;background:linear-gradient(180deg,rgba(5,14,27,.97),rgba(2,7,15,.99));backdrop-filter:blur(18px);box-shadow:0 -18px 70px rgba(0,0,0,.42);text-align:left;display:grid;grid-template-columns:minmax(170px,.7fr) minmax(260px,1.7fr) minmax(220px,1.1fr);column-gap:28px;align-items:center}
+.intel-processing .process-copy>p{grid-column:1;grid-row:1;margin:0 0 5px;color:#79dff1;font-size:10px;letter-spacing:.24em}
+.intel-processing .process-copy>small{grid-column:1;grid-row:2;margin:0;color:#8eaec5;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.intel-processing .process-explanation{grid-column:2;grid-row:1/3;margin:0;max-width:600px;color:#e7f4fc;font-size:14px;line-height:1.55;text-align:left}
+.intel-processing .process-links{grid-column:3;grid-row:1/3;max-width:420px;min-height:0;margin:0;color:#8fb6cc;font-size:11px;line-height:1.55;text-align:left}
+.intel-processing .intel-progress{grid-column:1/4;grid-row:3;width:100%;height:2px;margin:13px 0 0;background:rgba(137,183,211,.16)}
+.intel-processing .intel-progress i{background:linear-gradient(90deg,#388cff,#50d8ed,#c8f4ff);box-shadow:0 0 14px rgba(81,194,255,.7)}
+.intel-processing .intel-step-count{grid-column:1/4;grid-row:4;margin-top:7px;color:#7898af;font-size:9px;text-align:right;letter-spacing:.16em}
+.intel-processing .process-links b{color:#dff7ff}
+@media(max-width:760px){.intel-processing .process-copy{grid-template-columns:1fr 1fr;column-gap:14px;max-height:38vh;padding:14px 18px}.intel-processing .process-copy>p,.intel-processing .process-copy>small{grid-column:1;grid-row:auto}.intel-processing .process-explanation{grid-column:1/3;grid-row:auto;margin-top:8px;font-size:12px}.intel-processing .process-links{grid-column:1/3;grid-row:auto;margin-top:6px}.intel-processing .intel-progress,.intel-processing .intel-step-count{grid-column:1/3}}
 </style>
 <script>(function(){try{var t=localStorage.getItem("prisma_demo_cafe_lab_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <style>
 /* PRISMA INTELLIGENCE EXPERIENCE */
-.intel-shell{display:grid;gap:22px}.intel-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:18px}.intel-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;min-width:0}.intel-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.intel-kpi{padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--card)}.intel-kpi small,.intel-muted{color:var(--muted)}.intel-kpi strong{display:block;font-size:27px;margin:7px 0}.intel-map{width:100%;height:auto;min-height:430px;display:block;background:radial-gradient(ellipse at center,rgba(18,168,201,.09),transparent 68%);border-radius:18px}.intel-edge{stroke:rgba(72,151,183,.36);stroke-width:1.8;cursor:pointer;transition:stroke .2s,stroke-width .2s}.intel-edge:hover,.intel-edge.selected{stroke:#12a8c9;stroke-width:4}.intel-node{cursor:pointer;transition:opacity .2s}.intel-node circle{stroke:rgba(255,255,255,.8);stroke-width:2;transition:r .2s,filter .2s}.intel-node:hover circle,.intel-node.selected circle{filter:drop-shadow(0 0 9px #12a8c9);stroke:#fff;stroke-width:3}.intel-node.dim,.intel-edge.dim{opacity:.12}.intel-node text{fill:var(--text);font-size:11px;pointer-events:none}.intel-node .nval{font-size:9px;fill:var(--muted)}.intel-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:12px 0}.intel-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.intel-detail{min-height:200px}.intel-detail h3{margin:6px 0 10px}.intel-detail p{font-size:13px;line-height:1.6;color:var(--muted)}.intel-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:9px}.intel-detail dt{font-size:11px;color:var(--muted)}.intel-detail dd{margin:2px 0;font-size:13px;font-weight:650}.intel-risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.risk-item{border:1px solid var(--border);border-radius:17px;padding:16px}.risk-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.risk-score{font-size:23px;font-weight:750}.risk-bar{height:7px;border-radius:9px;background:var(--border);overflow:hidden;margin:10px 0}.risk-bar i{display:block;height:100%;border-radius:9px;background:var(--hl)}.intel-control{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:17px 0}.intel-control input{width:100%}.intel-result{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px}.intel-result strong{font-size:34px}.intel-table{width:100%;border-collapse:collapse;font-size:12px}.intel-table td,.intel-table th{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right}.intel-table td:first-child,.intel-table th:first-child{text-align:left}.intel-tag{display:inline-flex;padding:5px 9px;border-radius:30px;background:rgba(18,168,201,.12);font-size:11px;color:var(--text)}.intel-actions{display:flex;gap:8px;flex-wrap:wrap}.intel-btn{border:1px solid var(--border);border-radius:30px;padding:9px 14px;background:var(--card);color:var(--text);cursor:pointer}.intel-btn.active,.intel-btn.primary{background:var(--ink);color:var(--bg)}.intel-processing{position:fixed;inset:0;z-index:10000;background:var(--bg);display:none;align-items:center;justify-content:center;color:var(--text);flex-direction:column;padding:28px;opacity:0}.intel-processing.show{display:flex;animation:intelReveal .35s ease forwards}.intel-processing .orb{width:min(72vw,500px);height:min(72vw,500px);max-height:48vh;max-width:500px;position:relative;border:1px solid var(--border);border-radius:50%;box-shadow:0 0 0 24px color-mix(in srgb,var(--hl) 5%,transparent),0 0 0 52px color-mix(in srgb,var(--hl) 3%,transparent);background:radial-gradient(circle at center,color-mix(in srgb,var(--hl) 13%,transparent),transparent 67%);animation:ipulse 3s ease-in-out infinite}.intel-processing .orb:before,.intel-processing .orb:after{content:'';position:absolute;inset:12%;border:1px solid color-mix(in srgb,var(--hl) 45%,transparent);border-radius:50%;transform:rotateX(68deg) rotateZ(25deg)}.intel-processing .orb:after{inset:4%;transform:rotateX(68deg) rotateZ(-35deg)}.intel-processing p{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--hl);margin-top:30px}.intel-processing small{color:var(--muted);margin-top:8px}.intel-processing .intel-progress{width:min(420px,80vw);height:3px;background:var(--border);margin-top:22px;overflow:hidden;border-radius:9px}.intel-processing .intel-progress i{display:block;height:100%;width:0;background:var(--hl);transition:width .35s ease}.intel-processing .intel-step-count{font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.12em}@keyframes ipulse{50%{transform:scale(1.035)}}@keyframes intelReveal{to{opacity:1}}.intel-source{font-size:11px;color:var(--muted);margin-top:12px}
+.intel-shell{display:grid;gap:22px}.intel-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:18px}.intel-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;min-width:0}.intel-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.intel-kpi{padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--card)}.intel-kpi small,.intel-muted{color:var(--muted)}.intel-kpi strong{display:block;font-size:27px;margin:7px 0}.intel-map{width:100%;height:auto;min-height:430px;display:block;background:radial-gradient(ellipse at center,rgba(18,168,201,.09),transparent 68%);border-radius:18px}.intel-edge{stroke:rgba(72,151,183,.36);stroke-width:1.8;cursor:pointer;transition:stroke .2s,stroke-width .2s}.intel-edge:hover,.intel-edge.selected{stroke:#12a8c9;stroke-width:4}.intel-node{cursor:pointer;transition:opacity .2s}.intel-node circle{stroke:rgba(255,255,255,.8);stroke-width:2;transition:r .2s,filter .2s}.intel-node:hover circle,.intel-node.selected circle{filter:drop-shadow(0 0 9px #12a8c9);stroke:#fff;stroke-width:3}.intel-node.dim,.intel-edge.dim{opacity:.12}.intel-edge path{transition:stroke .25s,stroke-width .25s,opacity .25s}.intel-edge.related path{stroke:#e8fbff!important;stroke-width:2.8;stroke-dasharray:5 5!important;animation:starFlow 2.4s linear infinite;filter:drop-shadow(0 0 4px rgba(56,182,255,.75))}.intel-edge.selected path{stroke:#ffcb47!important;stroke-width:4;filter:drop-shadow(0 0 6px rgba(255,203,71,.8))}.intel-node.neighbor .star-halo{opacity:.75;filter:drop-shadow(0 0 8px currentColor)}.intel-node.selected .star-core{filter:drop-shadow(0 0 10px #fff)}.intel-node text{fill:var(--text);font-size:11px;pointer-events:none}.intel-node .nval{font-size:9px;fill:var(--muted)}.intel-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:12px 0}.intel-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.intel-detail{min-height:200px}.intel-detail h3{margin:6px 0 10px}.intel-detail p{font-size:13px;line-height:1.6;color:var(--muted)}.intel-detail dl{display:grid;grid-template-columns:1fr 1fr;gap:9px}.intel-detail dt{font-size:11px;color:var(--muted)}.intel-detail dd{margin:2px 0;font-size:13px;font-weight:650}.intel-risk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.risk-item{border:1px solid var(--border);border-radius:17px;padding:16px}.risk-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.risk-score{font-size:23px;font-weight:750}.risk-bar{height:7px;border-radius:9px;background:var(--border);overflow:hidden;margin:10px 0}.risk-bar i{display:block;height:100%;border-radius:9px;background:var(--hl)}.intel-control{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:17px 0}.intel-control input{width:100%}.intel-result{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px}.intel-result strong{font-size:34px}.intel-table{width:100%;border-collapse:collapse;font-size:12px}.intel-table td,.intel-table th{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right}.intel-table td:first-child,.intel-table th:first-child{text-align:left}.intel-tag{display:inline-flex;padding:5px 9px;border-radius:30px;background:rgba(18,168,201,.12);font-size:11px;color:var(--text)}.intel-actions{display:flex;gap:8px;flex-wrap:wrap}.intel-btn{border:1px solid var(--border);border-radius:30px;padding:9px 14px;background:var(--card);color:var(--text);cursor:pointer}.intel-btn.active,.intel-btn.primary{background:var(--ink);color:var(--bg)}.intel-processing{position:fixed;inset:0;z-index:10000;background:var(--bg);display:none;align-items:center;justify-content:center;color:var(--text);flex-direction:column;padding:28px;opacity:0}.intel-processing.show{display:flex;animation:intelReveal .35s ease forwards}.intel-processing .orb{width:min(72vw,500px);height:min(72vw,500px);max-height:48vh;max-width:500px;position:relative;border:1px solid var(--border);border-radius:50%;box-shadow:0 0 0 24px color-mix(in srgb,var(--hl) 5%,transparent),0 0 0 52px color-mix(in srgb,var(--hl) 3%,transparent);background:radial-gradient(circle at center,color-mix(in srgb,var(--hl) 13%,transparent),transparent 67%);animation:ipulse 3s ease-in-out infinite}.intel-processing .orb:before,.intel-processing .orb:after{content:'';position:absolute;inset:12%;border:1px solid color-mix(in srgb,var(--hl) 45%,transparent);border-radius:50%;transform:rotateX(68deg) rotateZ(25deg)}.intel-processing .orb:after{inset:4%;transform:rotateX(68deg) rotateZ(-35deg)}.intel-processing p{letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--hl);margin-top:30px}.intel-processing small{color:var(--muted);margin-top:8px}.intel-processing .intel-progress{width:min(420px,80vw);height:3px;background:var(--border);margin-top:22px;overflow:hidden;border-radius:9px}.intel-processing .intel-progress i{display:block;height:100%;width:0;background:var(--hl);transition:width .35s ease}.intel-processing .intel-step-count{font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.12em}@keyframes ipulse{50%{transform:scale(1.035)}}@keyframes intelReveal{to{opacity:1}}.intel-source{font-size:11px;color:var(--muted);margin-top:12px}
 @media(max-width:900px){.intel-grid{grid-template-columns:1fr}.intel-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.intel-map{min-height:330px}.content{padding:35px 20px 80px}.topbar{padding:24px 20px 0}}
 @media(max-width:560px){.intel-risk{grid-template-columns:1fr}.intel-kpi strong{font-size:22px}.intel-card{padding:15px}.intel-map{min-height:270px}}
+
+/* PRISMA STARFIELD MAP */
+.intel-map{min-height:590px;background:radial-gradient(ellipse at 50% 48%,rgba(12,42,72,.96),rgba(5,14,29,.99) 72%);border:1px solid rgba(73,137,181,.22);box-shadow:inset 0 0 80px rgba(12,168,201,.08)}
+.intel-map .space-dust{fill:#ccecff;opacity:.32}
+.intel-map .cluster-halo{fill:none;stroke-width:1;stroke-dasharray:2 8;opacity:.22}
+.intel-map .cluster-title{font:600 15px 'Hanken Grotesk',sans-serif;letter-spacing:3px;opacity:.9}
+.intel-map .cluster-sub{font:10px 'Hanken Grotesk',sans-serif;letter-spacing:1px;fill:#9ab4cb}
+.intel-map .intel-edge path{stroke-width:1.25;opacity:.34;stroke-dasharray:5 8;animation:starFlow 7s linear infinite;transition:opacity .25s,stroke-width .25s}
+.intel-map .intel-edge:hover path,.intel-map .intel-edge.selected path{opacity:1;stroke-width:3;filter:url(#starGlow)}
+.intel-map .intel-edge.related path{opacity:.86;stroke-width:2.2}
+.intel-map .intel-edge.dim{opacity:.045}
+.intel-map .intel-node{transition:opacity .3s,filter .3s}
+.intel-map .intel-node .star-halo{opacity:.16;filter:url(#starGlow)}
+.intel-map .intel-node .star-core{stroke:rgba(255,255,255,.82);stroke-width:1.2}
+.intel-map .intel-node .star-cross{stroke:#fff;stroke-width:1;opacity:.62}
+.intel-map .intel-node text{fill:#e9f5ff;font-size:10px;font-weight:600;paint-order:stroke;stroke:#08182a;stroke-width:3px;stroke-linejoin:round}
+.intel-map .intel-node .nval{fill:#a8c4da;font-size:9px;font-weight:400}
+.intel-map .intel-node:hover .star-halo,.intel-map .intel-node.selected .star-halo{opacity:.9}
+.intel-map .intel-node.selected .star-core{stroke:#fff;stroke-width:2.4}
+.intel-map .intel-node.dim{opacity:.14}
+.intel-map .intel-node.neighbor{opacity:1}
+@keyframes starFlow{to{stroke-dashoffset:-52}}
+.intel-processing{background:radial-gradient(ellipse at center,#0b2945 0%,#071526 52%,#030914 100%);color:#eaf5ff}
+.intel-processing .orb{border-color:rgba(111,191,229,.34);background:radial-gradient(circle,rgba(18,168,201,.16),transparent 68%);box-shadow:0 0 0 24px rgba(56,182,255,.035),0 0 0 52px rgba(56,182,255,.025),0 0 90px rgba(18,168,201,.15)}
+.intel-processing .orb:before,.intel-processing .orb:after{border-color:rgba(100,205,235,.35)}
+.intel-processing p{color:#80e6f2}
+.intel-processing small,.intel-processing .intel-step-count{color:#9db8d0}
+.intel-processing .intel-progress{background:rgba(160,195,220,.16)}
+.intel-processing .intel-progress i{background:linear-gradient(90deg,#2788db,#12a8c9,#ffcb47);box-shadow:0 0 14px rgba(18,168,201,.7)}
+.intel-processing .process-universe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+.intel-processing .process-universe circle{fill:#c8f4ff;filter:drop-shadow(0 0 5px #38b6ff)}
+.intel-processing .process-universe path{fill:none;stroke:#38b6ff;stroke-width:1;stroke-dasharray:4 8;opacity:.3;animation:starFlow 8s linear infinite}
+.intel-processing .process-copy{position:relative;z-index:1;text-align:center}.intel-processing .process-copy{width:min(760px,92vw);margin-top:clamp(90px,20vh,180px);padding:20px 24px;border:1px solid rgba(125,205,235,.16);border-radius:22px;background:rgba(4,14,28,.78);backdrop-filter:blur(14px);box-shadow:0 18px 80px rgba(0,0,0,.25)}.intel-processing .process-copy .orb{position:absolute;z-index:-1;left:50%;top:-250px;transform:translateX(-50%)}.intel-processing .process-explanation{font-size:15px;line-height:1.55;color:#e5f5ff;margin:12px auto 8px;max-width:680px;letter-spacing:0;text-transform:none}.intel-processing .process-links{font-size:12px;line-height:1.55;color:#91c9df;max-width:690px;margin:0 auto;min-height:38px;letter-spacing:0;text-transform:none}.intel-processing .process-links b{color:#fff}.intel-processing .intel-step-count{margin-top:12px}.intel-processing .process-universe .active-link{stroke:#fff;stroke-width:2.5;stroke-dasharray:2 5;opacity:.95;filter:drop-shadow(0 0 5px #38b6ff);animation:starFlow 1.2s linear infinite}
+@media(max-width:900px){.intel-map{min-height:520px}}
+@media(max-width:560px){.intel-map{min-height:470px}}
+/* ANALYSIS STAGE — CINEMATIC STAR IGNITION, RESERVED CAPTION BAND */
+.intel-processing{display:none!important;position:fixed!important;inset:0!important;z-index:10000!important;background:#010204!important;color:#eef7ff!important;overflow:hidden!important;padding:0!important;grid-template-rows:minmax(0,1fr) auto!important;gap:0!important;justify-content:stretch!important;align-items:stretch!important}
+.intel-processing.show{display:grid!important}
+.intel-processing .process-universe{position:relative!important;inset:auto!important;display:block!important;grid-row:1!important;width:100%!important;height:100%!important;min-height:0!important;opacity:1!important;pointer-events:none!important;preserveAspectRatio:xMidYMid meet}
+.intel-processing .process-universe circle{filter:drop-shadow(0 0 4px rgba(160,220,255,.7))}
+.intel-processing .process-universe path{animation:none!important}
+.intel-processing .process-universe .star-light{animation:starIgnite 2.2s cubic-bezier(.16,.8,.24,1) both}
+@keyframes starIgnite{0%{opacity:0;filter:brightness(0) drop-shadow(0 0 0 transparent)}35%{opacity:1;filter:brightness(2.8) drop-shadow(0 0 18px #d8f7ff)}65%{filter:brightness(1.7) drop-shadow(0 0 12px #70cfff)}100%{opacity:1;filter:brightness(1.15) drop-shadow(0 0 7px #38b6ff)}}
+.intel-processing .process-copy{position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;top:auto!important;transform:none!important;z-index:2!important;grid-row:2!important;width:100%!important;max-height:32vh!important;overflow-y:auto!important;margin:0!important;padding:clamp(14px,2.2vh,24px) clamp(20px,5vw,72px) clamp(12px,1.8vh,20px)!important;text-align:left!important;border:0!important;border-top:1px solid rgba(133,190,220,.2)!important;border-radius:0!important;background:linear-gradient(180deg,rgba(5,11,18,.97),#020407)!important;backdrop-filter:blur(14px)!important;box-shadow:0 -18px 70px rgba(0,0,0,.52)!important}
+.intel-processing .process-copy>p{margin:0 0 5px!important;font-size:9px!important;letter-spacing:.24em!important;color:#79c9e8!important}
+.intel-processing .process-copy>small{display:block!important;margin:0!important;font-size:10px!important;letter-spacing:.13em!important;color:#a9c0d2!important}
+.intel-processing .process-explanation{max-width:1100px!important;margin:8px 0 5px!important;font-size:clamp(13px,1.35vw,16px)!important;line-height:1.42!important;color:#f1f7fb!important}
+.intel-processing .process-links{max-width:1100px!important;min-height:0!important;margin:0!important;font-size:11px!important;line-height:1.45!important;color:#9ebbd0!important}
+.intel-processing .intel-progress{width:100%!important;margin-top:10px!important;background:rgba(180,210,230,.13)!important}
+.intel-processing .intel-step-count{margin-top:6px!important;text-align:right!important;color:#8299aa!important;font-size:9px!important}
+.intel-processing .process-copy .orb{display:none!important}
+@media(max-width:600px){.intel-processing{grid-template-rows:minmax(0,1fr) auto!important}.intel-processing .process-copy{max-height:38vh!important;padding:12px 15px 10px!important}.intel-processing .process-explanation{font-size:12px!important}.intel-processing .process-links{font-size:10px!important}.intel-processing .process-universe{object-fit:contain!important}}
+/* PRISMA responsive cinematic neural field */
+.intel-processing{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:10000!important;display:none!important;grid-template:1fr/1fr!important;padding:0!important;overflow:hidden!important;background:#02060c!important;opacity:1!important}
+.intel-processing.show{display:grid!important;animation:prismaFieldIn .8s ease both!important}@keyframes prismaFieldIn{from{opacity:0}to{opacity:1}}
+.intel-processing .process-universe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;grid-row:1!important;pointer-events:none!important}
+.intel-processing .process-copy{position:absolute!important;left:clamp(16px,3vw,54px)!important;bottom:clamp(22px,4vh,48px)!important;right:auto!important;top:auto!important;transform:none!important;z-index:3!important;width:min(590px,calc(100vw - 32px))!important;max-width:590px!important;max-height:min(230px,30vh)!important;overflow:auto!important;display:block!important;padding:18px 22px 15px!important;margin:0!important;border:1px solid rgba(125,205,235,.19)!important;border-radius:16px!important;background:rgba(4,14,25,.78)!important;backdrop-filter:blur(18px)!important;box-shadow:0 18px 70px rgba(0,0,0,.3)!important;text-align:left!important}
+.intel-processing .process-copy>p{display:block!important;margin:0 0 6px!important;font-size:9px!important;letter-spacing:.24em!important;color:#6edbf2!important}
+.intel-processing .process-copy>small{display:block!important;margin:0!important;font-size:10px!important;letter-spacing:.14em!important;color:#a8c4d5!important;text-transform:uppercase!important}
+.intel-processing .process-explanation{display:block!important;max-width:none!important;margin:10px 0 6px!important;font-size:clamp(12px,1vw,14px)!important;line-height:1.5!important;color:#f0f8fc!important}
+.intel-processing .process-links{display:block!important;max-width:none!important;min-height:0!important;margin:0!important;font-size:10px!important;line-height:1.45!important;color:#9bb9ca!important}
+.intel-processing .intel-progress{display:block!important;width:100%!important;height:2px!important;margin:13px 0 0!important;background:rgba(180,220,240,.16)!important}
+.intel-processing .intel-progress i{display:block!important;height:100%!important;background:linear-gradient(90deg,#398cff,#42d8ec,#e4fbff)!important;box-shadow:0 0 16px rgba(80,210,255,.8)!important;transition:width .8s cubic-bezier(.2,.7,.2,1)!important}
+.intel-processing .intel-step-count{display:block!important;margin-top:7px!important;text-align:right!important;color:#829dad!important;font-size:8px!important;letter-spacing:.15em!important}
+@media(max-width:700px){.intel-processing .process-copy{left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;max-width:none!important;max-height:26vh!important;padding:12px 14px 10px!important;border-radius:12px!important}.intel-processing .process-explanation{font-size:11px!important;margin:7px 0 4px!important}.intel-processing .process-links{font-size:9px!important}.intel-processing .intel-progress{margin-top:8px!important}}
+@media(max-height:560px) and (min-width:701px){.intel-processing .process-copy{max-height:34vh!important;padding:10px 16px!important;bottom:10px!important}.intel-processing .process-explanation{margin:5px 0 3px!important;font-size:11px!important}.intel-processing .process-links{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){.intel-processing.show{animation:none!important}.intel-processing .intel-progress i{transition:none!important}}</style><style id="prisma-v2">
+/* ===== MAPA v2 ===== */
+.intel-map{min-height:640px;border-radius:22px;border:1px solid rgba(120,180,220,.16);background:radial-gradient(ellipse 80% 70% at 50% 45%,#0d2540 0%,#071425 55%,#040b15 100%);box-shadow:0 30px 80px -30px rgba(4,20,40,.7),inset 0 1px 0 rgba(255,255,255,.05);cursor:grab;touch-action:none}
+.intel-map.drag{cursor:grabbing}
+.intel-map .space-dust{opacity:.5}
+.intel-map .intel-edge path.ep{fill:none;stroke-dasharray:none;animation:none;opacity:.2;transition:opacity .3s,stroke-width .3s;filter:none}
+.intel-map .intel-edge path.eh{fill:none;stroke:transparent;stroke-width:14;opacity:1;animation:none;stroke-dasharray:none;filter:none}
+.intel-map .intel-edge:hover path.ep{opacity:.8}
+.intel-map .intel-edge.related path.ep{opacity:.95;stroke-dasharray:6 7!important;animation:starFlow 1.6s linear infinite;filter:url(#vGlow)}
+.intel-map .intel-edge.selected path.ep{opacity:1;stroke:#ffd166!important;stroke-width:3;stroke-dasharray:none!important;filter:url(#vGlow)}
+.intel-map .intel-edge.dim{opacity:.04}
+.intel-map .intel-node{cursor:pointer}
+.intel-map .intel-node .ring{fill:none;stroke-width:1;opacity:.35;transition:r .3s,opacity .3s}
+.intel-map .intel-node .star-halo{opacity:.22;filter:none;transition:opacity .3s}
+.intel-map .intel-node .star-core{stroke:rgba(255,255,255,.9);stroke-width:1.2;transition:r .25s}
+.intel-map .intel-node .nl{opacity:0;transition:opacity .25s;font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:.2px;fill:#eaf6ff;stroke:#06121f;stroke-width:3.5px;paint-order:stroke;pointer-events:none}
+.intel-map .intel-node .nv{opacity:0;transition:opacity .25s;font:500 10px 'Hanken Grotesk',sans-serif;fill:#8fe3f4;stroke:#06121f;stroke-width:3px;paint-order:stroke;pointer-events:none}
+.intel-map .intel-node.hub .nl,.intel-map .intel-node.neighbor .nl,.intel-map .intel-node.selected .nl,.intel-map .intel-node:hover .nl{opacity:1}
+.intel-map .intel-node.neighbor .nv,.intel-map .intel-node.selected .nv,.intel-map .intel-node:hover .nv{opacity:1}
+.intel-map .intel-node:hover .star-halo,.intel-map .intel-node.selected .star-halo,.intel-map .intel-node.neighbor .star-halo{opacity:.7}
+.intel-map .intel-node:hover .ring,.intel-map .intel-node.selected .ring{opacity:.9}
+.intel-map .intel-node.selected .star-core{stroke:#ffd166;stroke-width:2.5}
+.intel-map .intel-node.dim{opacity:.1}
+.intel-map .area-t{font:400 22px 'Instrument Serif',Georgia,serif;letter-spacing:.5px;opacity:.95}
+.intel-map .area-s{font:500 9px 'Hanken Grotesk',sans-serif;letter-spacing:2.2px;fill:#7f9db5}
+@keyframes vIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.intel-map .intro{transform-box:fill-box;transform-origin:center;animation:vIn .7s cubic-bezier(.2,.8,.2,1) both}
+.map-hint{position:absolute;right:14px;bottom:14px;font:500 10px 'Hanken Grotesk',sans-serif;letter-spacing:1.5px;color:#7f9db5;pointer-events:none}
+/* ===== ANALISIS v2 ===== */
+.pz{position:fixed;inset:0;z-index:10000;display:none;background:#030a14;color:#eaf6ff;overflow:hidden}
+.pz.show{display:block;animation:pzIn .6s ease both}@keyframes pzIn{from{opacity:0}to{opacity:1}}
+.pz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pz-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,4vw,56px);z-index:3}
+.pz-brand{font:400 26px 'Instrument Serif',Georgia,serif;letter-spacing:.5px}.pz-brand i{font-style:italic;color:#6fd8ee}
+.pz-skip{font:600 11px 'Hanken Grotesk',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a9c6d9;background:rgba(255,255,255,.05);border:1px solid rgba(160,210,235,.22);padding:9px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+.pz-skip:hover{background:rgba(255,255,255,.12);color:#fff}
+.pz-card{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(16px,4vh,44px);width:min(560px,calc(100vw - 32px));z-index:3;padding:22px 26px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(14,34,56,.72),rgba(5,14,26,.82));border:1px solid rgba(140,205,235,.2);backdrop-filter:blur(22px);box-shadow:0 30px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.pz-eye{font:600 10px 'Hanken Grotesk',sans-serif;letter-spacing:.28em;color:#6fd8ee;margin:0 0 10px}
+.pz-title{display:block;font:400 clamp(22px,2.6vw,30px)/1.15 'Instrument Serif',Georgia,serif;color:#fff;margin:0 0 10px}
+.pz-body{font:400 14px/1.55 'Hanken Grotesk',sans-serif;color:#d3e6f2;margin:0 0 10px}.pz-body b{color:#fff}
+.pz-meta{font:400 11.5px/1.6 'Hanken Grotesk',sans-serif;color:#8fb0c6;border-top:1px solid rgba(140,205,235,.13);padding-top:10px;max-height:118px;overflow:auto}.pz-meta b{color:#cfeaf6;font-weight:600}
+.pz-bar{height:3px;border-radius:3px;background:rgba(170,210,235,.14);margin-top:14px;overflow:hidden}
+.pz-bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#2f86ff,#43d9ee,#ffd166);box-shadow:0 0 14px rgba(67,217,238,.8);transition:width .35s ease}
+.pz-count{font:500 9px 'Hanken Grotesk',sans-serif;letter-spacing:.2em;color:#7d9bb0;margin-top:8px;text-align:right}
+@media(max-width:700px){.pz-card{padding:16px 16px 12px}.pz-body{font-size:12px}.pz-meta{max-height:60px;font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.pz.show,.intel-map .intro{animation:none}}
+</style><style id="prisma-v2b">
+.intel-grid{grid-template-columns:minmax(0,2.15fr) minmax(280px,.85fr)!important}
+.intel-map{min-height:0!important;aspect-ratio:1080/760;height:auto}
+.intel-map .intel-edge path.eh,.intel-map .intel-edge.related path.eh,.intel-map .intel-edge.selected path.eh{stroke:transparent!important;stroke-width:16!important;stroke-dasharray:none!important;animation:none!important;filter:none!important;opacity:1!important}
+.intel-map .intel-edge.related path.ep{stroke-width:2!important;stroke:#bdefff!important}
+.intel-map .intel-edge.selected path.ep{stroke-width:3.2!important}
+.intel-map .intel-node .nl{font-size:13px}.intel-map .intel-node .nv{font-size:11px}.intel-map .area-t{font-size:30px}.intel-map .area-s{font-size:10px}
+</style><style id="prisma-v2c">
+#intelAlerts{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0 0 12px}
+.al-h{flex-basis:100%;font:600 10px 'Hanken Grotesk',sans-serif;letter-spacing:.22em;color:var(--muted)}
+.al-chip{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--border);background:var(--card);border-radius:14px;padding:10px 14px;cursor:pointer;font-family:'Hanken Grotesk',sans-serif;max-width:340px;transition:.2s;color:var(--text)}
+.al-chip:hover{transform:translateY(-1px);box-shadow:0 8px 24px -10px rgba(217,74,74,.5)}
+.al-chip i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;animation:alBlink 1.4s ease-in-out infinite}
+.al-chip.high{border-color:rgba(217,74,74,.45);background:rgba(217,74,74,.06)}.al-chip.high i{background:#e5484d}
+.al-chip.med{border-color:rgba(245,166,35,.5);background:rgba(245,166,35,.07)}.al-chip.med i{background:#f5a623}
+.al-chip b{display:block;font-size:13px}.al-chip span{display:block;font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:2px}
+.al-ok{font:500 12px 'Hanken Grotesk',sans-serif;color:#159a78}
+@keyframes alBlink{50%{opacity:.35;transform:scale(1.5)}}
+.intel-map .intel-edge.alert path.ep{opacity:.95!important;stroke-width:2.8!important;stroke-dasharray:9 6!important;animation:starFlow 1s linear infinite!important;filter:url(#vGlow)}
+.intel-map .intel-edge.alert-high path.ep{stroke:#ff5d62!important}.intel-map .intel-edge.alert-med path.ep{stroke:#ffb340!important}
+.intel-map .pr{fill:none;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:prPulse 1.8s ease-out infinite;pointer-events:none}
+.intel-map .pr.d2{animation-delay:.9s}
+@keyframes prPulse{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.3);opacity:0}}
+.intel-map .badge{cursor:pointer}.intel-map .badge circle{stroke-width:1.5}.intel-map .badge text{font:700 13px 'Hanken Grotesk',sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.intel-map .badge .bg{animation:alBlink 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* PRISMA Intelligence · Central decision simulator */
+.simulator-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:19px 21px;margin:0 0 18px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(115deg,rgba(30,144,255,.07),rgba(18,168,201,.035) 52%,rgba(255,203,71,.045))}
+.simulator-toolbar>div:first-child{max-width:580px}.simulator-eyebrow,.sim-card-kicker{display:block;color:var(--navy);font-size:10px;font-weight:800;letter-spacing:1.35px}.simulator-toolbar p{font-size:13px;line-height:1.65;color:var(--muted);margin-top:7px}
+.simulator-presets{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.simulator-presets>span{width:100%;text-align:right;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.sim-preset{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:7px;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s ease}.sim-preset:hover{border-color:var(--cyan);color:var(--navy);transform:translateY(-1px)}
+.simulator-grid{display:grid;grid-template-columns:minmax(290px,.86fr) minmax(0,1.34fr);gap:18px;align-items:start}.simulator-controls,.simulator-output{display:grid;gap:14px;min-width:0}
+.sim-control-card{padding:19px 20px}.sim-section-title{display:flex;align-items:center;gap:11px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border)}.sim-section-title>span{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:rgba(30,144,255,.1);color:var(--navy);font-size:11px;font-weight:800}.sim-section-title b{display:block;font-size:14px;color:var(--text)}.sim-section-title small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.sim-control-card .intel-control{margin:12px 0 7px}.sim-control-card .intel-control label{font-size:12px;color:var(--text);max-width:78%}.sim-control-card .intel-control strong{font-size:12px;color:var(--navy);font-variant-numeric:tabular-nums}.sim-range{width:100%;height:5px;accent-color:var(--navy);cursor:pointer;margin:4px 0 5px}.sim-help{font-size:10.5px;line-height:1.55;color:var(--muted);margin:5px 0 11px}
+.simulator-control-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.simulator-control-actions>span{font-size:10px;color:var(--muted)}
+.sim-main-result{padding:22px 23px!important;border-radius:15px!important;background:radial-gradient(ellipse at 100% 0,rgba(37,172,201,.24),transparent 46%),linear-gradient(125deg,#071b32,#0a3154 62%,#0b4968)!important;border:1px solid rgba(90,181,220,.23)!important;box-shadow:0 12px 30px rgba(5,30,57,.13)!important}
+.sim-result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sim-result-label{color:#a8d9ef;font-size:9px;letter-spacing:1.55px;font-weight:800}.sim-live{font-size:10px;color:#b6d3e4;display:flex;align-items:center;gap:6px}.sim-live i{width:6px;height:6px;border-radius:50%;background:#4bd7ae;box-shadow:0 0 10px rgba(75,215,174,.8)}
+.sim-main-result h3{font-size:14px!important;color:#d7e9f5!important;font-weight:600;margin:18px 0 2px!important}.sim-main-result>strong{display:block;color:#fff;font-size:clamp(29px,3.1vw,42px);line-height:1.15;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}.sim-main-result #simDelta{font-size:12px;color:#74e0bc!important;margin:8px 0 0!important;font-weight:700}.sim-result-note{margin-top:15px;padding-top:13px;border-top:1px solid rgba(212,235,247,.16);font-size:10.5px;line-height:1.6;color:#b3cadd}
+.sim-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sim-kpis .intel-kpi{min-width:0;padding:13px 12px}.sim-kpis .intel-kpi small{font-size:9px}.sim-kpis .intel-kpi strong{font-size:clamp(14px,1.45vw,19px);overflow-wrap:anywhere}
+.sim-output-card{padding:18px 19px}.sim-output-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.sim-output-heading h3{font-size:15px;margin-top:4px}.sim-card-kicker{font-size:9px;letter-spacing:1.25px;color:var(--muted)}
+.sim-compare{display:grid;gap:14px}.sim-bar-row{display:grid;grid-template-columns:105px minmax(0,1fr) 95px;align-items:center;gap:10px}.sim-bar-row>span{font-size:11px;color:var(--muted)}.sim-bar-row>b{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}.sim-bar-track{height:9px;border-radius:99px;background:var(--track);overflow:hidden}.sim-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2586dc,#35bdd2);min-width:2px}.sim-bar-fill.base{background:#9aaec2}.sim-bar-fill.negative{background:linear-gradient(90deg,#df8b4a,#d64f5a)}
+.sim-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sim-detail{padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg);min-width:0}.sim-detail small{display:block;color:var(--muted);font-size:10px;line-height:1.4}.sim-detail strong{display:block;font-size:18px;margin-top:5px;letter-spacing:-.3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.sim-detail em{display:block;font-style:normal;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.45}.sim-caveat{font-size:10.5px;line-height:1.65;color:var(--muted);margin-top:12px}
+.sim-impact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sim-impact-list .risk-item{margin:0;padding:12px 13px}.sim-impact-list .risk-score{font-size:18px}.sim-impact-list .intel-muted{font-size:10px}
+@media(max-width:1120px){.simulator-grid{grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr)}.sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.simulator-grid{grid-template-columns:1fr}.simulator-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.simulator-control-actions{grid-column:1/-1}.simulator-toolbar{align-items:flex-start;flex-direction:column}.simulator-presets{justify-content:flex-start}.simulator-presets>span{text-align:left}}
+@media(max-width:620px){.simulator-controls{grid-template-columns:1fr}.simulator-toolbar{padding:16px}.sim-preset{font-size:10px;padding:8px}.sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-detail-grid,.sim-impact-list{grid-template-columns:1fr}.sim-bar-row{grid-template-columns:78px minmax(0,1fr) 82px;gap:7px}.sim-bar-row>span{font-size:10px}.sim-bar-row>b{font-size:11px}.sim-output-card{padding:15px}.sim-main-result{padding:19px!important}}
+
+
+#intelKpis.intel-kpis{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.sim-kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+
 </style></head>
 
 <body>
@@ -1062,8 +1240,8 @@ renderAll();
  <div class="intel-shell">
   <div class="intel-kpis" id="intelKpis"></div>
   <div class="intel-grid">
-   <div class="intel-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><span class="intel-tag">MODELO EMPRESARIAL · 12 MESES</span><h3 style="margin:10px 0 0">Mapa de relaciones</h3></div><div class="intel-actions"><button class="intel-btn active" onclick="filterIntel('all',this)">Todo</button><button class="intel-btn" onclick="filterIntel('finanzas',this)">Finanzas</button><button class="intel-btn" onclick="filterIntel('marketing',this)">Marketing</button><button class="intel-btn" onclick="filterIntel('operaciones',this)">Operaciones</button><button class="intel-btn" onclick="filterIntel('sustentabilidad',this)">Sustentabilidad</button></div></div>
-    <svg id="intelSvg" class="intel-map" viewBox="0 0 900 560" role="img" aria-label="Mapa interactivo de variables empresariales"></svg>
+   <div class="intel-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><span class="intel-tag">MODELO EMPRESARIAL · 12 MESES</span><h3 style="margin:10px 0 0">Mapa de relaciones</h3></div><div class="intel-actions"><button class="intel-btn active" onclick="filterIntel('all',this)">Todo</button><button class="intel-btn" onclick="filterIntel('finanzas',this)">Finanzas</button><button class="intel-btn" onclick="filterIntel('marketing',this)">Marketing</button><button class="intel-btn" onclick="filterIntel('operaciones',this)">Operaciones</button><button class="intel-btn" onclick="filterIntel('sustentabilidad',this)">Sustentabilidad</button><button class="intel-btn" id="intelImpactToggle" type="button" onclick="toggleIntelImpactMode()">Modo impacto: apagado</button><button class="intel-btn" type="button" onclick="clearIntelSelection()">Limpiar selección</button><select class="intel-btn" aria-label="Filtrar tipo de relación" onchange="filterIntelRelation(this.value)"><option value="all">Todas las relaciones</option><option value="formula_deterministica">Fórmulas e identidades</option><option value="supuesto_modelado">Supuestos de escenario</option><option value="hipotesis">Hipótesis</option><option value="proxy">Variables proxy</option><option value="indicador_derivado">Indicadores derivados</option><option value="asociacion_operativa">Asociaciones operativas</option><option value="dependencia_modelada">Dependencias modeladas</option></select></div></div>
+    <svg id="intelSvg" class="intel-map" viewBox="0 0 1080 760" role="img" aria-label="Mapa interactivo de variables empresariales"></svg>
     <div class="intel-legend"><span><i class="intel-dot" style="background:#2788db"></i>Finanzas</span><span><i class="intel-dot" style="background:#16a8c9"></i>Marketing</span><span><i class="intel-dot" style="background:#e5a52d"></i>Operaciones</span><span><i class="intel-dot" style="background:#32a77b"></i>Sustentabilidad</span></div>
     <div class="intel-source">Cada nodo corresponde a una variable calculada o registrada. Cada conexión representa una fórmula o relación definida en el modelo; no implica causalidad automática.</div>
    </div>
@@ -1074,17 +1252,33 @@ renderAll();
 <section id="intelrisk" class="page">
  <div class="page-header"><h2>Riesgos y diagnóstico</h2><p>Evaluación cuantitativa del escenario ficticio. Cada nivel se calcula con umbrales explícitos y variables del mismo modelo.</p></div>
  <div class="intel-kpis" id="riskKpis"></div><div class="intel-card" style="margin-top:18px"><h3>Exposición por dimensión</h3><div id="riskList" class="intel-risk" style="margin-top:16px"></div></div>
+ <div class="intel-card" style="margin-top:18px"><h3>Oportunidades y acciones priorizadas</h3><p class="intel-muted" style="font-size:12px;line-height:1.6;margin:8px 0 14px">Acciones generadas a partir de los factores del modelo. El impacto es una exposición calculable o una palanca de sensibilidad, no una promesa de resultado.</p><div id="recommendationList" class="intel-risk"></div></div>
  <div class="intel-card" style="margin-top:18px"><h3>Metodología y límites</h3><p class="intel-muted" style="line-height:1.7;font-size:13px">El índice global es una ponderación de exposición financiera, liquidez, concentración comercial, merma e intensidad energética. Los umbrales son reglas del modelo demostrativo, no una norma regulatoria ni una predicción. La calificación indica exposición relativa dentro del escenario ficticio.</p><div id="riskMethod" style="font-size:12px;line-height:1.8"></div></div>
 </section>
 <section id="intelsim" class="page">
- <div class="page-header"><h2>Simular decisiones</h2><p>Modifica supuestos y observa cómo se propagan los cambios por las variables relacionadas.</p></div>
- <div class="intel-grid"><div class="intel-card"><span class="intel-tag">ESCENARIO INTERACTIVO</span><h3 style="margin:12px 0">Ajusta las palancas del negocio</h3>
-  <div class="intel-control"><label for="simPrice">Cambio de precio promedio</label><strong id="simPriceVal">+0%</strong></div><input id="simPrice" type="range" min="-10" max="15" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simAds">Cambio en inversión publicitaria</label><strong id="simAdsVal">+0%</strong></div><input id="simAds" type="range" min="-50" max="100" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simEnergy">Reducción de consumo energético</label><strong id="simEnergyVal">0%</strong></div><input id="simEnergy" type="range" min="0" max="40" value="0" oninput="runIntelSimulation()">
-  <div class="intel-actions" style="margin-top:20px"><button class="intel-btn primary" onclick="resetIntelSimulation()">Restablecer escenario</button></div>
- </div><div class="intel-result" id="simResult"><span class="intel-tag">RESULTADO CALCULADO</span><h3 style="margin-top:14px;color:white">Utilidad mensual estimada</h3><strong id="simProfit">$0</strong><p id="simDelta" style="color:#8de2bf;margin:8px 0"></p><small id="simAssumptions" style="color:#b4c5d4;line-height:1.6"></small></div></div>
- <div class="intel-card" style="margin-top:18px"><h3>Propagación en el mapa</h3><p class="intel-muted" style="font-size:13px">Los nodos afectados cambian con el escenario activo. Selecciona una variable para ver el valor actualizado y su fórmula.</p><div id="simImpact" class="intel-risk" style="margin-top:15px"></div></div>
+ <div class="page-header"><h2>Simulador central de decisiones</h2><p>Prueba cambios comerciales, financieros, operativos y ambientales en un solo escenario. Cada resultado se recalcula y se refleja en el mapa inteligente.</p></div>
+ <div class="simulator-toolbar">
+  <div><span class="simulator-eyebrow">MODELO CENTRAL · 4 DIMENSIONES CONECTADAS</span><p>Parte de los datos del último mes y modifica las palancas para observar cómo cambian ventas, utilidad, punto de equilibrio e indicadores operativos.</p></div>
+  <div class="simulator-presets"><span>Escenarios rápidos</span><button type="button" class="sim-preset" onclick="presetIntelScenario('margin')">Proteger margen</button><button type="button" class="sim-preset" onclick="presetIntelScenario('growth')">Impulsar crecimiento</button><button type="button" class="sim-preset" onclick="presetIntelScenario('efficiency')">Eficiencia integral</button></div>
+ </div>
+ <div class="simulator-grid">
+  <div class="simulator-controls">
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>01</span><div><b>Producto y precio</b><small>Ticket promedio y contribución por orden</small></div></div><div class="intel-control"><label for="simPrice">Cambio en el precio promedio</label><strong id="simPriceVal">0%</strong></div><input class="sim-range" id="simPrice" type="range" min="-10" max="15" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">El modelo ajusta el volumen de clientes con una elasticidad precio de −0.65. Es un supuesto demostrativo, no una elasticidad observada.</p></div>
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>02</span><div><b>Marketing y crecimiento</b><small>Inversión comercial y demanda</small></div></div><div class="intel-control"><label for="simAds">Cambio en inversión publicitaria</label><strong id="simAdsVal">0%</strong></div><input class="sim-range" id="simAds" type="range" min="-50" max="100" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simDemand">Cambio adicional en volumen de clientes</label><strong id="simDemandVal">0%</strong></div><input class="sim-range" id="simDemand" type="range" min="-30" max="30" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">La respuesta de clientes a publicidad es una sensibilidad fija del modelo. El cambio de demanda se aplica por separado.</p></div>
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>03</span><div><b>Operaciones y estructura de costos</b><small>Insumos, merma y eficiencia interna</small></div></div><div class="intel-control"><label for="simCost">Cambio en costo variable de insumos</label><strong id="simCostVal">0%</strong></div><input class="sim-range" id="simCost" type="range" min="-20" max="30" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simWaste">Reducción de merma</label><strong id="simWasteVal">0%</strong></div><input class="sim-range" id="simWaste" type="range" min="0" max="60" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simFixed">Reducción de otros gastos fijos</label><strong id="simFixedVal">0%</strong></div><input class="sim-range" id="simFixed" type="range" min="0" max="25" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">La reducción de gastos fijos excluye la variación publicitaria y la parte energética modelada por separado.</p></div>
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>04</span><div><b>Sustentabilidad y liquidez</b><small>Consumo energético y caja disponible</small></div></div><div class="intel-control"><label for="simEnergy">Reducción de consumo eléctrico</label><strong id="simEnergyVal">0%</strong></div><input class="sim-range" id="simEnergy" type="range" min="0" max="40" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simCash">Cambio en caja disponible</label><strong id="simCashVal">0%</strong></div><input class="sim-range" id="simCash" type="range" min="-50" max="50" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">La caja modifica la cobertura de liquidez, no la utilidad del mes. La energía reduce consumo y aplica el ahorro supuesto en gastos fijos.</p></div>
+   <div class="simulator-control-actions"><button class="intel-btn primary" type="button" onclick="resetIntelSimulation()">Restablecer escenario</button><span>Los datos base no se modifican.</span></div>
+  </div>
+  <div class="simulator-output">
+   <div class="intel-result sim-main-result" id="simResult"><div class="sim-result-top"><span class="sim-result-label">RESULTADO DEL ESCENARIO</span><span class="sim-live"><i></i> Recalculado al mover las palancas</span></div><h3>Utilidad operativa mensual</h3><strong id="simProfit">$84,000</strong><p id="simDelta">Sin cambios frente al escenario base</p><div id="simAssumptions" class="sim-result-note">Modelo determinista sobre datos sintéticos de demostración. Los resultados son sensibilidades, no pronósticos.</div></div>
+   <div id="simKpis" class="intel-kpis sim-kpis"></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">COMPARACIÓN FINANCIERA</span><h3>Base frente al escenario</h3></div><span class="intel-tag">MXN / MES</span></div><div id="simCompare" class="sim-compare"></div></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">PRODUCTO Y PUNTO DE EQUILIBRIO</span><h3>¿Cuánto necesitas vender para no perder?</h3></div></div><div id="simBreakEvenPanel" class="sim-detail-grid"></div><p class="sim-caveat">PRISMA Lab calcula por producto cuando existen precio, unidades y costos directos e indirectos. Esta demostración de Intelligence no tiene un catálogo desglosado: usa el ticket promedio como unidad equivalente, por lo que no representa la rentabilidad de un SKU específico.</p></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">MARKETING Y CRECIMIENTO</span><h3>Actividad comercial del escenario</h3></div></div><div id="simCommercialPanel" class="sim-detail-grid"></div></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">OPERACIONES Y SUSTENTABILIDAD</span><h3>Uso de recursos y estructura de costos</h3></div></div><div id="simSustainabilityPanel" class="sim-detail-grid"></div><p class="sim-caveat">El archivo de demostración contiene series mensuales de energía y merma. Otros indicadores ambientales del mapa son proxies sintéticos y no se convierten aquí en un índice integral de sustentabilidad.</p></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">PROPAGACIÓN ENTRE VARIABLES</span><h3>Qué está cambiando en el negocio</h3></div><span class="intel-tag">CONECTADO AL MAPA</span></div><div id="simImpact" class="intel-risk sim-impact-list"></div><p class="sim-caveat">Las relaciones describen fórmulas y supuestos del modelo. Una conexión no demuestra causalidad ni garantiza que el resultado ocurra en una empresa real.</p></div>
+  </div>
+ </div>
 </section>
 <section id="inteldatos" class="page">
  <div class="page-header"><h2>Datos del negocio</h2><p>Base sintética de 12 meses utilizada para generar indicadores, riesgos y relaciones.</p></div>
@@ -1524,6 +1718,13 @@ renderAll();
         const deg = (s / 100) * 360;
         document.getElementById('scoreRing').style.background =
             `conic-gradient(var(--blue) 0deg ${deg}deg, var(--track) ${deg}deg 360deg)`;
+        const scorePayload = {
+            value: Math.round(s),
+            note: String(state.scoreNota || ''),
+            demo: /ilustrativo|ficticio|ejemplo/i.test(String(state.scoreNota || ''))
+        };
+        window.__PRISMA_DIAGNOSTIC_SCORE = scorePayload;
+        window.dispatchEvent(new CustomEvent('prisma:score-updated', { detail: scorePayload }));
     }
 
     function renderAreas() {
@@ -2592,41 +2793,102 @@ const ads=[14500,14600,15100,15000,15800,16200,16400,16900,17300,17000,17900,186
 const debt=310000,cash=148000,inventory=78000,avgTicket=114.4;
 const sum=a=>a.reduce((x,y)=>x+y,0), avg=a=>sum(a)/a.length, last=a=>a[a.length-1], fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n), pct=n=>(n*100).toFixed(1)+'%', clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const data=months.map((m,i)=>({m,ventas:revenue[i],variables:variable[i],fijos:fixed[i],utilidad:revenue[i]-variable[i]-fixed[i],clientes:customers[i],merma:waste[i],energia:energy[i],publicidad:ads[i]}));
-let scenario={price:0,ads:0,energy:0},selected=null,activeFilter='all';
+let scenario={price:0,ads:0,energy:0,demand:0,cost:0,cash:0,fixed:0,waste:0},selected=null,activeFilter='all',activeRelationFilter='all',intelImpactMode=false;
 const base={ventas:last(revenue),variables:last(variable),fijos:last(fixed),utilidad:last(revenue)-last(variable)-last(fixed),clientes:last(customers),merma:last(waste),energia:last(energy),publicidad:last(ads)};
 const fmtNode=(v,unit)=>unit==='MXN'?fmt(v):unit==='%'?v.toFixed(1)+'%':unit==='kWh'?Math.round(v).toLocaleString('es-MX')+' kWh':Math.round(v).toLocaleString('es-MX')+' '+unit;
-function calc(){
- const priceFactor=1+scenario.price/100;
- const demandElasticity= -0.65;
- const customerFactor=1+demandElasticity*scenario.price/100 + Math.max(0,scenario.ads)/100*.22 + Math.min(0,scenario.ads)/100*.08;
- const customersNow=base.clientes*customerFactor;
- const sales=base.ventas*priceFactor*customerFactor;
- const adCost=base.publicidad*(1+scenario.ads/100);
- const variableCost=base.variables*(customersNow/base.clientes)*(1-scenario.energy/100*.015);
- const fixedCost=base.fijos+(adCost-base.publicidad);
- const energyCostShare=.115;
- const energySaving=base.fijos*energyCostShare*scenario.energy/100;
- const profit=sales-variableCost-fixedCost+energySaving;
- const energyNow=base.energia*(1-scenario.energy/100);
- const wasteNow=base.merma*(1-scenario.energy/100*.04);
- return {sales,variableCost,fixedCost,profit,customersNow,adCost,energyNow,wasteNow,margin:sales>0?profit/sales:0,energySaving};
+// Capa analítica central: valida entradas y calcula una sola instantánea por escenario.
+const INTEL_MODEL_VERSION='1.1.0';
+const INTEL_SCENARIO_LIMITS={price:{min:-10,max:15},ads:{min:-50,max:100},energy:{min:0,max:40},demand:{min:-30,max:30},cost:{min:-20,max:30},cash:{min:-50,max:50},fixed:{min:0,max:25},waste:{min:0,max:60}};
+let analysisSnapshotCache=null;
+function getPrismaScoreSnapshot(){
+ const current=window.__PRISMA_DIAGNOSTIC_SCORE;
+ if(current&&Number.isFinite(Number(current.value))&&Number(current.value)>=0&&Number(current.value)<=100){
+  return {value:Number(current.value),note:String(current.note||''),demo:!!current.demo,source:current.demo?'Puntaje ilustrativo de demostración':'Puntaje recibido del diagnóstico'};
+ }
+ const el=document.getElementById('scoreNumber');
+ const noteEl=document.getElementById('scoreNota');
+ const value=el?Number(el.textContent.trim()):NaN;
+ if(Number.isFinite(value)&&value>=0&&value<=100){
+  const note=noteEl?noteEl.textContent.trim():'';
+  const demo=/ilustrativo|ficticio|ejemplo/i.test(note);
+  return {value,note,demo,source:demo?'Puntaje ilustrativo de demostración':'Puntaje recibido del diagnóstico'};
+ }
+ return {value:null,note:'Carga un Archivo PRISMA para consultar el puntaje de la empresa.',demo:false,source:'Diagnóstico pendiente'};
 }
-function riskModel(){
- const m=calc(),margin=clamp((.22-m.margin)/.22*100,0,100);
- const liquidity=clamp((3-(cash/(base.variables+base.fijos)*1))*35,0,100);
- const leverage=clamp((debt/(base.ventas*1.5))*100,0,100);
- const marketing=clamp((.48-(base.publicidad/base.ventas))/.48*70 + (1-avg(customers)/Math.max(...customers))*15,0,100);
+function validateIntelInputs(){
+ const errors=[],required=[['ventas',revenue],['costos variables',variable],['gastos fijos',fixed],['clientes',customers],['merma',waste],['energía',energy],['publicidad',ads]];
+ required.forEach(([name,values])=>{if(!Array.isArray(values)||values.length!==12||values.some(v=>!Number.isFinite(v)||v<0))errors.push(name+': se requieren 12 valores numéricos no negativos.')});
+ if(!Number.isFinite(cash)||cash<0||!Number.isFinite(debt)||debt<0)errors.push('Caja y deuda deben ser valores numéricos no negativos.');
+ Object.entries(INTEL_SCENARIO_LIMITS).forEach(([key,limits])=>{if(!Number.isFinite(Number(scenario[key]))||Number(scenario[key])<limits.min||Number(scenario[key])>limits.max)errors.push('Escenario '+key+' fuera del rango permitido.')});
+ return {valid:errors.length===0,errors};
+}
+function getAnalysisSnapshot(){
+ const validation=validateIntelInputs();if(!validation.valid)throw new Error(validation.errors.join(' '));
+ const scenarioKey=JSON.stringify({price:Number(scenario.price),ads:Number(scenario.ads),energy:Number(scenario.energy),demand:Number(scenario.demand),cost:Number(scenario.cost),cash:Number(scenario.cash),fixed:Number(scenario.fixed),waste:Number(scenario.waste)});
+ if(analysisSnapshotCache&&analysisSnapshotCache.key===scenarioKey)return analysisSnapshotCache.value;
+ const demandElasticity=-.65,advertisingResponse=Math.max(0,scenario.ads)/100*.22+Math.min(0,scenario.ads)/100*.08;
+ const customerFactor=1+demandElasticity*scenario.price/100+advertisingResponse,demandFactor=1+scenario.demand/100;
+ const customersNow=base.clientes*customerFactor*demandFactor,sales=base.ventas*(1+scenario.price/100)*customerFactor*demandFactor;
+ const adCost=base.publicidad*(1+scenario.ads/100);
+ const variableBeforeWaste=base.variables*(customersNow/base.clientes)*(1+scenario.cost/100)*(1-scenario.energy/100*.015);
+ const wasteSaving=variableBeforeWaste*(base.merma/100)*(scenario.waste/100),variableCost=Math.max(0,variableBeforeWaste-wasteSaving);
+ const energyCostShare=.115,energySaving=base.fijos*energyCostShare*scenario.energy/100;
+ const otherFixedSaving=base.fijos*(1-energyCostShare)*scenario.fixed/100;
+ const fixedCost=Math.max(0,base.fijos+(adCost-base.publicidad)-energySaving-otherFixedSaving);
+ const profit=sales-variableCost-fixedCost,energyNow=base.energia*(1-scenario.energy/100);
+ const wasteNow=base.merma*(1-scenario.waste/100),cashNow=cash*(1+scenario.cash/100),ordersNow=customersNow*.91;
+ const avgTicket=sales/Math.max(1,ordersNow),variablePerOrder=variableCost/Math.max(1,ordersNow),unitContribution=avgTicket-variablePerOrder;
+ const contributionMargin=sales>0?(sales-variableCost)/sales:0,breakEvenPossible=unitContribution>0&&contributionMargin>0;
+ const breakEvenOrders=breakEvenPossible?fixedCost/unitContribution:0,breakEvenSales=breakEvenPossible?fixedCost/contributionMargin:0;
+ const safetyMargin=sales>0?(sales-breakEvenSales)/sales*100:0,energyIntensity=energyNow/Math.max(1,sales/1000);
+ const metrics={sales,variableCost,variableBeforeWaste,fixedCost,profit,customersNow,adCost,energyNow,wasteNow,cashNow,margin:sales>0?profit/sales:0,energySaving,otherFixedSaving,wasteSaving,ordersNow,avgTicket,variablePerOrder,unitContribution,unitOperatingResult:profit/Math.max(1,ordersNow),contributionMargin,breakEvenOrders,breakEvenSales,safetyMargin,energyIntensity,cashCoverage:cashNow/Math.max(1,variableCost+fixedCost),campaignReach:adCost*7.8,cac:adCost/Math.max(1,customersNow*.18),salesPerAdvertising:adCost>0?sales/adCost:0,salesChange:sales-base.ventas};
+ if(Object.values(metrics).some(v=>!Number.isFinite(v)))throw new Error('El motor produjo un indicador no finito; revisa los datos de entrada.');
+ const snapshot=Object.freeze({modelVersion:INTEL_MODEL_VERSION,scenario:Object.freeze({price:Number(scenario.price),ads:Number(scenario.ads),energy:Number(scenario.energy),demand:Number(scenario.demand),cost:Number(scenario.cost),cash:Number(scenario.cash),fixed:Number(scenario.fixed),waste:Number(scenario.waste)}),metrics:Object.freeze(metrics),flags:Object.freeze({breakEvenPossible}),provenance:Object.freeze({
+  source:'Datos sintéticos de demostración · Café Jhoon Deer Adams',period:'Diciembre 2025 – noviembre 2026',classification:'Indicadores calculados sobre supuestos explícitos',
+  formulas:Object.freeze({sales:'ventas_base × (1 + cambio_precio) × factor_clientes × factor_demanda',customersNow:'clientes_base × (1 − 0.65 × cambio_precio + respuesta_publicidad) × factor_demanda',variableBeforeWaste:'costo_variable_base × volumen_relativo × (1 + cambio_costo_insumos) × ajuste_energético',wasteSaving:'costo_variable_antes_de_merma × tasa_merma_base × porcentaje_reducción_de_merma',variableCost:'costo_variable_antes_de_merma − ahorro_por_merma',fixedCost:'gasto_fijo_base + variación_publicitaria − ahorro_energético − ahorro_de_otros_gastos_fijos',profit:'ventas − costos_variables − gastos_fijos_ajustados',unitContribution:'ticket_promedio − costo_variable_por_orden',breakEvenOrders:'gastos_fijos_ajustados / contribución_por_orden',breakEvenSales:'gastos_fijos_ajustados / margen_de_contribución',energyIntensity:'kWh / (ventas / 1,000)',cashNow:'caja_base × (1 + variación_de_caja)'}),
+  assumptions:Object.freeze({priceElasticity:-.65,adsResponsePositive:.22,adsResponseNegative:.08,energyFixedCostShare:.115,energyVariableCostEffect:.015,wasteSavingUsesLatestObservedWasteRate:true,ordersPerCustomer:.91,fixedCostReductionExcludesAdvertisingAndEnergy:true,campaignReachMultiplier:7.8,cacAttributedCustomerShare:.18,cashShockChangesLiquidityOnly:true,productUnit:'Ticket promedio / orden equivalente; no es un producto individual del catálogo'})
+ })});
+ analysisSnapshotCache={key:scenarioKey,value:snapshot};return snapshot;
+}
+function calc(){return getAnalysisSnapshot().metrics;}
+function riskModel(snapshot=getAnalysisSnapshot()){
+ const m=snapshot.metrics,margin=clamp((.22-m.margin)/.22*100,0,100);
+ const liquidityMonths=m.cashNow/Math.max(1,m.variableCost+m.fixedCost);
+ const liquidity=clamp((3-liquidityMonths)/3*100,0,100);
+ const leverage=clamp((debt/(Math.max(1,m.sales)*1.5))*100,0,100);
+ const marketing=clamp(((m.adCost/Math.max(1,m.sales))/.48)*70 + (1-avg(customers)/Math.max(...customers))*15,0,100);
  const wasteRisk=clamp((m.wasteNow-3)*12,0,100);
  const energyRisk=clamp((m.energyNow/Math.max(1,m.sales)*1000-18)*4,0,100);
- const risks=[{id:'margin',name:'Presión sobre el margen',area:'Finanzas',score:margin,weight:.25,detail:'Se compara el margen operativo con el umbral interno de referencia del 22%.',formula:'max(0, (22% − margen) / 22% × 100)'},{id:'liquidity',name:'Cobertura de liquidez',area:'Finanzas',score:liquidity,weight:.22,detail:'La caja disponible se contrasta con el gasto operativo mensual estimado.',formula:'Exposición basada en meses de cobertura frente a 3 meses objetivo.'},{id:'leverage',name:'Carga de deuda',area:'Finanzas',score:leverage,weight:.18,detail:'La deuda se compara con 1.5 meses de ventas como umbral demostrativo.',formula:'min(100, deuda / (ventas × 1.5) × 100)'},{id:'marketing',name:'Eficiencia comercial',area:'Marketing',score:marketing,weight:.15,detail:'Se pondera la proporción de publicidad sobre ventas y la variabilidad reciente de clientes.',formula:'Regla compuesta de intensidad publicitaria y estabilidad de clientes.'},{id:'waste',name:'Merma de insumos',area:'Operaciones',score:wasteRisk,weight:.12,detail:'La merma observada se compara con una referencia operativa del 3%.',formula:'max(0, (merma % − 3%) × 12)'},{id:'energy',name:'Intensidad energética',area:'Sustentabilidad',score:energyRisk,weight:.08,detail:'Consumo eléctrico normalizado por ventas; sirve como señal de eficiencia, no como huella de carbono.',formula:'Exposición por kWh relativo a ventas frente al umbral interno.'}];
+ const risks=[{id:'margin',name:'Presión sobre el margen',area:'Finanzas',score:margin,weight:.25,detail:'Se compara el margen operativo con el umbral interno de referencia del 22%.',formula:'max(0, (22% − margen) / 22% × 100)'},{id:'liquidity',name:'Cobertura de liquidez',area:'Finanzas',score:liquidity,weight:.22,detail:'La caja disponible se compara con el gasto operativo del escenario activo.',formula:'cobertura = caja / (costos variables + gastos fijos); riesgo = max(0, (3 − cobertura) / 3 × 100).'},{id:'leverage',name:'Carga de deuda',area:'Finanzas',score:leverage,weight:.18,detail:'La deuda se compara con 1.5 meses de ventas como umbral demostrativo.',formula:'min(100, deuda / (ventas del escenario × 1.5) × 100)'},{id:'marketing',name:'Presión de inversión comercial',area:'Marketing',score:marketing,weight:.15,detail:'Se pondera el gasto publicitario relativo a las ventas del escenario y la variabilidad histórica de clientes.',formula:'(publicidad / ventas) / 48% × 70 + variabilidad histórica de clientes × 15.'},{id:'waste',name:'Merma de insumos',area:'Operaciones',score:wasteRisk,weight:.12,detail:'La merma observada se compara con una referencia operativa del 3%.',formula:'max(0, (merma % − 3%) × 12)'},{id:'energy',name:'Intensidad energética',area:'Sustentabilidad',score:energyRisk,weight:.08,detail:'Consumo eléctrico normalizado por ventas; sirve como señal de eficiencia, no como huella de carbono.',formula:'Exposición por kWh relativo a ventas frente al umbral interno.'}];
  const total=risks.reduce((a,r)=>a+r.score*r.weight,0);
- return {risks,total:Math.round(total),level:total<30?'Controlado':total<60?'Atención':'Elevado'};
+ return {risks,total:Math.round(total),level:total<30?'Controlado':total<60?'Atención':'Elevado',methodology:{classification:'Heurística demostrativa; no es probabilidad estadística',weightsSum:risks.reduce((a,r)=>a+r.weight,0),thresholds:{marginReference:.22,liquidityTargetMonths:3,debtToSalesReference:1.5,marketingSpendToSalesReference:.48,wasteReferencePercent:3,energyIntensityReference:18},liquidityCoverageMonths:liquidityMonths,source:'Umbrales internos ilustrativos sobre datos sintéticos; requieren calibración con datos reales.'}};
+}
+function recommendationModel(snapshot=getAnalysisSnapshot(),risk=riskModel(snapshot)){
+ const m=snapshot.metrics,items=[];
+ const add=(id,title,why,variables,impact,cost,viability,urgency,dependencies,sideEffects,evidence,action)=>{
+  const impactScore=Math.round(risk.risks.find(x=>x.id===id)?.score||0);
+  const costScore=cost==='Bajo'?100:cost==='Medio'?65:35;
+  const score=Math.round(impactScore*.4+urgency*.25+viability*.2+costScore*.15);
+  items.push({id,title,why,variables,impact,cost,costScore,impactScore,viability,urgency,dependencies,sideEffects,evidence,action,priority:score});
+ };
+ if(m.margin<.22)add('margin','Proteger el margen operativo','El margen del escenario está por debajo de la referencia interna del 22%.','Ventas, costo variable y gasto fijo','Cada punto porcentual de margen equivale a '+fmt(m.sales*.01)+' de utilidad mensual, manteniendo ventas constantes.','Medio',65,85,'Validar precios, mezcla de productos y estructura de costos.','Subir precios puede reducir volumen; recortar costos puede afectar calidad o servicio.','Margen = utilidad operativa / ventas. Referencia ilustrativa: 22%.','Comparar margen por producto y probar ajustes pequeños antes de aplicarlos.');
+ const liquidityMonths=m.cashNow/Math.max(1,m.variableCost+m.fixedCost);
+ if(liquidityMonths<3)add('liquidity','Fortalecer cobertura de caja','La caja cubre '+liquidityMonths.toFixed(1)+' meses del gasto operativo modelado, por debajo del objetivo de 3 meses.','Caja, gastos operativos y calendario de pagos','Brecha de cobertura: '+fmt(Math.max(0,3*(m.variableCost+m.fixedCost)-cash))+' para alcanzar tres meses al nivel actual de gasto.','Medio',70,90,'Proyección semanal de cobros y pagos; separar gastos comprometidos.','Aplazar pagos puede generar recargos o afectar proveedores.','Cobertura = caja / (costos variables + gastos fijos). Objetivo interno: 3 meses.','Construir flujo de caja de 13 semanas y priorizar vencimientos.');
+ if(m.wasteNow>3){
+  const exposure=m.variableCost*m.wasteNow/100;
+  add('waste','Reducir merma de insumos','La merma modelada supera la referencia operativa del 3%.','Merma, costo de insumos y utilidad','Exposición aproximada: '+fmt(exposure)+' al mes si la tasa de merma se aplica al costo variable.','Bajo',82,78,'Medir merma por insumo, turno y producto; validar que la tasa se aplique sobre la misma base.','Reducir inventario sin pronóstico puede provocar faltantes y ventas perdidas.','Exposición ilustrativa = costo variable × tasa de merma. No se descuenta dos veces de utilidad.','Registrar mermas por causa y atacar primero los insumos de mayor costo.');
+ }
+ const energyIntensity=m.energyNow/Math.max(1,m.sales)*1000;
+ if(energyIntensity>18)add('energy','Mejorar intensidad energética','El consumo por cada $1,000 de ventas supera el umbral interno de 18 kWh.','Consumo eléctrico, ventas y costos fijos','Intensidad actual: '+energyIntensity.toFixed(1)+' kWh por cada $1,000 de ventas. El ahorro monetario requiere una tarifa eléctrica validada.','Medio',68,72,'Obtener recibos CFE, horarios de operación y mediciones por equipo.','Cambiar horarios o equipos puede afectar operación y confort.','Intensidad = kWh / ventas × 1,000. Umbral demostrativo, no normativo.','Medir consumo por equipo y comparar kWh por hora de operación.');
+ const marketingRisk=risk.risks.find(x=>x.id==='marketing');
+ if(marketingRisk&&marketingRisk.score>25)add('marketing','Medir rentabilidad de campañas','El modelo detecta exposición en intensidad publicitaria y estabilidad de clientes, pero no cuenta con atribución observada.','Publicidad, clientes nuevos, ventas y CAC','No se cuantifica retorno hasta contar con conversiones y clientes atribuibles por campaña.','Bajo',76,82,'Etiquetar campañas y capturar origen de cada cliente nuevo.','Atribución incompleta puede sesgar decisiones de inversión.','CAC actual usa una proporción supuesta de nuevos clientes; no es CAC observado.','Medir conversiones y margen por campaña antes de aumentar presupuesto.');
+ return items.sort((a,b)=>b.priority-a.priority);
 }
 const nodes=[
 {id:'sales',name:'Ventas mensuales',area:'finanzas',x:160,y:125,unit:'MXN',get:()=>calc().sales,source:'Registro sintético de ventas mensuales',method:'Suma de ventas del periodo; escenario actual si hay simulación.'},
 {id:'profit',name:'Utilidad operativa',area:'finanzas',x:350,y:105,unit:'MXN',get:()=>calc().profit,source:'Ventas menos costos variables y fijos',method:'Utilidad = ventas − costos variables − gastos fijos + ahorro energético modelado.'},
 {id:'margin',name:'Margen operativo',area:'finanzas',x:535,y:140,unit:'%',get:()=>calc().margin*100,source:'Calculado a partir de ventas y utilidad',method:'Utilidad operativa / ventas × 100.'},
-{id:'cash',name:'Liquidez disponible',area:'finanzas',x:165,y:280,unit:'MXN',get:()=>cash,source:'Saldo sintético de caja y bancos',method:'Saldo disponible / gasto operativo mensual para cobertura.'},
+{id:'cash',name:'Liquidez disponible',area:'finanzas',x:165,y:280,unit:'MXN',get:()=>calc().cashNow,source:'Saldo sintético de caja y bancos',method:'Saldo disponible / gasto operativo mensual para cobertura.'},
 {id:'debt',name:'Deuda total',area:'finanzas',x:350,y:275,unit:'MXN',get:()=>debt,source:'Saldo sintético de deuda',method:'Deuda / ventas mensuales para medir carga relativa.'},
 {id:'ticket',name:'Ticket promedio',area:'marketing',x:700,y:115,unit:'MXN',get:()=>calc().sales/calc().customersNow,source:'Ventas / clientes estimados',method:'Ventas mensuales divididas entre clientes.'},
 {id:'customers',name:'Clientes mensuales',area:'marketing',x:700,y:255,unit:'clientes',get:()=>calc().customersNow,source:'Conteo sintético de tickets/clientes',method:'Base de clientes ajustada por elasticidad de precio y respuesta supuesta a publicidad.'},
@@ -2634,7 +2896,38 @@ const nodes=[
 {id:'variable',name:'Costo de insumos',area:'operaciones',x:350,y:435,unit:'MXN',get:()=>calc().variableCost,source:'Compras e insumos sintéticos',method:'Costo variable base ajustado proporcionalmente al volumen de clientes.'},
 {id:'waste',name:'Merma de insumos',area:'operaciones',x:160,y:445,unit:'%',get:()=>calc().wasteNow,source:'Merma mensual registrada',method:'Porcentaje de merma; el escenario energético aplica solo una reducción supuesta pequeña.'},
 {id:'energy',name:'Consumo eléctrico',area:'sustentabilidad',x:535,y:470,unit:'kWh',get:()=>calc().energyNow,source:'Lectura mensual sintética de electricidad',method:'Consumo base × (1 − reducción energética).'},
-{id:'fixed',name:'Gastos fijos',area:'finanzas',x:535,y:320,unit:'MXN',get:()=>calc().fixedCost,source:'Renta, nómina y servicios; publicidad incorporada como gasto de escenario',method:'Gasto fijo base + variación de publicidad − ahorro energético.'}
+{id:'fixed',name:'Gastos fijos',area:'finanzas',x:535,y:320,unit:'MXN',get:()=>calc().fixedCost,source:'Renta, nómina y servicios; publicidad incorporada como gasto de escenario',method:'Gasto fijo base + variación de publicidad − ahorro energético.'},
+{id:'orders',name:'Órdenes atendidas',area:'marketing',x:0,y:0,unit:'órdenes',get:()=>Math.round(calc().ordersNow),source:'Registro sintético de punto de venta',method:'Clientes estimados × 91% de conversión a orden; supuesto operativo.'},
+{id:'avgTicket',name:'Consumo por orden',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().avgTicket,source:'Ventas y órdenes estimadas',method:'Ventas del periodo / órdenes atendidas.'},
+{id:'repeat',name:'Clientes recurrentes',area:'marketing',x:0,y:0,unit:'%',get:()=>34.5,source:'Cohortes sintéticas de clientes',method:'Proporción asumida de clientes que regresan dentro del periodo.'},
+{id:'reach',name:'Alcance de campañas',area:'marketing',x:0,y:0,unit:'personas',get:()=>Math.round(calc().campaignReach),source:'Panel sintético de campañas',method:'Inversión publicitaria × alcance supuesto de 7.8 personas por peso; proxy ilustrativo.'},
+{id:'conversion',name:'Conversión digital',area:'marketing',x:0,y:0,unit:'%',get:()=>3.8,source:'Embudo digital sintético',method:'Órdenes atribuibles a campaña / visitas estimadas; supuesto de demostración.'},
+{id:'cac',name:'Costo de adquisición',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().cac,source:'Inversión y nuevos clientes estimados',method:'Publicidad / nuevos clientes atribuidos (18% de clientes; supuesto).'},
+{id:'payroll',name:'Nómina mensual',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>61000,source:'Desglose sintético de gastos',method:'Estimación de nómina incluida dentro de gastos fijos.'},
+{id:'rent',name:'Renta del local',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>18000,source:'Desglose sintético de gastos',method:'Estimación mensual incluida dentro de gastos fijos.'},
+{id:'utilities',name:'Servicios del local',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>base.fijos*.115,source:'Asignación sintética de gastos fijos',method:'Proporción estimada de servicios dentro de gastos fijos; no equivale solo a electricidad.'},
+{id:'grossProfit',name:'Utilidad bruta',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().sales-calc().variableCost,source:'Ventas y costo variable',method:'Ventas − costo variable de insumos.'},
+{id:'opex',name:'Gasto operativo',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().fixedCost,source:'Gastos fijos y publicidad',method:'Gastos fijos + inversión publicitaria; rubros separados en el modelo.'},
+{id:'debtRatio',name:'Deuda / ventas',area:'finanzas',x:0,y:0,unit:'%',get:()=>debt/Math.max(1,calc().sales)*100,source:'Saldo de deuda y ventas mensuales',method:'Deuda total / ventas del último mes × 100; indicador de exposición, no capacidad de pago.'},
+{id:'liquidity',name:'Meses de liquidez',area:'finanzas',x:0,y:0,unit:'meses',get:()=>calc().cashNow/Math.max(1,calc().variableCost+calc().fixedCost),source:'Caja disponible y costos mensuales',method:'Saldo de caja / (costo variable + gastos fijos); cobertura mensual aproximada.'},
+{id:'cashCover',name:'Cobertura de caja',area:'finanzas',x:0,y:0,unit:'meses',get:()=>calc().cashCoverage,source:'Caja y costos del último mes',method:'Caja disponible / (costos variables + gastos fijos); meses equivalentes aproximados.'},
+{id:'beans',name:'Compra de café',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.31,source:'Desglose sintético de compras',method:'31% del costo variable asignado a café en grano; supuesto de mezcla.'},
+{id:'milk',name:'Compra de lácteos',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.19,source:'Desglose sintético de compras',method:'19% del costo variable asignado a lácteos; supuesto de mezcla.'},
+{id:'food',name:'Compra de alimentos',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.27,source:'Desglose sintético de compras',method:'27% del costo variable asignado a alimentos; supuesto de mezcla.'},
+{id:'packaging',name:'Empaques y desechables',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.11,source:'Desglose sintético de compras',method:'11% del costo variable asignado a empaques; supuesto de mezcla.'},
+{id:'inventoryTurn',name:'Rotación de inventario',area:'operaciones',x:0,y:0,unit:'veces/mes',get:()=>calc().variableCost/Math.max(1,78000),source:'Costo variable e inventario estimado',method:'Costo variable mensual / inventario promedio supuesto de $78,000.'},
+{id:'wasteCost',name:'Costo estimado de merma',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>calc().variableCost*calc().wasteNow/100,source:'Costo variable y porcentaje de merma',method:'Costo variable × tasa de merma; aproximación para dimensionar exposición.'},
+{id:'ordersPerStaff',name:'Órdenes por colaborador',area:'operaciones',x:0,y:0,unit:'órdenes',get:()=>Math.round(calc().ordersNow/9),source:'Órdenes estimadas y plantilla',method:'Órdenes estimadas / 9 colaboradores supuestos.'},
+{id:'water',name:'Consumo de agua',area:'sustentabilidad',x:0,y:0,unit:'m³',get:()=>42.6,source:'Medición ambiental sintética',method:'Consumo mensual supuesto de 42.6 m³; requiere medidor real para validar.'},
+{id:'energyPerSale',name:'Energía por $1,000',area:'sustentabilidad',x:0,y:0,unit:'kWh',get:()=>calc().energyIntensity,source:'Lectura eléctrica y ventas',method:'kWh mensuales / (ventas en miles de pesos).'},
+{id:'waterPerOrder',name:'Agua por orden',area:'sustentabilidad',x:0,y:0,unit:'litros',get:()=>42.6*1000/Math.max(1,calc().ordersNow),source:'Agua estimada y órdenes',method:'m³ × 1,000 / órdenes; indicador sintético.'},
+{id:'carbonProxy',name:'Huella eléctrica estimada',area:'sustentabilidad',x:0,y:0,unit:'kg CO₂e',get:()=>calc().energyNow*.45,source:'Consumo eléctrico y factor ilustrativo',method:'kWh × factor demostrativo 0.45 kg CO₂e/kWh; no sustituye factor oficial ni inventario GEI.'}
+
+,
+{id:'unitContribution',name:'Contribución por orden',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().unitContribution,source:'Ticket promedio y costo variable por orden',method:'Contribución = ticket promedio − costo variable por orden; la orden es una unidad equivalente de esta demo.'},
+{id:'breakEvenOrders',name:'Órdenes de equilibrio',area:'finanzas',x:0,y:0,unit:'órdenes',get:()=>calc().breakEvenOrders,source:'Gastos fijos y contribución promedio',method:'Órdenes de equilibrio = gastos fijos ajustados / contribución por orden; aplica al ticket equivalente.'},
+{id:'breakEvenSales',name:'Ventas de equilibrio',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().breakEvenSales,source:'Gastos fijos y margen de contribución',method:'Ventas de equilibrio = gastos fijos ajustados / margen de contribución.'},
+{id:'wasteSaving',name:'Ahorro modelado por merma',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>calc().wasteSaving,source:'Costo variable y tasa de merma mensual',method:'Costo variable antes de la mejora × merma base × porcentaje de reducción supuesto.'}
 ];
 const edges=[
 ['sales','profit','Ventas alimentan la utilidad','La utilidad parte de los ingresos y descuenta costos.','Identidad contable',1],
@@ -2650,30 +2943,265 @@ const edges=[
 ['waste','variable','Merma eleva costo efectivo','La merma es una señal operativa relacionada con el costo de insumos; no se suma dos veces al costo calculado.','Relación operativa',.7],
 ['energy','fixed','Energía y gastos fijos','El consumo energético se vincula a una fracción estimada de gastos fijos.','Supuesto de asignación',.7],
 ['energy','profit','Ahorro energético y utilidad','La reducción de energía genera ahorro sobre la proporción de gasto fijo asignada.','Modelo de escenario',.8],
-['sales','ads','Ventas e intensidad publicitaria','La inversión se analiza como proporción de ventas.','Indicador derivado',.8]
+['sales','ads','Ventas e intensidad publicitaria','La inversión se analiza como proporción de ventas.','Indicador derivado',.8],
+['ads','reach','Inversión amplía alcance','Alcance estimado = inversión × factor de exposición supuesto.','Supuesto de marketing',.4],
+['reach','conversion','Alcance y conversión','El alcance alimenta visitas y oportunidades; la tasa es un supuesto del embudo.','Hipótesis de embudo',.35],
+['conversion','orders','Conversión y órdenes','La conversión transforma visitas atribuibles en órdenes estimadas.','Modelo de atribución',.4],
+['orders','customers','Órdenes y clientes','Las órdenes se usan para aproximar clientes atendidos.','Proxy operativo',.7],
+['orders','avgTicket','Órdenes y consumo por orden','Consumo por orden = ventas / órdenes.','Identidad derivada',1],
+['avgTicket','sales','Consumo medio y ventas','Ventas = órdenes × consumo medio por orden.','Identidad comercial',1],
+['repeat','customers','Recurrencia y demanda','La recurrencia contribuye a la base de clientes; no se infiere causalidad con estos datos.','Hipótesis comercial',.3],
+['ads','cac','Publicidad y adquisición','Costo de adquisición = publicidad / nuevos clientes atribuidos estimados.','Indicador derivado',.7],
+['payroll','opex','Nómina y gasto operativo','La nómina es un componente del gasto fijo.','Desglose sintético',.8],
+['rent','opex','Renta y gasto operativo','La renta es un componente del gasto fijo.','Desglose sintético',.8],
+['utilities','opex','Servicios y gasto operativo','Los servicios forman parte de la estructura fija estimada.','Desglose sintético',.7],
+['grossProfit','profit','Utilidad bruta y operativa','Utilidad operativa parte de la utilidad bruta y descuenta gastos operativos.','Identidad contable simplificada',.9],
+['opex','profit','Gastos y utilidad','Un mayor gasto operativo reduce utilidad, manteniendo lo demás constante.','Identidad contable',1],
+['debt','debtRatio','Deuda relativa a ventas','Deuda / ventas compara saldo financiero con actividad mensual.','Indicador derivado',1],
+['cash','cashCover','Caja y cobertura','La cobertura aproxima cuántos meses de costos puede cubrir la caja.','Indicador derivado',1],
+['beans','variable','Café y costo de insumos','El café representa una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['milk','variable','Lácteos y costo de insumos','Los lácteos representan una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['food','variable','Alimentos y costo de insumos','Los alimentos representan una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['packaging','variable','Empaques y costo de insumos','Los empaques representan una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['inventoryTurn','variable','Rotación y compras','La rotación relaciona consumo mensual con inventario promedio.','Indicador operativo',.7],
+['waste','wasteCost','Merma y costo potencial','Costo estimado de merma = costo variable × tasa de merma.','Estimación derivada',.8],
+['wasteCost','profit','Merma y rentabilidad','La merma representa una exposición dentro del costo de insumos; no se descuenta dos veces.','Relación de exposición',.65],
+['orders','ordersPerStaff','Carga por colaborador','Órdenes estimadas divididas entre plantilla supuesta.','Indicador de productividad',.8],
+['energy','energyPerSale','Consumo y eficiencia energética','kWh por cada $1,000 de ventas permite comparar intensidad energética.','Indicador derivado',1],
+['water','waterPerOrder','Agua y actividad','Litros estimados por orden relacionan recurso hídrico con volumen atendido.','Indicador derivado',.8],
+['energy','carbonProxy','Electricidad y emisiones estimadas','Se aplica un factor ilustrativo de emisión; requiere validación con factor oficial.','Estimación ambiental',.35],
+['energyPerSale','profit','Eficiencia energética y margen','La intensidad puede señalar oportunidades de ahorro; no demuestra impacto causal en utilidad.','Hipótesis de eficiencia',.3],
+['waterPerOrder','orders','Agua por orden y volumen','Indicador de intensidad hídrica normalizado por actividad.','Indicador ambiental',.8],
+['grossProfit','margin','Utilidad bruta y margen','La utilidad bruta aporta a la formación del margen operativo.','Relación contable',.9],
+['cac','customers','Adquisición y clientes','El costo de adquisición aproxima el gasto para atraer clientes nuevos.','Indicador comercial',.65]
+
+,
+['ticket','unitContribution','Ticket promedio y contribución','Contribución por orden = ticket promedio menos costo variable por orden.','Fórmula',1],
+['variable','unitContribution','Costo variable reduce contribución','El costo variable promedio por orden se resta al ticket promedio.','Fórmula',1],
+['fixed','breakEvenOrders','Gastos fijos y órdenes de equilibrio','Órdenes de equilibrio = gastos fijos ajustados / contribución por orden.','Fórmula',1],
+['unitContribution','breakEvenOrders','Contribución determina equilibrio','Una mayor contribución reduce las órdenes necesarias para cubrir los gastos fijos, manteniendo lo demás constante.','Fórmula',1],
+['breakEvenOrders','breakEvenSales','Órdenes y ventas de equilibrio','Ventas de equilibrio = órdenes necesarias × ticket promedio.','Fórmula',1],
+['waste','wasteSaving','Merma y ahorro potencial','La reducción de merma genera un ahorro estimado sobre el costo variable; depende de un supuesto del modelo.','Supuesto de escenario',.75],
+['wasteSaving','variable','Ahorro por merma y costo de insumos','El ahorro modelado reduce el costo variable del escenario; no se descuenta por segunda vez.','Modelo de escenario',.85]
 ];
+// Taxonomía explícita: el peso heredado del grafo expresa relevancia dentro del modelo, nunca confianza estadística.
+function describeRelationship(edge){
+ const method=String(edge[4]||''),textual=(method+' '+edge[3]).toLowerCase();
+ let kind='dependencia_modelada',label='Dependencia modelada',evidence='Regla declarada en el modelo de demostración',confidence='No calibrada';
+ if(/identidad|fórmula/.test(textual)){kind='formula_deterministica';label='Fórmula o identidad';evidence='Relación algebraica explícita en el modelo';confidence='Alta para la fórmula; datos sintéticos';}
+ else if(/hipótesis/.test(textual)){kind='hipotesis';label='Hipótesis';evidence='Proposición conceptual no contrastada estadísticamente';confidence='Baja · requiere validación';}
+ else if(/supuesto|escenario|asignación|sensibilidad/.test(textual)){kind='supuesto_modelado';label='Supuesto de escenario';evidence='Coeficiente o regla fijada para la demostración';confidence='Exploratoria · no empírica';}
+ else if(/proxy/.test(textual)){kind='proxy';label='Variable proxy';evidence='Aproximación indirecta a una variable no observada';confidence='Limitada · depende de la proxy';}
+ else if(/indicador|estimación|desglose/.test(textual)){kind='indicador_derivado';label='Indicador o desglose derivado';evidence='Cálculo o asignación derivada de variables del modelo';confidence='Depende de los datos y supuestos fuente';}
+ else if(/riesgo|exposición|operativa|productividad|ambiental/.test(textual)){kind='asociacion_operativa';label='Asociación operativa';evidence='Regla de interpretación o exposición definida';confidence='No causal · no calibrada';}
+ const direction=/reduce|reduc|disminu|eleva|aument|resta|descuenta|negativ/i.test(edge[3])?'Efecto inverso o reductor descrito':/alimenta|genera|aporta|transforma|determina|relaciona/i.test(edge[3])?'Dirección descrita desde origen hacia destino':'Dirección de dependencia declarada';
+ const limits=kind==='formula_deterministica'?'La identidad no demuestra que los datos de entrada sean reales o completos.':kind==='hipotesis'?'No debe interpretarse como causalidad demostrada ni como correlación observada.':kind==='supuesto_modelado'?'El efecto depende del coeficiente supuesto; debe calibrarse con datos históricos.':kind==='proxy'?'La aproximación puede diferir del fenómeno real y requiere validación.':'La relación representa la lógica de esta demo, no una estimación estadística.';
+ return {kind,label,evidence,confidence,direction,limits,relevance:Number(edge[5])};
+}
+function validateRelationshipGraph(){
+ const ids=new Set(nodes.map(n=>n.id)),duplicates=nodes.filter((n,i)=>nodes.findIndex(x=>x.id===n.id)!==i).map(n=>n.id);
+ const invalid=edges.filter(e=>!ids.has(e[0])||!ids.has(e[1])||e[0]===e[1]);
+ return {valid:duplicates.length===0&&invalid.length===0,duplicateNodeIds:[...new Set(duplicates)],invalidEdges:invalid.length,nodeCount:nodes.length,edgeCount:edges.length};
+}
+const areaLayout={finanzas:{cx:265,cy:220},marketing:{cx:815,cy:220},operaciones:{cx:265,cy:570},sustentabilidad:{cx:815,cy:570}};
+const areaIndex={};nodes.forEach(n=>{const a=areaIndex[n.area]||0;areaIndex[n.area]=a+1;const p=areaLayout[n.area],col=a%3,row=Math.floor(a/3);n.x=p.cx-142+col*142;n.y=p.cy-105+row*51;});
 function nodeBy(id){return nodes.find(n=>n.id===id)}
-function renderKpis(){const c=calc(),r=riskModel();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
+function renderKpis(){const c=calc(),r=riskModel(),ps=getPrismaScoreSnapshot();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level],['Score PRISMA',ps.value===null?'Pendiente':ps.value+'/100',ps.source]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
+function intelAlerts(){
+ const c=calc(),S={};
+ if(c.wasteNow>3){S.waste=Math.min(1,(c.wasteNow-3)/4);S.wasteCost=S.waste;S.variable=S.waste*.8}
+ const ei=c.energyNow/Math.max(1,c.sales)*1000;if(ei>18){S.energyPerSale=Math.min(1,(ei-18)/12+.4);S.energy=S.energyPerSale*.85}
+ const lm=c.cashNow/Math.max(1,c.variableCost+c.fixedCost);if(lm<3){S.cash=Math.min(1,(3-lm)/3);S.liquidity=S.cash}
+ if(c.margin<.22)S.profit=Math.min(1,(.22-c.margin)/.1+.4);
+ const ar=c.adCost/Math.max(1,c.sales);if(ar>.07){S.ads=Math.min(1,(ar-.07)/.05+.4)}
+ const list=[],byEdge={},nodesA={},P={};
+ edges.forEach((e,i)=>{const a=nodeBy(e[0]),b=nodeBy(e[1]);if(!a||!b||a.area===b.area)return;const lvl=(S[e[0]]||0)*(e[5]||.5);if(lvl<.25)return;const al={i,a:a.area,b:b.area,lvl,sev:lvl>=.55?'high':'med',src:a,dst:b,e};list.push(al);byEdge[i]=al;nodesA[a.id]=1;nodesA[b.id]=1;const k=a.area+'>'+b.area;(P[k]=P[k]||[]).push(al)});
+ const pairs=Object.values(P).map(L=>{L.sort((x,y)=>y.lvl-x.lvl);const t=L[0];return{from:t.a,to:t.b,sev:L.some(x=>x.sev==='high')?'high':'med',lvl:t.lvl,items:L,top:t}}).sort((x,y)=>y.lvl-x.lvl);
+ const top={};pairs.forEach(q=>top[q.top.i]=1);
+ return{list,byEdge,nodes:nodesA,pairs,top};
+}
 function renderMap(){
- const svg=document.getElementById('intelSvg');if(!svg)return;const pos=id=>nodeBy(id);
- const es=edges.map((e,i)=>{const a=pos(e[0]),b=pos(e[1]),midX=(a.x+b.x)/2,midY=(a.y+b.y)/2-10;return '<g class="intel-edge '+(selected&&selected.type==='edge'&&selected.index===i?'selected':'')+'" data-edge="'+i+'" onclick="selectIntelEdge('+i+')"><path d="M '+a.x+' '+a.y+' Q '+midX+' '+midY+' '+b.x+' '+b.y+'" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="'+midX+'" cy="'+midY+'" r="8" fill="transparent"/></g>'}).join('');
- const ns=nodes.map(n=>{const val=n.get(),sel=selected&&selected.type==='node'&&selected.id===n.id,dim=activeFilter!=='all'&&activeFilter!==n.area;const color={finanzas:'#2788db',marketing:'#16a8c9',operaciones:'#e5a52d',sustentabilidad:'#32a77b'}[n.area];return '<g class="intel-node '+(sel?'selected ':'')+(dim?'dim':'')+'" data-node="'+n.id+'" onclick="selectIntelNode(\''+n.id+'\')"><circle cx="'+n.x+'" cy="'+n.y+'" r="'+(sel?19:15)+'" fill="'+color+'"/><text x="'+n.x+'" y="'+(n.y+31)+'" text-anchor="middle">'+n.name+'</text><text class="nval" x="'+n.x+'" y="'+(n.y+44)+'" text-anchor="middle">'+fmtNode(val,n.unit)+'</text></g>'}).join('');
- svg.innerHTML='<defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+es+ns;
+ const svg=document.getElementById('intelSvg');if(!svg)return;
+ const colors={finanzas:'#3b97f0',marketing:'#27c3de',operaciones:'#f2b246',sustentabilidad:'#44c590'};
+ const labels={finanzas:'Finanzas',marketing:'Marketing',operaciones:'Operaciones',sustentabilidad:'Sustentabilidad'};
+ const anchors={finanzas:[270,215],marketing:[810,215],operaciones:[270,545],sustentabilidad:[810,545]};
+ const deg={};edges.forEach(e=>{deg[e[0]]=(deg[e[0]]||0)+1;deg[e[1]]=(deg[e[1]]||0)+1});
+ if(!window.__vPos2){const P={},hash=id=>{let h=2166136261;for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967295};
+  Object.keys(anchors).forEach(a=>{const m=nodes.filter(n=>n.area===a),[cx,cy]=anchors[a];m.forEach((n,i)=>{const ang=i*2.39996+(hash(n.id)-.5)*.5,sp=Math.sqrt((i+.6)/(m.length+.3));P[n.id]={x:cx+Math.cos(ang)*235*sp,y:cy+Math.sin(ang)*150*sp,a}})});
+  const ids=Object.keys(P);for(let it=0;it<90;it++){ids.forEach(a=>{const A=P[a];let fx=0,fy=0;ids.forEach(b=>{if(a===b)return;const B=P[b];let dx=A.x-B.x,dy=A.y-B.y,d=Math.hypot(dx,dy)||1;const min=A.a===B.a?84:66;if(d<min){fx+=dx/d*(min-d)*.35;fy+=dy/d*(min-d)*.35}});const[cx,cy]=anchors[A.a];fx+=(cx-A.x)*.002;fy+=(cy-A.y)*.003;A.x=Math.max(60,Math.min(1020,A.x+fx));A.y=Math.max(70,Math.min(720,A.y+fy))})}
+  window.__vPos2=P}
+ const mp=window.__vPos2,edgeGeo={},AL=intelAlerts();
+ let defs='<defs><filter id="vGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+ Object.keys(colors).forEach(a=>{defs+='<radialGradient id="vh-'+a+'"><stop offset="0" stop-color="'+colors[a]+'" stop-opacity=".95"/><stop offset="1" stop-color="'+colors[a]+'" stop-opacity="0"/></radialGradient><radialGradient id="vn-'+a+'"><stop offset="0" stop-color="'+colors[a]+'" stop-opacity=".16"/><stop offset="1" stop-color="'+colors[a]+'" stop-opacity="0"/></radialGradient>'});
+ defs+='<marker id="edgeArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#bff0ff"/></marker></defs>';
+ let bg='';for(let i=0;i<70;i++){const x=(i*137.51+(i%7)*31)%1080,y=(i*83.71+(i%9)*19)%760;bg+='<circle class="space-dust" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(i%11===0?1.5:.7)+'"/>'}
+ const first=!svg.dataset.drawn,zones=Object.keys(anchors).map(a=>{const[x,y]=anchors[a];return '<ellipse cx="'+x+'" cy="'+y+'" rx="250" ry="175" fill="url(#vn-'+a+')"/><text class="area-t" x="'+x+'" y="'+(y-150)+'" text-anchor="middle" fill="'+colors[a]+'">'+labels[a]+'</text><text class="area-s" x="'+x+'" y="'+(y-134)+'" text-anchor="middle">'+nodes.filter(n=>n.area===a).length+' VARIABLES</text>'}).join('');
+ const ps=getPrismaScoreSnapshot(),scoreLabel=ps.value===null?'SCORE PENDIENTE':(ps.demo?'SCORE DEMO ':'SCORE ')+ps.value+'/100';
+ const core='<circle cx="540" cy="380" r="46" fill="none" stroke="#8fe3f4" stroke-opacity=".18"/><circle cx="540" cy="380" r="4" fill="#fff6d6" filter="url(#vGlow)"/><text x="540" y="401" text-anchor="middle" class="area-s" style="fill:#9fd8e8">PRISMA</text><text x="540" y="421" text-anchor="middle" font-size="10" font-weight="700" fill="#ffcb47">'+scoreLabel+'</text>';
+ const sel=selected&&selected.type==='node'?selected.id:null,rel=new Set();
+ if(sel){if(intelImpactMode){const q=[{id:sel,d:0}];rel.add(sel);while(q.length){const c=q.shift();if(c.d>=5)continue;edges.filter(e=>e[0]===c.id).forEach(e=>{if(!rel.has(e[1])){rel.add(e[1]);q.push({id:e[1],d:c.d+1})}})}}else edges.filter(e=>e[0]===sel||e[1]===sel).forEach(e=>{rel.add(e[0]);rel.add(e[1])})}
+ const es=edges.map((e,i)=>{const a=nodeBy(e[0]),b=nodeBy(e[1]),pa=mp[e[0]],pb=mp[e[1]];if(!a||!b||!pa||!pb)return '';const meta=describeRelationship(e),dx=pb.x-pa.x,dy=pb.y-pa.y,len=Math.hypot(dx,dy)||1,bend=Math.min(40,len*.16)*(i%2?1:-1),mx=(pa.x+pb.x)/2-dy/len*bend,my=(pa.y+pb.y)/2+dx/len*bend,isSel=selected&&selected.type==='edge'&&selected.index===i,isRel=sel&&(intelImpactMode?rel.has(e[0])&&rel.has(e[1]):(e[0]===sel||e[1]===sel)),relDim=activeRelationFilter!=='all'&&meta.kind!==activeRelationFilter,dim=(activeFilter!=='all'&&a.area!==activeFilter&&b.area!==activeFilter)||relDim||(intelImpactMode&&sel&&!isRel),dash=meta.kind==='hipotesis'?'2 6':meta.kind==='supuesto_modelado'?'7 5':'none',d='M '+pa.x.toFixed(1)+' '+pa.y.toFixed(1)+' Q '+mx.toFixed(1)+' '+my.toFixed(1)+' '+pb.x.toFixed(1)+' '+pb.y.toFixed(1);
+  edgeGeo[i]={d:d,x:.25*pa.x+.5*mx+.25*pb.x,y:.25*pa.y+.5*my+.25*pb.y};return '<g class="intel-edge '+(AL.byEdge[i]?'alert alert-'+AL.byEdge[i].sev+' ':'')+(isSel?'selected ':'')+(isRel?'related ':'')+(dim?'dim':'')+'" onclick="selectIntelEdge('+i+')"><path class="ep" d="'+d+'" stroke="'+colors[a.area]+'" style="stroke-width:'+(.7+(e[5]||.5)*1.3).toFixed(2)+(dash!=='none'?';stroke-dasharray:'+dash:'')+'"'+(isRel||isSel?' marker-end="url(#edgeArrow)"':'')+'/><path class="eh" d="'+d+'"/><title>'+a.name+' → '+b.name+' · '+meta.label+'</title></g>'}).join('');
+ const ns=nodes.map((n,k)=>{const p=mp[n.id];if(!p)return '';const s=sel===n.id,nb=rel.has(n.id),dg=deg[n.id]||0,hub=dg>=5,r=Math.min(10,3.6+dg*.75)+(s?2:0),dim=(activeFilter!=='all'&&activeFilter!==n.area)||(intelImpactMode&&sel&&!rel.has(n.id)),c=colors[n.area],x=p.x.toFixed(1),y=p.y.toFixed(1);
+  return '<g class="intel-node '+(first?'intro ':'')+(s?'selected ':'')+(dim?'dim ':'')+(nb?'neighbor ':'')+(hub||AL.nodes[n.id]?'hub':'')+'"'+(first?' style="animation-delay:'+(k*28)+'ms"':'')+' onclick="selectIntelNode(\''+n.id+'\')"><circle class="star-halo" cx="'+x+'" cy="'+y+'" r="'+(r*3.4)+'" fill="url(#vh-'+n.area+')"/><circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(r+5)+'" stroke="'+c+'"/><circle class="star-core" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/><text class="nl" x="'+x+'" y="'+(p.y+r+15).toFixed(1)+'" text-anchor="middle">'+n.name+'</text><text class="nv" x="'+x+'" y="'+(p.y+r+28).toFixed(1)+'" text-anchor="middle">'+fmtNode(n.get(),n.unit)+'</text><title>'+n.name+' · '+fmtNode(n.get(),n.unit)+'</title></g>'}).join('');
+ const nm=id=>nodeBy(id).name,AN={finanzas:'Finanzas',marketing:'Marketing',operaciones:'Operaciones',sustentabilidad:'Sustentabilidad'};let lay='';
+ AL.list.forEach(al=>{const g=edgeGeo[al.i],pa=mp[al.src.id],pb=mp[al.dst.id],col=al.sev==='high'?'#ff5d62':'#ffb340';if(!g)return;
+  lay+='<circle r="3.2" fill="'+col+'" filter="url(#vGlow)"><animateMotion dur="2.4s" repeatCount="indefinite" path="'+g.d+'"/></circle><circle r="2.4" fill="#fff"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="'+g.d+'"/></circle>';
+  lay+='<circle class="pr" cx="'+pa.x.toFixed(1)+'" cy="'+pa.y.toFixed(1)+'" r="12" stroke="'+col+'"/><circle class="pr d2" cx="'+pa.x.toFixed(1)+'" cy="'+pa.y.toFixed(1)+'" r="12" stroke="'+col+'"/><circle class="pr" cx="'+pb.x.toFixed(1)+'" cy="'+pb.y.toFixed(1)+'" r="12" stroke="'+col+'" style="animation-delay:.4s"/>';
+  if(AL.top[al.i])lay+='<g class="badge" onclick="selectIntelEdge('+al.i+')"><circle class="bg" cx="'+g.x.toFixed(1)+'" cy="'+g.y.toFixed(1)+'" r="11" fill="'+col+'" stroke="#fff"/><text x="'+g.x.toFixed(1)+'" y="'+(g.y+4.5).toFixed(1)+'">!</text><title>'+AN[al.a]+' → '+AN[al.b]+'</title></g>'});
+ let panel=document.getElementById('intelAlerts');if(!panel){svg.insertAdjacentHTML('beforebegin','<div id="intelAlerts"></div>');panel=document.getElementById('intelAlerts')}
+ panel.innerHTML=AL.pairs.length?'<div class="al-h">⚠ SEÑALES DE ALERTA · '+AL.pairs.length+' '+(AL.pairs.length===1?'ÁREA AFECTA A OTRA':'ÁREAS AFECTAN A OTRAS')+'</div>'+AL.pairs.map(q=>'<button class="al-chip '+q.sev+'" onclick="selectIntelEdge('+q.top.i+')"><i></i><div><b>'+AN[q.from]+' → '+AN[q.to]+' · '+(q.sev==='high'?'Alta':'Moderada')+'</b><span>'+nm(q.top.src.id)+' presiona a '+nm(q.top.dst.id)+(q.items.length>1?' y '+(q.items.length-1)+' relación(es) más':'')+'.</span></div></button>').join(''):'<div class="al-ok">● Sin señales de alerta entre áreas con los umbrales actuales.</div>';
+ svg.innerHTML=defs+bg+zones+core+es+ns+lay;svg.dataset.drawn='1';
+ if(!svg.dataset.pz){svg.dataset.pz='1';const V={x:0,y:0,w:1080,h:760};let mv=false,dn=null;const ap=()=>svg.setAttribute('viewBox',V.x.toFixed(1)+' '+V.y.toFixed(1)+' '+V.w.toFixed(1)+' '+V.h.toFixed(1));
+  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),k=e.deltaY>0?1.12:.89,nw=Math.max(380,Math.min(1080,V.w*k)),nh=nw*760/1080,fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;V.x+=(V.w-nw)*fx;V.y+=(V.h-nh)*fy;V.w=nw;V.h=nh;if(nw>=1080){V.x=0;V.y=0}ap()},{passive:false});
+  svg.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};mv=false});
+  window.addEventListener('pointermove',e=>{if(!dn)return;const r=svg.getBoundingClientRect(),dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.abs(dx)+Math.abs(dy)>4){mv=true;svg.classList.add('drag')}if(mv){V.x-=dx*V.w/r.width;V.y-=dy*V.h/r.height;dn={x:e.clientX,y:e.clientY};ap()}});
+  window.addEventListener('pointerup',()=>{dn=null;svg.classList.remove('drag')});
+  svg.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true);
+  svg.addEventListener('dblclick',()=>{V.x=0;V.y=0;V.w=1080;V.h=760;ap()});
+  if(!svg.parentNode.querySelector('.map-hint')){svg.parentNode.style.position='relative';svg.insertAdjacentHTML('afterend','<div class="map-hint">RUEDA: ZOOM · ARRASTRA: MOVER · DOBLE CLIC: RESTABLECER</div>')}}
  if(selected&&selected.type==='node')selectIntelNode(selected.id,false);else if(selected&&selected.type==='edge')selectIntelEdge(selected.index,false);
 }
-function selectIntelNode(id,redraw=true){selected={type:'node',id};const n=nodeBy(id),val=n.get(),related=edges.filter(e=>e[0]===id||e[1]===id);document.getElementById('intelDetail').innerHTML='<span class="intel-tag">'+n.area.toUpperCase()+'</span><h3>'+n.name+'</h3><div style="font-size:27px;font-weight:750;margin:8px 0">'+fmtNode(val,n.unit)+'</div><p>'+n.method+'</p><dl><div><dt>Fuente</dt><dd>'+n.source+'</dd></div><div><dt>Periodo</dt><dd>Noviembre 2026 / escenario activo</dd></div><div><dt>Conexiones</dt><dd>'+related.length+' relaciones</dd></div><div><dt>Estado</dt><dd>Dato sintético / cálculo reproducible</dd></div></dl><p style="margin-top:12px">Relacionada con: '+related.map(e=>nodeBy(e[0]===id?e[1]:e[0]).name).join(' · ')+'</p>';if(redraw)renderMap()}
-function selectIntelEdge(i,redraw=true){selected={type:'edge',index:i};const e=edges[i],a=nodeBy(e[0]),b=nodeBy(e[1]);document.getElementById('intelDetail').innerHTML='<span class="intel-tag">RELACIÓN · '+Math.round(e[5]*100)+'% solidez del vínculo</span><h3>'+e[2]+'</h3><p>'+e[3]+'</p><dl><div><dt>Variable origen</dt><dd>'+a.name+'</dd></div><div><dt>Variable destino</dt><dd>'+b.name+'</dd></div><div><dt>Método</dt><dd>'+e[4]+'</dd></div><div><dt>Tipo</dt><dd>'+(e[5]===1?'Fórmula directa':'Regla / supuesto')+'</dd></div></dl><p>La solidez indica qué tan explícita es la relación dentro del modelo, no una probabilidad estadística ni prueba de causalidad.</p>';if(redraw)renderMap()}
-window.selectIntelNode=selectIntelNode;window.selectIntelEdge=selectIntelEdge;
+function selectIntelNode(id,redraw=true){selected={type:'node',id};const n=nodeBy(id);if(!n)return;const val=n.get(),related=edges.filter(e=>e[0]===id||e[1]===id),incoming=related.filter(e=>e[1]===id),outgoing=related.filter(e=>e[0]===id),snapshot=getAnalysisSnapshot();const incomingLinks=incoming.map(e=>'<button class="pd-mini" onclick="selectIntelNode(\''+e[0]+'\')">'+nodeBy(e[0]).name+'</button>').join('')||'<span class="intel-muted">Sin relaciones entrantes explícitas</span>';const outgoingLinks=outgoing.map(e=>'<button class="pd-mini" onclick="selectIntelNode(\''+e[1]+'\')">'+nodeBy(e[1]).name+'</button>').join('')||'<span class="intel-muted">Sin relaciones salientes explícitas</span>';document.getElementById('intelDetail').innerHTML='<span class="intel-tag">'+n.area.toUpperCase()+'</span><h3>'+n.name+'</h3><div style="font-size:27px;font-weight:750;margin:8px 0">'+fmtNode(val,n.unit)+'</div><p>'+n.method+'</p><dl><div><dt>Fuente</dt><dd>'+n.source+'</dd></div><div><dt>Periodo</dt><dd>'+snapshot.provenance.period+'</dd></div><div><dt>Clasificación</dt><dd>'+(n.source.toLowerCase().includes('registro')?'Dato sintético de entrada':'Indicador calculado, supuesto o proxy')+'</dd></div><div><dt>Conexiones</dt><dd>'+related.length+' · '+incoming.length+' entrantes · '+outgoing.length+' salientes</dd></div><div><dt>Escenario</dt><dd>Precio '+snapshot.scenario.price+'% · publicidad '+snapshot.scenario.ads+'% · energía '+snapshot.scenario.energy+'% · demanda '+snapshot.scenario.demand+'% · costo '+snapshot.scenario.cost+'% · caja '+snapshot.scenario.cash+'%</dd></div></dl><p style="margin-top:12px"><b>Variables que alimentan este nodo:</b><br>'+incomingLinks+'</p><p style="margin-top:10px"><b>Variables afectadas por este nodo:</b><br>'+outgoingLinks+'</p>';if(redraw)renderMap()}
+function selectIntelEdge(i,redraw=true){const e=edges[i];if(!e)return;selected={type:'edge',index:i};const a=nodeBy(e[0]),b=nodeBy(e[1]);if(!a||!b)return;const meta=describeRelationship(e);document.getElementById('intelDetail').innerHTML='<span class="intel-tag">RELACIÓN · '+meta.label+'</span><h3>'+e[2]+'</h3><p>'+e[3]+'</p><dl><div><dt>Variable origen</dt><dd>'+a.name+'</dd></div><div><dt>Variable destino</dt><dd>'+b.name+'</dd></div><div><dt>Tipo de relación</dt><dd>'+meta.label+'</dd></div><div><dt>Método declarado</dt><dd>'+e[4]+'</dd></div><div><dt>Dirección</dt><dd>'+meta.direction+'</dd></div><div><dt>Evidencia</dt><dd>'+meta.evidence+'</dd></div><div><dt>Nivel de evidencia</dt><dd>'+meta.confidence+'</dd></div><div><dt>Relevancia modelada</dt><dd>'+Math.round(meta.relevance*100)+'/100 · no es confianza estadística</dd></div></dl><p style="margin-top:12px">'+meta.limits+'</p>';if(redraw)renderMap()}
+window.selectIntelNode=selectIntelNode;window.selectIntelEdge=selectIntelEdge;window.toggleIntelImpactMode=()=>{intelImpactMode=!intelImpactMode;const b=document.getElementById('intelImpactToggle');if(b){b.textContent='Modo impacto: '+(intelImpactMode?'encendido':'apagado');b.classList.toggle('active',intelImpactMode)}renderMap()};window.clearIntelSelection=()=>{selected=null;intelImpactMode=false;const b=document.getElementById('intelImpactToggle');if(b){b.textContent='Modo impacto: apagado';b.classList.remove('active')}document.getElementById('intelDetail').innerHTML='<span class="intel-tag">EXPLORADOR</span><h3>Selecciona un elemento del mapa</h3><p>Al elegir una estrella o conexión verás su significado, origen y relaciones. Activa el modo impacto para recorrer las variables que dependen de un nodo.</p>';renderMap()};
 window.filterIntel=(f,btn)=>{activeFilter=f;document.querySelectorAll('.intel-actions .intel-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderMap()};
-function renderRisk(){const r=riskModel(),riskLabel=s=>s<30?'Controlado':s<60?'Atención':'Elevado';document.getElementById('riskKpis').innerHTML=[['Índice ponderado',r.total+'/100'],['Nivel global',r.level],['Factores evaluados',r.risks.length],['Escenario','Base / noviembre 2026']].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');document.getElementById('riskList').innerHTML=r.risks.map(x=>'<div class="risk-item"><div class="risk-head"><strong>'+x.name+'</strong><span class="intel-tag">'+riskLabel(x.score)+'</span></div><div class="risk-score">'+Math.round(x.score)+'/100</div><div class="risk-bar"><i style="width:'+x.score+'%"></i></div><small class="intel-muted">'+x.area+' · peso '+Math.round(x.weight*100)+'%</small><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:10px">'+x.detail+'</p><p style="font-size:11px;margin-top:8px">Cálculo: '+x.formula+'</p></div>').join('');document.getElementById('riskMethod').innerHTML=r.risks.map(x=>'<div><b>'+x.name+'</b> — '+x.formula+' <span class="intel-muted">(peso '+Math.round(x.weight*100)+'%)</span></div>').join('')}
-window.runIntelSimulation=()=>{scenario.price=Number(document.getElementById('simPrice').value);scenario.ads=Number(document.getElementById('simAds').value);scenario.energy=Number(document.getElementById('simEnergy').value);const c=calc(),b=base.utilidad;document.getElementById('simPriceVal').textContent=(scenario.price>0?'+':'')+scenario.price+'%';document.getElementById('simAdsVal').textContent=(scenario.ads>0?'+':'')+scenario.ads+'%';document.getElementById('simEnergyVal').textContent=scenario.energy+'%';document.getElementById('simProfit').textContent=fmt(c.profit);document.getElementById('simDelta').textContent=(c.profit>=b?'+':'')+fmt(c.profit-b)+' frente al escenario base';document.getElementById('simAssumptions').textContent='Elasticidad precio asumida: −0.65. Respuesta de clientes a publicidad: +0.22 por cada 1% de variación. Ahorro energético aplicado a 11.5% del gasto fijo. Modelo ilustrativo, no pronóstico garantizado.';document.getElementById('simImpact').innerHTML=[['Ventas',c.sales],['Clientes',c.customersNow],['Costos variables',c.variableCost],['Gastos fijos',c.fixedCost],['Consumo eléctrico',c.energyNow],['Merma',c.wasteNow]].map(x=>'<div class="risk-item"><small class="intel-muted">'+x[0]+'</small><div class="risk-score">'+(x[0]==='Merma'?x[1].toFixed(1)+'%':x[0]==='Consumo eléctrico'?Math.round(x[1])+' kWh':x[0]==='Clientes'?Math.round(x[1]).toLocaleString('es-MX'):fmt(x[1]))+'</div></div>').join('');renderKpis();renderMap();renderRisk()};
-window.resetIntelSimulation=()=>{['simPrice','simAds','simEnergy'].forEach(id=>document.getElementById(id).value=0);window.runIntelSimulation()};
+window.filterIntelRelation=(type)=>{activeRelationFilter=type||'all';renderMap()};
+function renderRisk(){const snapshot=getAnalysisSnapshot(),r=riskModel(snapshot),recommendations=recommendationModel(snapshot,r),riskLabel=s=>s<30?'Controlado':s<60?'Atención':'Elevado';document.getElementById('riskKpis').innerHTML=[['Índice ponderado',r.total+'/100'],['Nivel global',r.level],['Factores evaluados',r.risks.length],['Escenario','Activo / noviembre 2026']].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');document.getElementById('riskList').innerHTML=r.risks.map(x=>'<div class="risk-item"><div class="risk-head"><strong>'+x.name+'</strong><span class="intel-tag">'+riskLabel(x.score)+'</span></div><div class="risk-score">'+Math.round(x.score)+'/100</div><div class="risk-bar"><i style="width:'+x.score+'%"></i></div><small class="intel-muted">'+x.area+' · peso '+Math.round(x.weight*100)+'%</small><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:10px">'+x.detail+'</p><p style="font-size:11px;margin-top:8px">Cálculo: '+x.formula+'</p></div>').join('');document.getElementById('recommendationList').innerHTML=recommendations.length?recommendations.map((x,i)=>'<div class="risk-item"><div class="risk-head"><strong>'+(i+1)+'. '+x.title+'</strong><span class="intel-tag">Prioridad '+x.priority+'/100</span></div><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:8px">'+x.why+'</p><p style="font-size:12px;margin-top:8px"><b>Variables:</b> '+x.variables+'</p><p style="font-size:12px;margin-top:6px"><b>Impacto estimable:</b> '+x.impact+'</p><p style="font-size:12px;margin-top:6px"><b>Impacto relativo:</b> '+x.impactScore+'/100 · <b>costo cualitativo:</b> '+x.cost+' ('+x.costScore+'/100 de facilidad por costo)</p><p style="font-size:12px;margin-top:6px"><b>Implementación:</b> costo '+x.cost+' · viabilidad '+x.viability+'/100 · urgencia '+x.urgency+'/100</p><p style="font-size:12px;margin-top:6px"><b>Dependencias:</b> '+x.dependencies+'</p><p style="font-size:12px;margin-top:6px"><b>Riesgo secundario:</b> '+x.sideEffects+'</p><p class="intel-muted" style="font-size:11px;margin-top:6px"><b>Fundamento:</b> '+x.evidence+'</p><p style="font-size:12px;margin-top:8px"><b>Acción sugerida:</b> '+x.action+'</p></div>').join(''):'<p class="intel-muted">No hay recomendaciones activadas por los umbrales actuales. Esto no significa ausencia de oportunidades; requiere revisar datos y objetivos de la empresa.</p>';document.getElementById('riskMethod').innerHTML=r.risks.map(x=>'<div><b>'+x.name+'</b> — '+x.formula+' <span class="intel-muted">(peso '+Math.round(x.weight*100)+'%)</span></div>').join('')+'<p style="margin-top:10px">Ponderaciones: '+Math.round(r.methodology.weightsSum*100)+'% · Los umbrales son ilustrativos y requieren calibración.</p>'}
+window.runIntelSimulation=()=>{
+ const read=(id,key)=>{const el=document.getElementById(id),lim=INTEL_SCENARIO_LIMITS[key];if(!el)throw Error('Falta el control '+id);const raw=Number(el.value);if(!Number.isFinite(raw))throw Error('El valor de '+key+' no es numérico.');const val=clamp(raw,lim.min,lim.max);el.value=val;scenario[key]=val;return val};
+ try{
+  read('simPrice','price');read('simAds','ads');read('simEnergy','energy');read('simDemand','demand');read('simCost','cost');read('simCash','cash');read('simFixed','fixed');read('simWaste','waste');
+  analysisSnapshotCache=null;const snap=getAnalysisSnapshot(),c=snap.metrics,baseProfit=base.utilidad;
+  const label=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=(v>0?'+':'')+v+'%'};
+  label('simPriceVal',scenario.price);label('simAdsVal',scenario.ads);label('simDemandVal',scenario.demand);label('simCostVal',scenario.cost);label('simFixedVal',scenario.fixed);label('simWasteVal',scenario.waste);label('simEnergyVal',scenario.energy);label('simCashVal',scenario.cash);
+  document.getElementById('simProfit').textContent=fmt(c.profit);
+  document.getElementById('simDelta').textContent=(c.profit>=baseProfit?'+':'')+fmt(c.profit-baseProfit)+' frente a la utilidad base';
+  document.getElementById('simAssumptions').textContent='Escenario determinista de un mes sobre noviembre de 2026. Respuesta publicitaria, elasticidad de precio, asignación energética y ahorro por merma son supuestos; no son probabilidades ni pronósticos.';
+  const prismaScore=getPrismaScoreSnapshot();
+  document.getElementById('simKpis').innerHTML=[
+   ['Ventas del mes',fmt(c.sales),((c.sales/base.ventas-1)*100>=0?'+':'')+((c.sales/base.ventas-1)*100).toFixed(1)+'% frente a base'],
+   ['Margen operativo',(c.margin*100).toFixed(1)+'%','Utilidad / ventas'],
+   ['Órdenes estimadas',Math.round(c.ordersNow).toLocaleString('es-MX'),'Clientes × 91% de órdenes'],
+   ['Cobertura de caja',c.cashCoverage.toFixed(2)+' meses','Caja / costo operativo'],
+   ['Score PRISMA',prismaScore.value===null?'Pendiente':prismaScore.value+'/100',prismaScore.source+' · no cambia al simular']
+  ].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('');
+  const maxBar=Math.max(1,Math.abs(baseProfit),Math.abs(c.profit));
+  const bar=(name,val,cls)=>'<div class="sim-bar-row"><span>'+name+'</span><div class="sim-bar-track"><div class="sim-bar-fill '+cls+'" style="width:'+Math.max(1,Math.min(100,Math.abs(val)/maxBar*100)).toFixed(1)+'%"></div></div><b>'+fmt(val)+'</b></div>';
+  document.getElementById('simCompare').innerHTML=bar('Escenario base',baseProfit,'base')+bar('Escenario actual',c.profit,c.profit<0?'negative':'');
+  const money=v=>fmt(v),number=(v,d=0)=>Number(v).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const detail=(name,value,sub)=>'<div class="sim-detail"><small>'+name+'</small><strong>'+value+'</strong><em>'+sub+'</em></div>';
+  const beStatus=!snap.flags.breakEvenPossible?'No existe equilibrio con esta contribución':c.safetyMargin<0?'Las ventas están por debajo del equilibrio':'Las ventas están por encima del equilibrio';
+  document.getElementById('simBreakEvenPanel').innerHTML=
+   detail('Ticket promedio por orden',money(c.avgTicket),'Ventas / órdenes estimadas')+
+   detail('Contribución por orden',money(c.unitContribution),'Ticket menos costo variable por orden')+
+   detail('Margen de contribución',(c.contributionMargin*100).toFixed(1)+'%','(Ventas − costo variable) / ventas')+
+   detail('Órdenes para equilibrio',snap.flags.breakEvenPossible?number(c.breakEvenOrders,0):'No calculable','Gastos fijos / contribución por orden')+
+   detail('Ventas para equilibrio',snap.flags.breakEvenPossible?money(c.breakEvenSales):'No calculable','Nivel de ventas que cubre costos variables y fijos')+
+   detail('Margen de seguridad',snap.flags.breakEvenPossible?c.safetyMargin.toFixed(1)+'%':'—',beStatus);
+  document.getElementById('simCommercialPanel').innerHTML=
+   detail('Clientes estimados',number(c.customersNow),'Base ajustada por precio, publicidad y demanda')+
+   detail('Inversión publicitaria',money(c.adCost),'Variación aplicada al gasto publicitario base')+
+   detail('Ventas por cada $1 de publicidad',number(c.salesPerAdvertising,2)+'×','Ventas / publicidad; no es ROAS incremental')+
+   detail('Cambio en ventas',(c.salesChange>=0?'+':'')+money(c.salesChange),'Diferencia frente a las ventas base')+
+   detail('Alcance estimado',number(c.campaignReach),'Publicidad × proxy de 7.8 personas por peso')+
+   detail('Costo de adquisición proxy',money(c.cac),'Publicidad / 18% de clientes estimados');
+  document.getElementById('simSustainabilityPanel').innerHTML=
+   detail('Consumo eléctrico',number(c.energyNow)+' kWh',(scenario.energy?number(base.energia-c.energyNow)+' kWh menos':'Sin reducción frente a base'))+
+   detail('Intensidad energética',number(c.energyIntensity,2)+' kWh','Por cada $1,000 de ventas')+
+   detail('Merma estimada',c.wasteNow.toFixed(2)+'%',(scenario.waste?number(base.merma-c.wasteNow,2)+' puntos porcentuales menos':'Tasa base del último mes'))+
+   detail('Ahorro por merma',money(c.wasteSaving),'Estimación sobre costo variable y merma base')+
+   detail('Ahorro energético',money(c.energySaving),'11.5% de gastos fijos asignado a energía')+
+   detail('Ahorro en otros gastos fijos',money(c.otherFixedSaving),'No incluye publicidad ni ahorro energético');
+  document.getElementById('simImpact').innerHTML=[
+   ['Ventas',money(c.sales)],['Utilidad operativa',money(c.profit)],['Costo variable',money(c.variableCost)],['Gastos fijos ajustados',money(c.fixedCost)],['Contribución por orden',money(c.unitContribution)],['Órdenes de equilibrio',snap.flags.breakEvenPossible?number(c.breakEvenOrders):'No calculable'],['Consumo eléctrico',number(c.energyNow)+' kWh'],['Merma',c.wasteNow.toFixed(2)+'%'],['Caja disponible',money(c.cashNow)],['Cobertura de caja',c.cashCoverage.toFixed(2)+' meses']
+  ].map(x=>'<div class="risk-item"><small class="intel-muted">'+x[0]+'</small><div class="risk-score">'+x[1]+'</div></div>').join('');
+  renderKpis();renderMap();renderRisk();
+ }catch(err){const msg='No se pudo recalcular el escenario: '+(err&&err.message?err.message:'error del motor');const target=document.getElementById('simAssumptions');if(target)target.textContent=msg;console.error(msg,err)}
+};
+window.presetIntelScenario=(preset)=>{
+ const presets={margin:{price:3,ads:0,energy:12,demand:0,cost:-4,cash:0,fixed:8,waste:25},growth:{price:0,ads:35,energy:0,demand:10,cost:0,cash:0,fixed:0,waste:0},efficiency:{price:0,ads:0,energy:25,demand:0,cost:-5,cash:0,fixed:12,waste:40}};
+ const values=presets[preset];if(!values)return;
+ Object.entries(values).forEach(([key,value])=>{const id='sim'+key.charAt(0).toUpperCase()+key.slice(1),el=document.getElementById(id);if(el)el.value=value});
+ window.runIntelSimulation();
+};
+window.resetIntelSimulation=()=>{
+ Object.keys(INTEL_SCENARIO_LIMITS).forEach(key=>{const id='sim'+key.charAt(0).toUpperCase()+key.slice(1),el=document.getElementById(id);if(el)el.value=0});
+ window.runIntelSimulation();
+};
+
 function renderData(){document.getElementById('intelDataRows').innerHTML=data.map(d=>'<tr><td>'+d.m+'</td><td>'+fmt(d.ventas)+'</td><td>'+fmt(d.variables)+'</td><td>'+fmt(d.fijos)+'</td><td>'+fmt(d.utilidad)+'</td><td>'+d.clientes.toLocaleString('es-MX')+'</td><td>'+d.merma.toFixed(1)+'%</td><td>'+d.energia.toLocaleString('es-MX')+'</td></tr>').join('');document.getElementById('intelCompanyFacts').innerHTML=[['Giro','Cafetería independiente'],['Antigüedad','4 años'],['Equipo','9 personas'],['Oferta','Café, bebidas y alimentos'],['Ubicación','Ciudad Guzmán, Jalisco'],['Periodo','Dic 2025 – Nov 2026']].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong style="font-size:17px">'+x[1]+'</strong></div>').join('')}
-window.runIntelAnalysis=()=>{const el=document.getElementById('intelProcessing');if(el.dataset.running==='1')return;el.dataset.running='1';el.classList.add('show');const label=document.getElementById('intelProcessLabel'),bar=document.getElementById('intelProgressBar'),count=document.getElementById('intelStepCount');const stages=[{name:'Validando registros del negocio',run:()=>{if(data.length!==12||data.some(d=>![d.ventas,d.variables,d.fijos,d.clientes,d.merma,d.energia].every(Number.isFinite)))throw new Error('La base sintética contiene registros incompletos.');return data.length+' periodos revisados';}},{name:'Calculando indicadores financieros',run:()=>{const c=calc();if(![c.sales,c.profit,c.margin].every(Number.isFinite))throw new Error('No fue posible calcular los indicadores.');return 'Ventas, costos, utilidad y margen';}},{name:'Evaluando riesgos y exposiciones',run:()=>{const r=riskModel();if(r.risks.length!==6||!Number.isFinite(r.total))throw new Error('El modelo de riesgo no pudo completarse.');return r.risks.length+' dimensiones evaluadas';}},{name:'Construyendo el mapa de relaciones',run:()=>{if(nodes.length!==12||edges.some(e=>!nodeBy(e[0])||!nodeBy(e[1])))throw new Error('El grafo contiene relaciones inválidas.');return nodes.length+' variables · '+edges.length+' relaciones';}},{name:'Integrando simulaciones y recomendaciones',run:()=>{renderAllIntel();return 'Modelo integrado y listo para explorar';}}];let i=0;const next=()=>{try{const result=stages[i].run();label.textContent=stages[i].name+' · '+result;i++;bar.style.width=(i/stages.length*100)+'%';count.textContent='ETAPA '+i+' DE '+stages.length;if(i<stages.length)setTimeout(next,180);else{document.getElementById('statusText').textContent='Análisis completado · datos sintéticos';document.getElementById('statusDot').classList.add('live');setTimeout(()=>{el.classList.remove('show');el.dataset.running='0';const nav=document.querySelector('.sidebar .nav-item');if(typeof window.showPage==='function')window.showPage('intelmap',nav);if(typeof window.animarPagina==='function')window.animarPagina();},260)}}catch(err){label.textContent='No se pudo completar: '+err.message;count.textContent='REVISAR MODELO';el.dataset.running='0';setTimeout(()=>el.classList.remove('show'),1800);}};bar.style.width='0%';count.textContent='ETAPA 0 DE '+stages.length;next()};
+
+const processVisual={canvas:null,ctx:null,w:0,h:0,progress:0,active:-1,raf:0,stars:[],resizeObserver:null};
+function initProcessVisual(){const c=document.getElementById('processUniverse');if(!c)return;processVisual.canvas=c;processVisual.ctx=c.getContext('2d',{alpha:false});const resize=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);processVisual.w=Math.max(1,r.width);processVisual.h=Math.max(1,r.height);c.width=Math.round(processVisual.w*d);c.height=Math.round(processVisual.h*d);processVisual.ctx.setTransform(d,0,0,d,0,0);processVisual.stars=Array.from({length:Math.max(90,Math.round(processVisual.w*processVisual.h/7000))},()=>({x:Math.random()*processVisual.w,y:Math.random()*processVisual.h,r:.25+Math.random()*.8,a:.08+Math.random()*.3,p:Math.random()*6.28,s:.3+Math.random()*.7}));};if(window.ResizeObserver){processVisual.resizeObserver=new ResizeObserver(resize);processVisual.resizeObserver.observe(c)}else window.addEventListener('resize',resize);resize();if(!processVisual.raf)processVisual.raf=requestAnimationFrame(drawProcessVisual)}
+function processNodePositions(){const w=processVisual.w,h=processVisual.h,usable=Math.max(180,h-(innerWidth<700?300:330)),centers={finanzas:[w*.27,usable*.35+50],marketing:[w*.73,usable*.35+50],operaciones:[w*.27,usable*.72+50],sustentabilidad:[w*.73,usable*.72+50]},pos={},hash=id=>{let v=2166136261;for(let i=0;i<id.length;i++){v^=id.charCodeAt(i);v=Math.imul(v,16777619)}return(v>>>0)/4294967295};Object.entries(centers).forEach(([area,c])=>nodes.filter(n=>n.area===area).forEach((n,i)=>{const a=i*2.399963+(hash(n.id)-.5)*.45,r=18+Math.sqrt(i+1)*Math.min(w*.027,30);pos[n.id]={x:c[0]+Math.cos(a)*r*1.7+(hash(n.id+'x')-.5)*18,y:c[1]+Math.sin(a)*r*1.08+(hash(n.id+'y')-.5)*14}}));return pos}
+const PZ={st:{},mode:'cloud',pair:null,ae:[],act:-1,focus:null,cs:0,intra:false};
+const PZ_PAL={finanzas:'#59a8ff',marketing:'#48d9ef',operaciones:'#ffc77a',sustentabilidad:'#69e5b9'},PZ_AN={finanzas:'FINANZAS',marketing:'MARKETING',operaciones:'OPERACIONES',sustentabilidad:'SUSTENTABILIDAD'};
+function pzHash(id){let v=2166136261;for(let i=0;i<id.length;i++){v^=id.charCodeAt(i);v=Math.imul(v,16777619)}return(v>>>0)/4294967295}
+function drawProcessVisual(now){const ov=document.getElementById('intelProcessing');if(!ov||!ov.classList.contains('show')){processVisual.raf=0;return}
+ const {ctx,w,h,stars}=processVisual;if(!ctx||!w||!h){processVisual.raf=requestAnimationFrame(drawProcessVisual);return}
+ const t=now/1000,pos=processNodePositions(),AR=Object.keys(PZ_PAL);
+ ctx.clearRect(0,0,w,h);const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#030914');bg.addColorStop(.55,'#061322');bg.addColorStop(1,'#02060c');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ stars.forEach(q=>{ctx.globalAlpha=q.a*(.55+.45*Math.sin(t*q.s+q.p));ctx.fillStyle='#b9eaff';ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,6.283);ctx.fill()});ctx.globalAlpha=1;
+ const cen={},cnt={},tot={};AR.forEach(a=>{const L=nodes.filter(n=>n.area===a),ps=L.map(n=>pos[n.id]),cx=ps.reduce((x,q)=>x+q.x,0)/ps.length,cy=ps.reduce((x,q)=>x+q.y,0)/ps.length;cen[a]={x:cx,y:cy,r:ps.reduce((x,q)=>x+Math.hypot(q.x-cx,q.y-cy),0)/ps.length*1.5+30};tot[a]=L.length;cnt[a]=L.filter(n=>PZ.st[n.id]&&PZ.st[n.id].k==='placed').length});
+ AR.forEach(a=>{const c=cen[a],k=cnt[a]/tot[a],foc=PZ.focus===a?1:0,g=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.r*1.25);g.addColorStop(0,PZ_PAL[a]+(foc?'38':'18'));g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=.25+.75*Math.max(k,foc);ctx.fillStyle=g;ctx.beginPath();ctx.arc(c.x,c.y,c.r*1.25,0,6.283);ctx.fill();
+  ctx.setLineDash([3,7]);ctx.strokeStyle=PZ_PAL[a];ctx.globalAlpha=.16+.3*foc+.12*k;ctx.lineWidth=1;ctx.beginPath();ctx.arc(c.x,c.y,c.r+(foc?4*Math.sin(t*4):0),0,6.283);ctx.stroke();ctx.setLineDash([]);
+  ctx.globalAlpha=.4+.55*Math.max(k,foc);ctx.fillStyle=PZ_PAL[a];ctx.font='600 11px Hanken Grotesk, sans-serif';ctx.textAlign='center';ctx.fillText(PZ_AN[a]+'  '+cnt[a]+'/'+tot[a],c.x,Math.max(84,c.y-c.r-10));ctx.textAlign='left';ctx.globalAlpha=1});
+ const placed=id=>PZ.st[id]&&PZ.st[id].k==='placed',crv=(a,b,i)=>[(a.x+b.x)/2+((i%5)-2)*6,(a.y+b.y)/2+((i%3)-1)*8];
+ const pk=PZ.pair,aeSet=new Set(PZ.ae.map(x=>x.i));
+ edges.forEach((e,i)=>{const A=nodeBy(e[0]),B=nodeBy(e[1]);if(!placed(e[0])||!placed(e[1]))return;const a=pos[e[0]],b=pos[e[1]],same=A.area===B.area,key=[A.area,B.area].sort().join('|'),hot=pk&&key===pk,al=aeSet.has(i);
+  if(same&&!PZ.intra)return;if(!same&&!hot&&!al&&PZ.mode!=='all')return;const m=crv(a,b,i);
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(m[0],m[1],b.x,b.y);
+  if(al){const sv=PZ.ae.find(x=>x.i===i).sev,col=sv==='high'?'255,93,98':'255,179,64';ctx.strokeStyle='rgba('+col+',.9)';ctx.lineWidth=2.2;ctx.shadowBlur=14;ctx.shadowColor='rgb('+col+')'}
+  else if(hot){ctx.strokeStyle='rgba(150,235,255,.85)';ctx.lineWidth=1.8;ctx.shadowBlur=12;ctx.shadowColor='#5ddfff'}
+  else{ctx.strokeStyle=same?'rgba(120,190,225,.22)':'rgba(120,190,225,.13)';ctx.lineWidth=.8}
+  ctx.stroke();ctx.shadowBlur=0;
+  if(hot||al){for(let q=0;q<2;q++){const u=(t*.5+i*.137+q*.5)%1,v=1-u,px=v*v*a.x+2*v*u*m[0]+u*u*b.x,py=v*v*a.y+2*v*u*m[1]+u*u*b.y;ctx.fillStyle=al?'#fff':'#dff9ff';ctx.beginPath();ctx.arc(px,py,3,0,6.283);ctx.fill()}}});
+ const ccx=w*.5,ccy=(Math.max(180,h-(innerWidth<700?300:330)))*.55+50;
+ nodes.forEach((n,i)=>{const st=PZ.st[n.id];if(!st)return;const fin=pos[n.id],c=cen[n.area],sd=pzHash(n.id),sd2=pzHash(n.id+'y');
+  const cx0=ccx+Math.cos(sd*6.283+t*.15)*Math.min(w*.09,120)*(.35+sd2*.65),cy0=ccy+Math.sin(sd*6.283+t*.17)*Math.min(h*.14,80)*(.35+sd2*.65);
+  let x,y,col='#cfe6f5',al=Math.min(1,(now-st.t)/500),r=1.7;
+  if(st.k==='cloud'){x=cx0;y=cy0;al*=.75}
+  else if(st.k==='fly'){const u=Math.min(1,(now-st.t)/950),e=1-Math.pow(1-u,3),arc=Math.sin(u*Math.PI)*-50;x=cx0+(fin.x-cx0)*e;y=cy0+(fin.y-cy0)*e+arc;al=1;if(u>.4)col=PZ_PAL[n.area];ctx.strokeStyle=PZ_PAL[n.area];ctx.globalAlpha=.35*(1-u);ctx.setLineDash([2,5]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(c.x,c.y);ctx.stroke();ctx.setLineDash([]);if(u>=1)st.k='placed'}
+  else{x=fin.x+Math.sin(t*.22+i*1.7)*1.5;y=fin.y+Math.cos(t*.2+i*.9)*1.2;col=PZ_PAL[n.area];al=1}
+  const hot=i===PZ.act,gr=hot?34:st.k==='cloud'?10:16,g=ctx.createRadialGradient(x,y,0,x,y,gr);g.addColorStop(0,hot?'rgba(255,255,255,.95)':st.k==='cloud'?'rgba(200,230,245,.45)':col+'aa');g.addColorStop(1,'rgba(40,130,210,0)');
+  ctx.globalAlpha=al;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,gr,0,6.283);ctx.fill();ctx.fillStyle='#fff';ctx.shadowBlur=hot?22:8;ctx.shadowColor=col;ctx.beginPath();ctx.arc(x,y,hot?3.2:r,0,6.283);ctx.fill();ctx.shadowBlur=0;
+  if(hot){const pu=(Math.sin(t*4)+1)/2;ctx.strokeStyle='rgba(205,248,255,'+(.6-pu*.3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,10+pu*12,0,6.283);ctx.stroke();ctx.font='600 12px Hanken Grotesk, sans-serif';const tw=ctx.measureText(n.name).width,tx=Math.min(w-tw-20,Math.max(16,x+16)),ty=Math.max(26,y-16);ctx.fillStyle='rgba(2,9,18,.82)';ctx.fillRect(tx-7,ty-16,tw+14,24);ctx.fillStyle='#f4fcff';ctx.fillText(n.name,tx,ty)}ctx.globalAlpha=1});
+ if(PZ.ae.length){PZ.ae.forEach(x=>{[x.src.id,x.dst.id].forEach(id=>{const q=pos[id];if(!q||!placed(id))return;const pu=(t*.9+pzHash(id))%1;ctx.strokeStyle=x.sev==='high'?'rgba(255,93,98,'+(.8*(1-pu))+')':'rgba(255,179,64,'+(.8*(1-pu))+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,8+pu*26,0,6.283);ctx.stroke()})})}
+ processVisual.raf=requestAnimationFrame(drawProcessVisual)}
+function renderProcessUniverse(){if(!processVisual.canvas)initProcessVisual();if(!processVisual.raf)processVisual.raf=requestAnimationFrame(drawProcessVisual)}
+window.runIntelAnalysis=async()=>{
+ const el=document.getElementById('intelProcessing');if(el.dataset.running==='1')return;el.dataset.running='1';el.dataset.skip='0';el.classList.add('show');
+ const $=i=>document.getElementById(i),label=$('intelProcessLabel'),explain=$('processExplanation'),links=$('processLinks'),bar=$('intelProgressBar'),count=$('intelStepCount'),eye=el.querySelector('.pz-eye');
+ const sk=()=>el.dataset.skip==='1',sleep=ms=>new Promise(r=>{const t0=Date.now(),iv=setInterval(()=>{if(sk()||Date.now()-t0>=ms){clearInterval(iv);r()}},40)});
+ const AN={finanzas:'Finanzas',marketing:'Marketing',operaciones:'Operaciones',sustentabilidad:'Sustentabilidad'},start=Date.now(),N=nodes.length;
+ const say=(ph,ti,ex,me,pr)=>{eye.textContent=ph;label.textContent=ti;explain.innerHTML=ex;links.innerHTML=me;bar.style.width=Math.min(100,pr)+'%';count.textContent=Math.round((Date.now()-start)/1000)+' s'};
+ PZ.st={};PZ.mode='cloud';PZ.pair=null;PZ.ae=[];PZ.act=-1;PZ.focus=null;PZ.intra=false;renderProcessUniverse();
+ const AR=Object.keys(AN),pc={};edges.forEach(e=>{const a=nodeBy(e[0]).area,b=nodeBy(e[1]).area;if(a===b)return;const k=[a,b].sort().join('|');(pc[k]=pc[k]||[]).push(e)});const pairs=Object.entries(pc).sort((x,y)=>y[1].length-x[1].length);
+ const finish=async()=>{nodes.forEach(n=>{PZ.st[n.id]={k:'placed',t:0}});PZ.act=-1;PZ.focus=null;PZ.intra=true;PZ.mode='all';PZ.pair=null;const AL=intelAlerts();PZ.ae=AL.list.map(x=>({i:x.i,sev:x.sev,src:x.src,dst:x.dst}));renderAllIntel();
+  say('ANÁLISIS COMPLETO','Mapa listo para explorar',N+' variables clasificadas en 4 áreas, conectadas por <b>'+edges.length+' relaciones</b>.',AL.pairs.length?'<b>⚠ '+AL.pairs.length+' señal(es) de alerta</b> entre áreas. Búscalas en el mapa: se marcan en rojo y ámbar.':'No se detectaron señales de alerta entre áreas.',100);
+  $('statusText').textContent='Análisis completado · datos sintéticos';$('statusDot').classList.add('live');await new Promise(r=>setTimeout(r,2200));el.classList.remove('show');el.dataset.running='0';const nav=document.querySelector('.sidebar .nav-item');if(typeof window.showPage==='function')window.showPage('intelmap',nav);if(typeof window.animarPagina==='function')window.animarPagina()};
+ try{
+  const v=validateIntelInputs();if(!v.valid)throw new Error(v.errors.join(' '));getAnalysisSnapshot();const g=validateRelationshipGraph();if(!g.valid)throw new Error('Grafo inválido');
+  say('FASE 1 · RECEPCIÓN','Llegan los datos, todavía sin clasificar','PRISMA recibe <b>'+N+' datos</b> del negocio: ventas, costos, clientes, merma, energía. Aún no pertenecen a ninguna área, son piezas sueltas.','<b>Validación:</b> '+data.length+' periodos revisados · modelo '+INTEL_MODEL_VERSION,3);
+  const c0=performance.now();nodes.forEach((n,i)=>{PZ.st[n.id]={k:'cloud',t:c0+i*70}});await sleep(N*70+1800);
+  if(!sk()){say('FASE 2 · CLASIFICACIÓN','Cada dato busca su área','Como un archivista, PRISMA lee el origen de cada dato y lo envía al área donde cobra sentido.','Las áreas se irán iluminando al recibir información.',6);await sleep(2200)}
+  for(let i=0;i<N&&!sk();i++){const n=nodes[i];PZ.act=i;PZ.focus=n.area;PZ.st[n.id]={k:'fly',t:performance.now()};say('FASE 2 · CLASIFICACIÓN · '+(i+1)+' DE '+N,'→ '+AN[n.area],'<b>'+n.name+'</b> · '+fmtNode(n.get(),n.unit)+'. Se asigna a <b>'+AN[n.area]+'</b>.','<b>Por qué:</b> '+n.source+'.<br><b>Cálculo:</b> '+n.method,6+i/N*44);await sleep(720)}
+  PZ.act=-1;PZ.focus=null;nodes.forEach(n=>{if(PZ.st[n.id]&&PZ.st[n.id].k==='fly')PZ.st[n.id].k='placed'});
+  if(!sk()){PZ.intra=true;say('FASE 3 · RELACIONES','Los datos de cada área se conectan','Dentro de cada área, las variables se vinculan con fórmulas: ventas con utilidad, merma con costo, consumo con eficiencia.','Cada línea es una relación declarada en el modelo.',52);await sleep(3200)}
+  for(let i=0;i<pairs.length&&!sk();i++){const[k,L]=pairs[i],[a,b]=k.split('|');PZ.pair=k;PZ.focus=null;say('FASE 3 · ENTRE ÁREAS · '+(i+1)+' DE '+pairs.length,AN[a]+' ⇄ '+AN[b],'<b>'+L.length+' conexiones</b> unen estas dos áreas: lo que ocurre en una puede mover los números de la otra.','<b>Ejemplos:</b> '+L.slice(0,3).map(e=>e[2]).join(' · '),52+i/pairs.length*28);await sleep(2600)}
+  PZ.pair=null;PZ.mode='all';
+  if(!sk()){const AL=intelAlerts();say('FASE 4 · SEÑALES','Buscando áreas que presionan a otras','PRISMA compara el estado de cada variable con sus umbrales y sigue las conexiones hacia otras áreas.','Umbrales: merma > 3%, energía > 18 kWh por $1,000, liquidez < 3 meses, margen < 22%.',82);await sleep(2600);
+   for(let i=0;i<AL.pairs.length&&!sk();i++){const q=AL.pairs[i];q.items.forEach(x=>PZ.ae.push({i:x.i,sev:x.sev,src:x.src,dst:x.dst}));say('FASE 4 · ⚠ ALERTA '+(i+1)+' DE '+AL.pairs.length,AN[q.from]+' presiona a '+AN[q.to],'<b>'+q.top.src.name+'</b> está fuera de su umbral y empuja a <b>'+q.top.dst.name+'</b>. Severidad: <b>'+(q.sev==='high'?'alta':'moderada')+'</b>.',q.top.e[3],84+i/Math.max(1,AL.pairs.length)*14);await sleep(3200)}
+   if(!AL.pairs.length&&!sk()){say('FASE 4 · SEÑALES','Sin presiones entre áreas','Ninguna variable supera sus umbrales de forma que afecte a otra área.','',96);await sleep(2000)}}
+  await finish();
+ }catch(err){label.textContent='No se pudo completar: '+err.message;explain.textContent='PRISMA detuvo el proceso para no mostrar resultados incompletos.';links.textContent='Revisa los datos y vuelve a ejecutar el análisis.';el.dataset.running='0';setTimeout(()=>el.classList.remove('show'),2600)}
+};
+window.addEventListener('prisma:score-updated',()=>{renderKpis();if(typeof window.runIntelSimulation==='function')window.runIntelSimulation()});
 function renderAllIntel(){renderKpis();renderMap();renderRisk();renderData();window.runIntelSimulation()}
 document.addEventListener('DOMContentLoaded',()=>{const name=document.getElementById('nombreEmpresa');if(name)name.textContent='Café Jhoon Deer Adams';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('intelmap').classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));const first=document.querySelector('.sidebar .nav-item');if(first)first.classList.add('active');renderAllIntel();});
 })();
 </script>
-<div class="intel-processing" id="intelProcessing" aria-live="polite"><div class="orb"></div><p>PRISMA Intelligence</p><small id="intelProcessLabel">Preparando el análisis</small><div class="intel-progress"><i id="intelProgressBar"></i></div><div class="intel-step-count" id="intelStepCount">ETAPA 0 DE 5</div></div>
+<div class="pz" id="intelProcessing" aria-live="polite"><canvas id="processUniverse" aria-label="Visualización animada de las relaciones del negocio"></canvas><div class="pz-top"><div class="pz-brand">PRISMA <i>Intelligence</i></div><button class="pz-skip" type="button" onclick="document.getElementById('intelProcessing').dataset.skip='1'">Saltar ›</button></div><div class="pz-card"><p class="pz-eye">ANÁLISIS EN CURSO</p><span class="pz-title" id="intelProcessLabel">Preparando el análisis</span><div class="pz-body" id="processExplanation">Conectando los datos del negocio.</div><div class="pz-meta" id="processLinks"></div><div class="pz-bar"><i id="intelProgressBar"></i></div><div class="pz-count" id="intelStepCount">PREPARANDO</div></div></div>
 </body>
 </html>
