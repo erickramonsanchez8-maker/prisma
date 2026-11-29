@@ -1063,7 +1063,7 @@ renderAll();
   <div class="intel-kpis" id="intelKpis"></div>
   <div class="intel-grid">
    <div class="intel-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><span class="intel-tag">MODELO EMPRESARIAL · 12 MESES</span><h3 style="margin:10px 0 0">Mapa de relaciones</h3></div><div class="intel-actions"><button class="intel-btn active" onclick="filterIntel('all',this)">Todo</button><button class="intel-btn" onclick="filterIntel('finanzas',this)">Finanzas</button><button class="intel-btn" onclick="filterIntel('marketing',this)">Marketing</button><button class="intel-btn" onclick="filterIntel('operaciones',this)">Operaciones</button><button class="intel-btn" onclick="filterIntel('sustentabilidad',this)">Sustentabilidad</button></div></div>
-    <svg id="intelSvg" class="intel-map" viewBox="0 0 900 560" role="img" aria-label="Mapa interactivo de variables empresariales"></svg>
+    <svg id="intelSvg" class="intel-map" viewBox="0 0 1080 760" role="img" aria-label="Mapa interactivo de variables empresariales"></svg>
     <div class="intel-legend"><span><i class="intel-dot" style="background:#2788db"></i>Finanzas</span><span><i class="intel-dot" style="background:#16a8c9"></i>Marketing</span><span><i class="intel-dot" style="background:#e5a52d"></i>Operaciones</span><span><i class="intel-dot" style="background:#32a77b"></i>Sustentabilidad</span></div>
     <div class="intel-source">Cada nodo corresponde a una variable calculada o registrada. Cada conexión representa una fórmula o relación definida en el modelo; no implica causalidad automática.</div>
    </div>
@@ -2635,6 +2635,32 @@ const nodes=[
 {id:'waste',name:'Merma de insumos',area:'operaciones',x:160,y:445,unit:'%',get:()=>calc().wasteNow,source:'Merma mensual registrada',method:'Porcentaje de merma; el escenario energético aplica solo una reducción supuesta pequeña.'},
 {id:'energy',name:'Consumo eléctrico',area:'sustentabilidad',x:535,y:470,unit:'kWh',get:()=>calc().energyNow,source:'Lectura mensual sintética de electricidad',method:'Consumo base × (1 − reducción energética).'},
 {id:'fixed',name:'Gastos fijos',area:'finanzas',x:535,y:320,unit:'MXN',get:()=>calc().fixedCost,source:'Renta, nómina y servicios; publicidad incorporada como gasto de escenario',method:'Gasto fijo base + variación de publicidad − ahorro energético.'}
+
+{id:'orders',name:'Órdenes atendidas',area:'marketing',x:0,y:0,unit:'órdenes',get:()=>Math.round(base.clientes*.91),source:'Registro sintético de punto de venta',method:'Clientes estimados × 91% de conversión a orden; supuesto operativo.'},
+{id:'avgTicket',name:'Consumo por orden',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().sales/Math.max(1,Math.round(base.clientes*.91)),source:'Ventas y órdenes estimadas',method:'Ventas del periodo / órdenes atendidas.'},
+{id:'repeat',name:'Clientes recurrentes',area:'marketing',x:0,y:0,unit:'%',get:()=>34.5,source:'Cohortes sintéticas de clientes',method:'Proporción asumida de clientes que regresan dentro del periodo.'},
+{id:'reach',name:'Alcance de campañas',area:'marketing',x:0,y:0,unit:'personas',get:()=>Math.round(base.publicidad*7.8),source:'Panel sintético de campañas',method:'Inversión publicitaria × alcance supuesto de 7.8 personas por peso; proxy ilustrativo.'},
+{id:'conversion',name:'Conversión digital',area:'marketing',x:0,y:0,unit:'%',get:()=>3.8,source:'Embudo digital sintético',method:'Órdenes atribuibles a campaña / visitas estimadas; supuesto de demostración.'},
+{id:'cac',name:'Costo de adquisición',area:'marketing',x:0,y:0,unit:'MXN',get:()=>base.publicidad/Math.max(1,base.clientes*.18),source:'Inversión y nuevos clientes estimados',method:'Publicidad / nuevos clientes atribuidos (18% de clientes; supuesto).'},
+{id:'payroll',name:'Nómina mensual',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>61000,source:'Desglose sintético de gastos',method:'Estimación de nómina incluida dentro de gastos fijos.'},
+{id:'rent',name:'Renta del local',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>18000,source:'Desglose sintético de gastos',method:'Estimación mensual incluida dentro de gastos fijos.'},
+{id:'utilities',name:'Servicios del local',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>base.fijos*.115,source:'Asignación sintética de gastos fijos',method:'Proporción estimada de servicios dentro de gastos fijos; no equivale solo a electricidad.'},
+{id:'grossProfit',name:'Utilidad bruta',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().sales-calc().variableCost,source:'Ventas y costo variable',method:'Ventas − costo variable de insumos.'},
+{id:'opex',name:'Gasto operativo',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>base.fijos+calc().adCost,source:'Gastos fijos y publicidad',method:'Gastos fijos + inversión publicitaria; rubros separados en el modelo.'},
+{id:'debtRatio',name:'Deuda / ventas',area:'finanzas',x:0,y:0,unit:'%',get:()=>debt/Math.max(1,base.ventas)*100,source:'Saldo de deuda y ventas mensuales',method:'Deuda total / ventas del último mes × 100; indicador de exposición, no capacidad de pago.'},
+{id:'cashCover',name:'Cobertura de caja',area:'finanzas',x:0,y:0,unit:'meses',get:()=>cash/Math.max(1,base.variables+base.fijos),source:'Caja y costos del último mes',method:'Caja disponible / (costos variables + gastos fijos); meses equivalentes aproximados.'},
+{id:'beans',name:'Compra de café',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.31,source:'Desglose sintético de compras',method:'31% del costo variable asignado a café en grano; supuesto de mezcla.'},
+{id:'milk',name:'Compra de lácteos',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.19,source:'Desglose sintético de compras',method:'19% del costo variable asignado a lácteos; supuesto de mezcla.'},
+{id:'food',name:'Compra de alimentos',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.27,source:'Desglose sintético de compras',method:'27% del costo variable asignado a alimentos; supuesto de mezcla.'},
+{id:'packaging',name:'Empaques y desechables',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.11,source:'Desglose sintético de compras',method:'11% del costo variable asignado a empaques; supuesto de mezcla.'},
+{id:'inventoryTurn',name:'Rotación de inventario',area:'operaciones',x:0,y:0,unit:'veces/mes',get:()=>base.variables/Math.max(1,78000),source:'Costo variable e inventario estimado',method:'Costo variable mensual / inventario promedio supuesto de $78,000.'},
+{id:'wasteCost',name:'Costo estimado de merma',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*base.merma/100,source:'Costo variable y porcentaje de merma',method:'Costo variable × tasa de merma; aproximación para dimensionar exposición.'},
+{id:'ordersPerStaff',name:'Órdenes por colaborador',area:'operaciones',x:0,y:0,unit:'órdenes',get:()=>Math.round(base.clientes*.91/9),source:'Órdenes estimadas y plantilla',method:'Órdenes estimadas / 9 colaboradores supuestos.'},
+{id:'water',name:'Consumo de agua',area:'sustentabilidad',x:0,y:0,unit:'m³',get:()=>42.6,source:'Medición ambiental sintética',method:'Consumo mensual supuesto de 42.6 m³; requiere medidor real para validar.'},
+{id:'energyPerSale',name:'Energía por $1,000',area:'sustentabilidad',x:0,y:0,unit:'kWh',get:()=>base.energia/Math.max(1,base.ventas/1000),source:'Lectura eléctrica y ventas',method:'kWh mensuales / (ventas en miles de pesos).'},
+{id:'waterPerOrder',name:'Agua por orden',area:'sustentabilidad',x:0,y:0,unit:'litros',get:()=>42.6*1000/Math.max(1,base.clientes*.91),source:'Agua estimada y órdenes',method:'m³ × 1,000 / órdenes; indicador sintético.'},
+{id:'carbonProxy',name:'Huella eléctrica estimada',area:'sustentabilidad',x:0,y:0,unit:'kg CO₂e',get:()=>base.energia*.45,source:'Consumo eléctrico y factor ilustrativo',method:'kWh × factor demostrativo 0.45 kg CO₂e/kWh; no sustituye factor oficial ni inventario GEI.'}
+
 ];
 const edges=[
 ['sales','profit','Ventas alimentan la utilidad','La utilidad parte de los ingresos y descuenta costos.','Identidad contable',1],
@@ -2651,7 +2677,40 @@ const edges=[
 ['energy','fixed','Energía y gastos fijos','El consumo energético se vincula a una fracción estimada de gastos fijos.','Supuesto de asignación',.7],
 ['energy','profit','Ahorro energético y utilidad','La reducción de energía genera ahorro sobre la proporción de gasto fijo asignada.','Modelo de escenario',.8],
 ['sales','ads','Ventas e intensidad publicitaria','La inversión se analiza como proporción de ventas.','Indicador derivado',.8]
+
+['ads','reach','Inversión amplía alcance','Alcance estimado = inversión × factor de exposición supuesto.','Supuesto de marketing',.4],
+['reach','conversion','Alcance y conversión','El alcance alimenta visitas y oportunidades; la tasa es un supuesto del embudo.','Hipótesis de embudo',.35],
+['conversion','orders','Conversión y órdenes','La conversión transforma visitas atribuibles en órdenes estimadas.','Modelo de atribución',.4],
+['orders','customers','Órdenes y clientes','Las órdenes se usan para aproximar clientes atendidos.','Proxy operativo',.7],
+['orders','avgTicket','Órdenes y consumo por orden','Consumo por orden = ventas / órdenes.','Identidad derivada',1],
+['avgTicket','sales','Consumo medio y ventas','Ventas = órdenes × consumo medio por orden.','Identidad comercial',1],
+['repeat','customers','Recurrencia y demanda','La recurrencia contribuye a la base de clientes; no se infiere causalidad con estos datos.','Hipótesis comercial',.3],
+['ads','cac','Publicidad y adquisición','Costo de adquisición = publicidad / nuevos clientes atribuidos estimados.','Indicador derivado',.7],
+['payroll','opex','Nómina y gasto operativo','La nómina es un componente del gasto fijo.','Desglose sintético',.8],
+['rent','opex','Renta y gasto operativo','La renta es un componente del gasto fijo.','Desglose sintético',.8],
+['utilities','opex','Servicios y gasto operativo','Los servicios forman parte de la estructura fija estimada.','Desglose sintético',.7],
+['grossProfit','profit','Utilidad bruta y operativa','Utilidad operativa parte de la utilidad bruta y descuenta gastos operativos.','Identidad contable simplificada',.9],
+['opex','profit','Gastos y utilidad','Un mayor gasto operativo reduce utilidad, manteniendo lo demás constante.','Identidad contable',1],
+['debt','debtRatio','Deuda relativa a ventas','Deuda / ventas compara saldo financiero con actividad mensual.','Indicador derivado',1],
+['cash','cashCover','Caja y cobertura','La cobertura aproxima cuántos meses de costos puede cubrir la caja.','Indicador derivado',1],
+['beans','variable','Café y costo de insumos','El café representa una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['milk','variable','Lácteos y costo de insumos','Los lácteos representan una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['food','variable','Alimentos y costo de insumos','Los alimentos representan una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['packaging','variable','Empaques y costo de insumos','Los empaques representan una mezcla supuesta del costo variable.','Asignación de costos',.45],
+['inventoryTurn','variable','Rotación y compras','La rotación relaciona consumo mensual con inventario promedio.','Indicador operativo',.7],
+['waste','wasteCost','Merma y costo potencial','Costo estimado de merma = costo variable × tasa de merma.','Estimación derivada',.8],
+['wasteCost','profit','Merma y rentabilidad','La merma representa una exposición dentro del costo de insumos; no se descuenta dos veces.','Relación de exposición',.65],
+['orders','ordersPerStaff','Carga por colaborador','Órdenes estimadas divididas entre plantilla supuesta.','Indicador de productividad',.8],
+['energy','energyPerSale','Consumo y eficiencia energética','kWh por cada $1,000 de ventas permite comparar intensidad energética.','Indicador derivado',1],
+['water','waterPerOrder','Agua y actividad','Litros estimados por orden relacionan recurso hídrico con volumen atendido.','Indicador derivado',.8],
+['energy','carbonProxy','Electricidad y emisiones estimadas','Se aplica un factor ilustrativo de emisión; requiere validación con factor oficial.','Estimación ambiental',.35],
+['energyPerSale','profit','Eficiencia energética y margen','La intensidad puede señalar oportunidades de ahorro; no demuestra impacto causal en utilidad.','Hipótesis de eficiencia',.3],
+['waterPerOrder','orders','Agua por orden y volumen','Indicador de intensidad hídrica normalizado por actividad.','Indicador ambiental',.8],
+['grossProfit','margin','Utilidad bruta y margen','La utilidad bruta aporta a la formación del margen operativo.','Relación contable',.9],
+['cac','customers','Adquisición y clientes','El costo de adquisición aproxima el gasto para atraer clientes nuevos.','Indicador comercial',.65]
+
 ];
+nodes.forEach((n,i)=>{n.x=90+(i%6)*180;n.y=85+Math.floor(i/6)*112;});
 function nodeBy(id){return nodes.find(n=>n.id===id)}
 function renderKpis(){const c=calc(),r=riskModel();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
 function renderMap(){
