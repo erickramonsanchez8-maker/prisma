@@ -2634,8 +2634,7 @@ const nodes=[
 {id:'variable',name:'Costo de insumos',area:'operaciones',x:350,y:435,unit:'MXN',get:()=>calc().variableCost,source:'Compras e insumos sintéticos',method:'Costo variable base ajustado proporcionalmente al volumen de clientes.'},
 {id:'waste',name:'Merma de insumos',area:'operaciones',x:160,y:445,unit:'%',get:()=>calc().wasteNow,source:'Merma mensual registrada',method:'Porcentaje de merma; el escenario energético aplica solo una reducción supuesta pequeña.'},
 {id:'energy',name:'Consumo eléctrico',area:'sustentabilidad',x:535,y:470,unit:'kWh',get:()=>calc().energyNow,source:'Lectura mensual sintética de electricidad',method:'Consumo base × (1 − reducción energética).'},
-{id:'fixed',name:'Gastos fijos',area:'finanzas',x:535,y:320,unit:'MXN',get:()=>calc().fixedCost,source:'Renta, nómina y servicios; publicidad incorporada como gasto de escenario',method:'Gasto fijo base + variación de publicidad − ahorro energético.'}
-
+{id:'fixed',name:'Gastos fijos',area:'finanzas',x:535,y:320,unit:'MXN',get:()=>calc().fixedCost,source:'Renta, nómina y servicios; publicidad incorporada como gasto de escenario',method:'Gasto fijo base + variación de publicidad − ahorro energético.'},
 {id:'orders',name:'Órdenes atendidas',area:'marketing',x:0,y:0,unit:'órdenes',get:()=>Math.round(base.clientes*.91),source:'Registro sintético de punto de venta',method:'Clientes estimados × 91% de conversión a orden; supuesto operativo.'},
 {id:'avgTicket',name:'Consumo por orden',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().sales/Math.max(1,Math.round(base.clientes*.91)),source:'Ventas y órdenes estimadas',method:'Ventas del periodo / órdenes atendidas.'},
 {id:'repeat',name:'Clientes recurrentes',area:'marketing',x:0,y:0,unit:'%',get:()=>34.5,source:'Cohortes sintéticas de clientes',method:'Proporción asumida de clientes que regresan dentro del periodo.'},
@@ -2710,7 +2709,7 @@ const edges=[
 ['cac','customers','Adquisición y clientes','El costo de adquisición aproxima el gasto para atraer clientes nuevos.','Indicador comercial',.65]
 
 ];
-nodes.forEach((n,i)=>{n.x=90+(i%6)*180;n.y=85+Math.floor(i/6)*112;});
+nodes.forEach((n,i)=>{n.x=95+(i%6)*178;n.y=72+Math.floor(i/6)*100;});
 function nodeBy(id){return nodes.find(n=>n.id===id)}
 function renderKpis(){const c=calc(),r=riskModel();document.getElementById('intelKpis').innerHTML=[['Ventas del mes',fmt(c.sales),'12 meses de historial'],['Utilidad operativa',fmt(c.profit),'Resultado del modelo'],['Margen operativo',pct(c.margin),'Utilidad / ventas'],['Riesgo agregado',r.total+'/100',r.level]].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')}
 function renderMap(){
