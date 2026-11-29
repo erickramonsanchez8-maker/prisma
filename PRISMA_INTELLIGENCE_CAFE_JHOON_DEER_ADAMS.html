@@ -600,6 +600,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @keyframes prPulse{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.3);opacity:0}}
 .intel-map .badge{cursor:pointer}.intel-map .badge circle{stroke-width:1.5}.intel-map .badge text{font:700 13px 'Hanken Grotesk',sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
 .intel-map .badge .bg{animation:alBlink 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* PRISMA Intelligence · Central decision simulator */
+.simulator-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:19px 21px;margin:0 0 18px;border:1px solid var(--border);border-radius:14px;background:linear-gradient(115deg,rgba(30,144,255,.07),rgba(18,168,201,.035) 52%,rgba(255,203,71,.045))}
+.simulator-toolbar>div:first-child{max-width:580px}.simulator-eyebrow,.sim-card-kicker{display:block;color:var(--navy);font-size:10px;font-weight:800;letter-spacing:1.35px}.simulator-toolbar p{font-size:13px;line-height:1.65;color:var(--muted);margin-top:7px}
+.simulator-presets{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.simulator-presets>span{width:100%;text-align:right;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.sim-preset{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:7px;padding:8px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s ease}.sim-preset:hover{border-color:var(--cyan);color:var(--navy);transform:translateY(-1px)}
+.simulator-grid{display:grid;grid-template-columns:minmax(290px,.86fr) minmax(0,1.34fr);gap:18px;align-items:start}.simulator-controls,.simulator-output{display:grid;gap:14px;min-width:0}
+.sim-control-card{padding:19px 20px}.sim-section-title{display:flex;align-items:center;gap:11px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border)}.sim-section-title>span{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:rgba(30,144,255,.1);color:var(--navy);font-size:11px;font-weight:800}.sim-section-title b{display:block;font-size:14px;color:var(--text)}.sim-section-title small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.sim-control-card .intel-control{margin:12px 0 7px}.sim-control-card .intel-control label{font-size:12px;color:var(--text);max-width:78%}.sim-control-card .intel-control strong{font-size:12px;color:var(--navy);font-variant-numeric:tabular-nums}.sim-range{width:100%;height:5px;accent-color:var(--navy);cursor:pointer;margin:4px 0 5px}.sim-help{font-size:10.5px;line-height:1.55;color:var(--muted);margin:5px 0 11px}
+.simulator-control-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.simulator-control-actions>span{font-size:10px;color:var(--muted)}
+.sim-main-result{padding:22px 23px!important;border-radius:15px!important;background:radial-gradient(ellipse at 100% 0,rgba(37,172,201,.24),transparent 46%),linear-gradient(125deg,#071b32,#0a3154 62%,#0b4968)!important;border:1px solid rgba(90,181,220,.23)!important;box-shadow:0 12px 30px rgba(5,30,57,.13)!important}
+.sim-result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.sim-result-label{color:#a8d9ef;font-size:9px;letter-spacing:1.55px;font-weight:800}.sim-live{font-size:10px;color:#b6d3e4;display:flex;align-items:center;gap:6px}.sim-live i{width:6px;height:6px;border-radius:50%;background:#4bd7ae;box-shadow:0 0 10px rgba(75,215,174,.8)}
+.sim-main-result h3{font-size:14px!important;color:#d7e9f5!important;font-weight:600;margin:18px 0 2px!important}.sim-main-result>strong{display:block;color:#fff;font-size:clamp(29px,3.1vw,42px);line-height:1.15;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}.sim-main-result #simDelta{font-size:12px;color:#74e0bc!important;margin:8px 0 0!important;font-weight:700}.sim-result-note{margin-top:15px;padding-top:13px;border-top:1px solid rgba(212,235,247,.16);font-size:10.5px;line-height:1.6;color:#b3cadd}
+.sim-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sim-kpis .intel-kpi{min-width:0;padding:13px 12px}.sim-kpis .intel-kpi small{font-size:9px}.sim-kpis .intel-kpi strong{font-size:clamp(14px,1.45vw,19px);overflow-wrap:anywhere}
+.sim-output-card{padding:18px 19px}.sim-output-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.sim-output-heading h3{font-size:15px;margin-top:4px}.sim-card-kicker{font-size:9px;letter-spacing:1.25px;color:var(--muted)}
+.sim-compare{display:grid;gap:14px}.sim-bar-row{display:grid;grid-template-columns:105px minmax(0,1fr) 95px;align-items:center;gap:10px}.sim-bar-row>span{font-size:11px;color:var(--muted)}.sim-bar-row>b{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}.sim-bar-track{height:9px;border-radius:99px;background:var(--track);overflow:hidden}.sim-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2586dc,#35bdd2);min-width:2px}.sim-bar-fill.base{background:#9aaec2}.sim-bar-fill.negative{background:linear-gradient(90deg,#df8b4a,#d64f5a)}
+.sim-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sim-detail{padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg);min-width:0}.sim-detail small{display:block;color:var(--muted);font-size:10px;line-height:1.4}.sim-detail strong{display:block;font-size:18px;margin-top:5px;letter-spacing:-.3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.sim-detail em{display:block;font-style:normal;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.45}.sim-caveat{font-size:10.5px;line-height:1.65;color:var(--muted);margin-top:12px}
+.sim-impact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sim-impact-list .risk-item{margin:0;padding:12px 13px}.sim-impact-list .risk-score{font-size:18px}.sim-impact-list .intel-muted{font-size:10px}
+@media(max-width:1120px){.simulator-grid{grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr)}.sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.simulator-grid{grid-template-columns:1fr}.simulator-controls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.simulator-control-actions{grid-column:1/-1}.simulator-toolbar{align-items:flex-start;flex-direction:column}.simulator-presets{justify-content:flex-start}.simulator-presets>span{text-align:left}}
+@media(max-width:620px){.simulator-controls{grid-template-columns:1fr}.simulator-toolbar{padding:16px}.sim-preset{font-size:10px;padding:8px}.sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-detail-grid,.sim-impact-list{grid-template-columns:1fr}.sim-bar-row{grid-template-columns:78px minmax(0,1fr) 82px;gap:7px}.sim-bar-row>span{font-size:10px}.sim-bar-row>b{font-size:11px}.sim-output-card{padding:15px}.sim-main-result{padding:19px!important}}
+
 </style></head>
 
 <body>
@@ -1230,17 +1252,29 @@ renderAll();
  <div class="intel-card" style="margin-top:18px"><h3>Metodología y límites</h3><p class="intel-muted" style="line-height:1.7;font-size:13px">El índice global es una ponderación de exposición financiera, liquidez, concentración comercial, merma e intensidad energética. Los umbrales son reglas del modelo demostrativo, no una norma regulatoria ni una predicción. La calificación indica exposición relativa dentro del escenario ficticio.</p><div id="riskMethod" style="font-size:12px;line-height:1.8"></div></div>
 </section>
 <section id="intelsim" class="page">
- <div class="page-header"><h2>Simular decisiones</h2><p>Modifica supuestos y observa cómo se propagan los cambios por las variables relacionadas.</p></div>
- <div class="intel-grid"><div class="intel-card"><span class="intel-tag">ESCENARIO INTERACTIVO</span><h3 style="margin:12px 0">Ajusta las palancas del negocio</h3>
-  <div class="intel-control"><label for="simPrice">Cambio de precio promedio</label><strong id="simPriceVal">+0%</strong></div><input id="simPrice" type="range" min="-10" max="15" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simAds">Cambio en inversión publicitaria</label><strong id="simAdsVal">+0%</strong></div><input id="simAds" type="range" min="-50" max="100" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simEnergy">Reducción de consumo energético</label><strong id="simEnergyVal">0%</strong></div><input id="simEnergy" type="range" min="0" max="40" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simDemand">Cambio en demanda de clientes</label><strong id="simDemandVal">0%</strong></div><input id="simDemand" type="range" min="-30" max="30" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simCost">Cambio en costo de insumos</label><strong id="simCostVal">0%</strong></div><input id="simCost" type="range" min="-20" max="30" value="0" oninput="runIntelSimulation()">
-  <div class="intel-control"><label for="simCash">Cambio en caja disponible</label><strong id="simCashVal">0%</strong></div><input id="simCash" type="range" min="-50" max="50" value="0" oninput="runIntelSimulation()">
-  <div class="intel-actions" style="margin-top:20px"><button class="intel-btn primary" onclick="resetIntelSimulation()">Restablecer escenario</button></div>
- </div><div class="intel-result" id="simResult"><span class="intel-tag">RESULTADO CALCULADO</span><h3 style="margin-top:14px;color:white">Utilidad mensual estimada</h3><strong id="simProfit">$0</strong><p id="simDelta" style="color:#8de2bf;margin:8px 0"></p><small id="simAssumptions" style="color:#b4c5d4;line-height:1.6"></small></div></div>
- <div class="intel-card" style="margin-top:18px"><h3>Propagación en el mapa</h3><p class="intel-muted" style="font-size:13px">Los nodos afectados cambian con el escenario activo. Selecciona una variable para ver el valor actualizado y su fórmula.</p><div id="simImpact" class="intel-risk" style="margin-top:15px"></div></div>
+ <div class="page-header"><h2>Simulador central de decisiones</h2><p>Prueba cambios comerciales, financieros, operativos y ambientales en un solo escenario. Cada resultado se recalcula y se refleja en el mapa inteligente.</p></div>
+ <div class="simulator-toolbar">
+  <div><span class="simulator-eyebrow">MODELO CENTRAL · 4 DIMENSIONES CONECTADAS</span><p>Parte de los datos del último mes y modifica las palancas para observar cómo cambian ventas, utilidad, punto de equilibrio e indicadores operativos.</p></div>
+  <div class="simulator-presets"><span>Escenarios rápidos</span><button type="button" class="sim-preset" onclick="presetIntelScenario('margin')">Proteger margen</button><button type="button" class="sim-preset" onclick="presetIntelScenario('growth')">Impulsar crecimiento</button><button type="button" class="sim-preset" onclick="presetIntelScenario('efficiency')">Eficiencia integral</button></div>
+ </div>
+ <div class="simulator-grid">
+  <div class="simulator-controls">
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>01</span><div><b>Producto y precio</b><small>Ticket promedio y contribución por orden</small></div></div><div class="intel-control"><label for="simPrice">Cambio en el precio promedio</label><strong id="simPriceVal">0%</strong></div><input class="sim-range" id="simPrice" type="range" min="-10" max="15" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">El modelo ajusta el volumen de clientes con una elasticidad precio de −0.65. Es un supuesto demostrativo, no una elasticidad observada.</p></div>
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>02</span><div><b>Marketing y crecimiento</b><small>Inversión comercial y demanda</small></div></div><div class="intel-control"><label for="simAds">Cambio en inversión publicitaria</label><strong id="simAdsVal">0%</strong></div><input class="sim-range" id="simAds" type="range" min="-50" max="100" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simDemand">Cambio adicional en volumen de clientes</label><strong id="simDemandVal">0%</strong></div><input class="sim-range" id="simDemand" type="range" min="-30" max="30" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">La respuesta de clientes a publicidad es una sensibilidad fija del modelo. El cambio de demanda se aplica por separado.</p></div>
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>03</span><div><b>Operaciones y estructura de costos</b><small>Insumos, merma y eficiencia interna</small></div></div><div class="intel-control"><label for="simCost">Cambio en costo variable de insumos</label><strong id="simCostVal">0%</strong></div><input class="sim-range" id="simCost" type="range" min="-20" max="30" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simWaste">Reducción de merma</label><strong id="simWasteVal">0%</strong></div><input class="sim-range" id="simWaste" type="range" min="0" max="60" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simFixed">Reducción de otros gastos fijos</label><strong id="simFixedVal">0%</strong></div><input class="sim-range" id="simFixed" type="range" min="0" max="25" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">La reducción de gastos fijos excluye la variación publicitaria y la parte energética modelada por separado.</p></div>
+   <div class="intel-card sim-control-card"><div class="sim-section-title"><span>04</span><div><b>Sustentabilidad y liquidez</b><small>Consumo energético y caja disponible</small></div></div><div class="intel-control"><label for="simEnergy">Reducción de consumo eléctrico</label><strong id="simEnergyVal">0%</strong></div><input class="sim-range" id="simEnergy" type="range" min="0" max="40" step="1" value="0" oninput="runIntelSimulation()"><div class="intel-control"><label for="simCash">Cambio en caja disponible</label><strong id="simCashVal">0%</strong></div><input class="sim-range" id="simCash" type="range" min="-50" max="50" step="1" value="0" oninput="runIntelSimulation()"><p class="sim-help">La caja modifica la cobertura de liquidez, no la utilidad del mes. La energía reduce consumo y aplica el ahorro supuesto en gastos fijos.</p></div>
+   <div class="simulator-control-actions"><button class="intel-btn primary" type="button" onclick="resetIntelSimulation()">Restablecer escenario</button><span>Los datos base no se modifican.</span></div>
+  </div>
+  <div class="simulator-output">
+   <div class="intel-result sim-main-result" id="simResult"><div class="sim-result-top"><span class="sim-result-label">RESULTADO DEL ESCENARIO</span><span class="sim-live"><i></i> Recalculado al mover las palancas</span></div><h3>Utilidad operativa mensual</h3><strong id="simProfit">$84,000</strong><p id="simDelta">Sin cambios frente al escenario base</p><div id="simAssumptions" class="sim-result-note">Modelo determinista sobre datos sintéticos de demostración. Los resultados son sensibilidades, no pronósticos.</div></div>
+   <div id="simKpis" class="intel-kpis sim-kpis"></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">COMPARACIÓN FINANCIERA</span><h3>Base frente al escenario</h3></div><span class="intel-tag">MXN / MES</span></div><div id="simCompare" class="sim-compare"></div></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">PRODUCTO Y PUNTO DE EQUILIBRIO</span><h3>¿Cuánto necesitas vender para no perder?</h3></div></div><div id="simBreakEvenPanel" class="sim-detail-grid"></div><p class="sim-caveat">PRISMA Lab calcula por producto cuando existen precio, unidades y costos directos e indirectos. Esta demostración de Intelligence no tiene un catálogo desglosado: usa el ticket promedio como unidad equivalente, por lo que no representa la rentabilidad de un SKU específico.</p></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">MARKETING Y CRECIMIENTO</span><h3>Actividad comercial del escenario</h3></div></div><div id="simCommercialPanel" class="sim-detail-grid"></div></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">OPERACIONES Y SUSTENTABILIDAD</span><h3>Uso de recursos y estructura de costos</h3></div></div><div id="simSustainabilityPanel" class="sim-detail-grid"></div><p class="sim-caveat">El archivo de demostración contiene series mensuales de energía y merma. Otros indicadores ambientales del mapa son proxies sintéticos y no se convierten aquí en un índice integral de sustentabilidad.</p></div>
+   <div class="intel-card sim-output-card"><div class="sim-output-heading"><div><span class="sim-card-kicker">PROPAGACIÓN ENTRE VARIABLES</span><h3>Qué está cambiando en el negocio</h3></div><span class="intel-tag">CONECTADO AL MAPA</span></div><div id="simImpact" class="intel-risk sim-impact-list"></div><p class="sim-caveat">Las relaciones describen fórmulas y supuestos del modelo. Una conexión no demuestra causalidad ni garantiza que el resultado ocurra en una empresa real.</p></div>
+  </div>
+ </div>
 </section>
 <section id="inteldatos" class="page">
  <div class="page-header"><h2>Datos del negocio</h2><p>Base sintética de 12 meses utilizada para generar indicadores, riesgos y relaciones.</p></div>
@@ -2748,69 +2782,47 @@ const ads=[14500,14600,15100,15000,15800,16200,16400,16900,17300,17000,17900,186
 const debt=310000,cash=148000,inventory=78000,avgTicket=114.4;
 const sum=a=>a.reduce((x,y)=>x+y,0), avg=a=>sum(a)/a.length, last=a=>a[a.length-1], fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n), pct=n=>(n*100).toFixed(1)+'%', clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const data=months.map((m,i)=>({m,ventas:revenue[i],variables:variable[i],fijos:fixed[i],utilidad:revenue[i]-variable[i]-fixed[i],clientes:customers[i],merma:waste[i],energia:energy[i],publicidad:ads[i]}));
-let scenario={price:0,ads:0,energy:0,demand:0,cost:0,cash:0},selected=null,activeFilter='all',activeRelationFilter='all',intelImpactMode=false;
+let scenario={price:0,ads:0,energy:0,demand:0,cost:0,cash:0,fixed:0,waste:0},selected=null,activeFilter='all',activeRelationFilter='all',intelImpactMode=false;
 const base={ventas:last(revenue),variables:last(variable),fijos:last(fixed),utilidad:last(revenue)-last(variable)-last(fixed),clientes:last(customers),merma:last(waste),energia:last(energy),publicidad:last(ads)};
 const fmtNode=(v,unit)=>unit==='MXN'?fmt(v):unit==='%'?v.toFixed(1)+'%':unit==='kWh'?Math.round(v).toLocaleString('es-MX')+' kWh':Math.round(v).toLocaleString('es-MX')+' '+unit;
 // Capa analítica central: valida entradas y calcula una sola instantánea por escenario.
-const INTEL_MODEL_VERSION='1.0.0';
-const INTEL_SCENARIO_LIMITS={price:{min:-10,max:15},ads:{min:-50,max:100},energy:{min:0,max:40},demand:{min:-30,max:30},cost:{min:-20,max:30},cash:{min:-50,max:50}};
+const INTEL_MODEL_VERSION='1.1.0';
+const INTEL_SCENARIO_LIMITS={price:{min:-10,max:15},ads:{min:-50,max:100},energy:{min:0,max:40},demand:{min:-30,max:30},cost:{min:-20,max:30},cash:{min:-50,max:50},fixed:{min:0,max:25},waste:{min:0,max:60}};
 let analysisSnapshotCache=null;
 function validateIntelInputs(){
- const errors=[];
- const required=[['ventas',revenue],['costos variables',variable],['gastos fijos',fixed],['clientes',customers],['merma',waste],['energía',energy],['publicidad',ads]];
- required.forEach(([name,values])=>{
-  if(!Array.isArray(values)||values.length!==12||values.some(v=>!Number.isFinite(v)||v<0))errors.push(name+': se requieren 12 valores numéricos no negativos.');
- });
+ const errors=[],required=[['ventas',revenue],['costos variables',variable],['gastos fijos',fixed],['clientes',customers],['merma',waste],['energía',energy],['publicidad',ads]];
+ required.forEach(([name,values])=>{if(!Array.isArray(values)||values.length!==12||values.some(v=>!Number.isFinite(v)||v<0))errors.push(name+': se requieren 12 valores numéricos no negativos.')});
  if(!Number.isFinite(cash)||cash<0||!Number.isFinite(debt)||debt<0)errors.push('Caja y deuda deben ser valores numéricos no negativos.');
- Object.entries(INTEL_SCENARIO_LIMITS).forEach(([key,limits])=>{
-  if(!Number.isFinite(Number(scenario[key]))||Number(scenario[key])<limits.min||Number(scenario[key])>limits.max)errors.push('Escenario '+key+' fuera del rango permitido.');
- });
+ Object.entries(INTEL_SCENARIO_LIMITS).forEach(([key,limits])=>{if(!Number.isFinite(Number(scenario[key]))||Number(scenario[key])<limits.min||Number(scenario[key])>limits.max)errors.push('Escenario '+key+' fuera del rango permitido.')});
  return {valid:errors.length===0,errors};
 }
 function getAnalysisSnapshot(){
- const validation=validateIntelInputs();
- if(!validation.valid)throw new Error(validation.errors.join(' '));
- const scenarioKey=JSON.stringify({price:Number(scenario.price),ads:Number(scenario.ads),energy:Number(scenario.energy),demand:Number(scenario.demand),cost:Number(scenario.cost),cash:Number(scenario.cash)});
+ const validation=validateIntelInputs();if(!validation.valid)throw new Error(validation.errors.join(' '));
+ const scenarioKey=JSON.stringify({price:Number(scenario.price),ads:Number(scenario.ads),energy:Number(scenario.energy),demand:Number(scenario.demand),cost:Number(scenario.cost),cash:Number(scenario.cash),fixed:Number(scenario.fixed),waste:Number(scenario.waste)});
  if(analysisSnapshotCache&&analysisSnapshotCache.key===scenarioKey)return analysisSnapshotCache.value;
- const priceFactor=1+scenario.price/100;
- const demandElasticity=-0.65;
- const customerFactor=1+demandElasticity*scenario.price/100+Math.max(0,scenario.ads)/100*.22+Math.min(0,scenario.ads)/100*.08;
- const demandFactor=1+scenario.demand/100;
- const customersNow=base.clientes*customerFactor*demandFactor;
- const sales=base.ventas*priceFactor*customerFactor*demandFactor;
+ const demandElasticity=-.65,advertisingResponse=Math.max(0,scenario.ads)/100*.22+Math.min(0,scenario.ads)/100*.08;
+ const customerFactor=1+demandElasticity*scenario.price/100+advertisingResponse,demandFactor=1+scenario.demand/100;
+ const customersNow=base.clientes*customerFactor*demandFactor,sales=base.ventas*(1+scenario.price/100)*customerFactor*demandFactor;
  const adCost=base.publicidad*(1+scenario.ads/100);
- const variableCost=base.variables*(customersNow/base.clientes)*(1+scenario.cost/100)*(1-scenario.energy/100*.015);
- const fixedCost=base.fijos+(adCost-base.publicidad);
- const energyCostShare=.115;
- const energySaving=base.fijos*energyCostShare*scenario.energy/100;
- const profit=sales-variableCost-fixedCost+energySaving;
- const energyNow=base.energia*(1-scenario.energy/100);
- const wasteNow=base.merma*(1-scenario.energy/100*.04);
- const cashNow=cash*(1+scenario.cash/100);
- const metrics={sales,variableCost,fixedCost,profit,customersNow,adCost,energyNow,wasteNow,cashNow,margin:sales>0?profit/sales:0,energySaving};
+ const variableBeforeWaste=base.variables*(customersNow/base.clientes)*(1+scenario.cost/100)*(1-scenario.energy/100*.015);
+ const wasteSaving=variableBeforeWaste*(base.merma/100)*(scenario.waste/100),variableCost=Math.max(0,variableBeforeWaste-wasteSaving);
+ const energyCostShare=.115,energySaving=base.fijos*energyCostShare*scenario.energy/100;
+ const otherFixedSaving=base.fijos*(1-energyCostShare)*scenario.fixed/100;
+ const fixedCost=Math.max(0,base.fijos+(adCost-base.publicidad)-energySaving-otherFixedSaving);
+ const profit=sales-variableCost-fixedCost,energyNow=base.energia*(1-scenario.energy/100);
+ const wasteNow=base.merma*(1-scenario.waste/100),cashNow=cash*(1+scenario.cash/100),ordersNow=customersNow*.91;
+ const avgTicket=sales/Math.max(1,ordersNow),variablePerOrder=variableCost/Math.max(1,ordersNow),unitContribution=avgTicket-variablePerOrder;
+ const contributionMargin=sales>0?(sales-variableCost)/sales:0,breakEvenPossible=unitContribution>0&&contributionMargin>0;
+ const breakEvenOrders=breakEvenPossible?fixedCost/unitContribution:0,breakEvenSales=breakEvenPossible?fixedCost/contributionMargin:0;
+ const safetyMargin=sales>0?(sales-breakEvenSales)/sales*100:0,energyIntensity=energyNow/Math.max(1,sales/1000);
+ const metrics={sales,variableCost,variableBeforeWaste,fixedCost,profit,customersNow,adCost,energyNow,wasteNow,cashNow,margin:sales>0?profit/sales:0,energySaving,otherFixedSaving,wasteSaving,ordersNow,avgTicket,variablePerOrder,unitContribution,unitOperatingResult:profit/Math.max(1,ordersNow),contributionMargin,breakEvenOrders,breakEvenSales,safetyMargin,energyIntensity,cashCoverage:cashNow/Math.max(1,variableCost+fixedCost),campaignReach:adCost*7.8,cac:adCost/Math.max(1,customersNow*.18),salesPerAdvertising:adCost>0?sales/adCost:0,salesChange:sales-base.ventas};
  if(Object.values(metrics).some(v=>!Number.isFinite(v)))throw new Error('El motor produjo un indicador no finito; revisa los datos de entrada.');
- const snapshot=Object.freeze({
-  modelVersion:INTEL_MODEL_VERSION,
-  scenario:Object.freeze({price:Number(scenario.price),ads:Number(scenario.ads),energy:Number(scenario.energy),demand:Number(scenario.demand),cost:Number(scenario.cost),cash:Number(scenario.cash)}),
-  metrics:Object.freeze(metrics),
-  provenance:Object.freeze({
-   source:'Datos sintéticos de demostración · Café Jhoon Deer Adams',
-   period:'Diciembre 2025 – noviembre 2026',
-   classification:'Indicadores calculados sobre supuestos explícitos',
-   formulas:Object.freeze({
-    sales:'ventas_base × (1 + cambio_precio) × factor_clientes × factor_demanda',
-    customersNow:'clientes_base × (1 − 0.65 × cambio_precio + respuesta_publicidad) × factor_demanda',
-    variableCost:'costo_variable_base × (clientes_actuales / clientes_base) × (1 + cambio_costo_insumos) × ajuste_energético',
-    fixedCost:'gastos_fijos_base + variación_de_publicidad',
-    profit:'ventas − costos_variables − gastos_fijos + ahorro_energético_modelado',
-    margin:'utilidad_operativa / ventas',
-    cashNow:'caja_base × (1 + variación_de_caja)'
-   }),
-   assumptions:Object.freeze({priceElasticity:-0.65,adsResponsePositive:.22,adsResponseNegative:.08,energyFixedCostShare:.115,energyVariableCostEffect:.015,wasteEnergyEffect:.04,demandShockIsAppliedToCustomerVolume:true,variableCostShockIsAppliedToVariableCosts:true,cashShockIsAppliedToAvailableCash:true})
-  })
- });
- analysisSnapshotCache={key:scenarioKey,value:snapshot};
- return snapshot;
+ const snapshot=Object.freeze({modelVersion:INTEL_MODEL_VERSION,scenario:Object.freeze({price:Number(scenario.price),ads:Number(scenario.ads),energy:Number(scenario.energy),demand:Number(scenario.demand),cost:Number(scenario.cost),cash:Number(scenario.cash),fixed:Number(scenario.fixed),waste:Number(scenario.waste)}),metrics:Object.freeze(metrics),flags:Object.freeze({breakEvenPossible}),provenance:Object.freeze({
+  source:'Datos sintéticos de demostración · Café Jhoon Deer Adams',period:'Diciembre 2025 – noviembre 2026',classification:'Indicadores calculados sobre supuestos explícitos',
+  formulas:Object.freeze({sales:'ventas_base × (1 + cambio_precio) × factor_clientes × factor_demanda',customersNow:'clientes_base × (1 − 0.65 × cambio_precio + respuesta_publicidad) × factor_demanda',variableBeforeWaste:'costo_variable_base × volumen_relativo × (1 + cambio_costo_insumos) × ajuste_energético',wasteSaving:'costo_variable_antes_de_merma × tasa_merma_base × porcentaje_reducción_de_merma',variableCost:'costo_variable_antes_de_merma − ahorro_por_merma',fixedCost:'gasto_fijo_base + variación_publicitaria − ahorro_energético − ahorro_de_otros_gastos_fijos',profit:'ventas − costos_variables − gastos_fijos_ajustados',unitContribution:'ticket_promedio − costo_variable_por_orden',breakEvenOrders:'gastos_fijos_ajustados / contribución_por_orden',breakEvenSales:'gastos_fijos_ajustados / margen_de_contribución',energyIntensity:'kWh / (ventas / 1,000)',cashNow:'caja_base × (1 + variación_de_caja)'}),
+  assumptions:Object.freeze({priceElasticity:-.65,adsResponsePositive:.22,adsResponseNegative:.08,energyFixedCostShare:.115,energyVariableCostEffect:.015,wasteSavingUsesLatestObservedWasteRate:true,ordersPerCustomer:.91,fixedCostReductionExcludesAdvertisingAndEnergy:true,campaignReachMultiplier:7.8,cacAttributedCustomerShare:.18,cashShockChangesLiquidityOnly:true,productUnit:'Ticket promedio / orden equivalente; no es un producto individual del catálogo'})
+ })});
+ analysisSnapshotCache={key:scenarioKey,value:snapshot};return snapshot;
 }
 function calc(){return getAnalysisSnapshot().metrics;}
 function riskModel(snapshot=getAnalysisSnapshot()){
@@ -2859,32 +2871,37 @@ const nodes=[
 {id:'waste',name:'Merma de insumos',area:'operaciones',x:160,y:445,unit:'%',get:()=>calc().wasteNow,source:'Merma mensual registrada',method:'Porcentaje de merma; el escenario energético aplica solo una reducción supuesta pequeña.'},
 {id:'energy',name:'Consumo eléctrico',area:'sustentabilidad',x:535,y:470,unit:'kWh',get:()=>calc().energyNow,source:'Lectura mensual sintética de electricidad',method:'Consumo base × (1 − reducción energética).'},
 {id:'fixed',name:'Gastos fijos',area:'finanzas',x:535,y:320,unit:'MXN',get:()=>calc().fixedCost,source:'Renta, nómina y servicios; publicidad incorporada como gasto de escenario',method:'Gasto fijo base + variación de publicidad − ahorro energético.'},
-{id:'orders',name:'Órdenes atendidas',area:'marketing',x:0,y:0,unit:'órdenes',get:()=>Math.round(base.clientes*.91),source:'Registro sintético de punto de venta',method:'Clientes estimados × 91% de conversión a orden; supuesto operativo.'},
-{id:'avgTicket',name:'Consumo por orden',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().sales/Math.max(1,Math.round(base.clientes*.91)),source:'Ventas y órdenes estimadas',method:'Ventas del periodo / órdenes atendidas.'},
+{id:'orders',name:'Órdenes atendidas',area:'marketing',x:0,y:0,unit:'órdenes',get:()=>Math.round(calc().ordersNow),source:'Registro sintético de punto de venta',method:'Clientes estimados × 91% de conversión a orden; supuesto operativo.'},
+{id:'avgTicket',name:'Consumo por orden',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().avgTicket,source:'Ventas y órdenes estimadas',method:'Ventas del periodo / órdenes atendidas.'},
 {id:'repeat',name:'Clientes recurrentes',area:'marketing',x:0,y:0,unit:'%',get:()=>34.5,source:'Cohortes sintéticas de clientes',method:'Proporción asumida de clientes que regresan dentro del periodo.'},
-{id:'reach',name:'Alcance de campañas',area:'marketing',x:0,y:0,unit:'personas',get:()=>Math.round(base.publicidad*7.8),source:'Panel sintético de campañas',method:'Inversión publicitaria × alcance supuesto de 7.8 personas por peso; proxy ilustrativo.'},
+{id:'reach',name:'Alcance de campañas',area:'marketing',x:0,y:0,unit:'personas',get:()=>Math.round(calc().campaignReach),source:'Panel sintético de campañas',method:'Inversión publicitaria × alcance supuesto de 7.8 personas por peso; proxy ilustrativo.'},
 {id:'conversion',name:'Conversión digital',area:'marketing',x:0,y:0,unit:'%',get:()=>3.8,source:'Embudo digital sintético',method:'Órdenes atribuibles a campaña / visitas estimadas; supuesto de demostración.'},
-{id:'cac',name:'Costo de adquisición',area:'marketing',x:0,y:0,unit:'MXN',get:()=>base.publicidad/Math.max(1,base.clientes*.18),source:'Inversión y nuevos clientes estimados',method:'Publicidad / nuevos clientes atribuidos (18% de clientes; supuesto).'},
+{id:'cac',name:'Costo de adquisición',area:'marketing',x:0,y:0,unit:'MXN',get:()=>calc().cac,source:'Inversión y nuevos clientes estimados',method:'Publicidad / nuevos clientes atribuidos (18% de clientes; supuesto).'},
 {id:'payroll',name:'Nómina mensual',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>61000,source:'Desglose sintético de gastos',method:'Estimación de nómina incluida dentro de gastos fijos.'},
 {id:'rent',name:'Renta del local',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>18000,source:'Desglose sintético de gastos',method:'Estimación mensual incluida dentro de gastos fijos.'},
 {id:'utilities',name:'Servicios del local',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>base.fijos*.115,source:'Asignación sintética de gastos fijos',method:'Proporción estimada de servicios dentro de gastos fijos; no equivale solo a electricidad.'},
 {id:'grossProfit',name:'Utilidad bruta',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().sales-calc().variableCost,source:'Ventas y costo variable',method:'Ventas − costo variable de insumos.'},
-{id:'opex',name:'Gasto operativo',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>base.fijos+calc().adCost,source:'Gastos fijos y publicidad',method:'Gastos fijos + inversión publicitaria; rubros separados en el modelo.'},
-{id:'debtRatio',name:'Deuda / ventas',area:'finanzas',x:0,y:0,unit:'%',get:()=>debt/Math.max(1,base.ventas)*100,source:'Saldo de deuda y ventas mensuales',method:'Deuda total / ventas del último mes × 100; indicador de exposición, no capacidad de pago.'},
+{id:'opex',name:'Gasto operativo',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().fixedCost,source:'Gastos fijos y publicidad',method:'Gastos fijos + inversión publicitaria; rubros separados en el modelo.'},
+{id:'debtRatio',name:'Deuda / ventas',area:'finanzas',x:0,y:0,unit:'%',get:()=>debt/Math.max(1,calc().sales)*100,source:'Saldo de deuda y ventas mensuales',method:'Deuda total / ventas del último mes × 100; indicador de exposición, no capacidad de pago.'},
 {id:'liquidity',name:'Meses de liquidez',area:'finanzas',x:0,y:0,unit:'meses',get:()=>calc().cashNow/Math.max(1,calc().variableCost+calc().fixedCost),source:'Caja disponible y costos mensuales',method:'Saldo de caja / (costo variable + gastos fijos); cobertura mensual aproximada.'},
-{id:'cashCover',name:'Cobertura de caja',area:'finanzas',x:0,y:0,unit:'meses',get:()=>cash/Math.max(1,base.variables+base.fijos),source:'Caja y costos del último mes',method:'Caja disponible / (costos variables + gastos fijos); meses equivalentes aproximados.'},
+{id:'cashCover',name:'Cobertura de caja',area:'finanzas',x:0,y:0,unit:'meses',get:()=>calc().cashCoverage,source:'Caja y costos del último mes',method:'Caja disponible / (costos variables + gastos fijos); meses equivalentes aproximados.'},
 {id:'beans',name:'Compra de café',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.31,source:'Desglose sintético de compras',method:'31% del costo variable asignado a café en grano; supuesto de mezcla.'},
 {id:'milk',name:'Compra de lácteos',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.19,source:'Desglose sintético de compras',method:'19% del costo variable asignado a lácteos; supuesto de mezcla.'},
 {id:'food',name:'Compra de alimentos',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.27,source:'Desglose sintético de compras',method:'27% del costo variable asignado a alimentos; supuesto de mezcla.'},
 {id:'packaging',name:'Empaques y desechables',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*.11,source:'Desglose sintético de compras',method:'11% del costo variable asignado a empaques; supuesto de mezcla.'},
-{id:'inventoryTurn',name:'Rotación de inventario',area:'operaciones',x:0,y:0,unit:'veces/mes',get:()=>base.variables/Math.max(1,78000),source:'Costo variable e inventario estimado',method:'Costo variable mensual / inventario promedio supuesto de $78,000.'},
-{id:'wasteCost',name:'Costo estimado de merma',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>base.variables*base.merma/100,source:'Costo variable y porcentaje de merma',method:'Costo variable × tasa de merma; aproximación para dimensionar exposición.'},
-{id:'ordersPerStaff',name:'Órdenes por colaborador',area:'operaciones',x:0,y:0,unit:'órdenes',get:()=>Math.round(base.clientes*.91/9),source:'Órdenes estimadas y plantilla',method:'Órdenes estimadas / 9 colaboradores supuestos.'},
+{id:'inventoryTurn',name:'Rotación de inventario',area:'operaciones',x:0,y:0,unit:'veces/mes',get:()=>calc().variableCost/Math.max(1,78000),source:'Costo variable e inventario estimado',method:'Costo variable mensual / inventario promedio supuesto de $78,000.'},
+{id:'wasteCost',name:'Costo estimado de merma',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>calc().variableCost*calc().wasteNow/100,source:'Costo variable y porcentaje de merma',method:'Costo variable × tasa de merma; aproximación para dimensionar exposición.'},
+{id:'ordersPerStaff',name:'Órdenes por colaborador',area:'operaciones',x:0,y:0,unit:'órdenes',get:()=>Math.round(calc().ordersNow/9),source:'Órdenes estimadas y plantilla',method:'Órdenes estimadas / 9 colaboradores supuestos.'},
 {id:'water',name:'Consumo de agua',area:'sustentabilidad',x:0,y:0,unit:'m³',get:()=>42.6,source:'Medición ambiental sintética',method:'Consumo mensual supuesto de 42.6 m³; requiere medidor real para validar.'},
-{id:'energyPerSale',name:'Energía por $1,000',area:'sustentabilidad',x:0,y:0,unit:'kWh',get:()=>base.energia/Math.max(1,base.ventas/1000),source:'Lectura eléctrica y ventas',method:'kWh mensuales / (ventas en miles de pesos).'},
-{id:'waterPerOrder',name:'Agua por orden',area:'sustentabilidad',x:0,y:0,unit:'litros',get:()=>42.6*1000/Math.max(1,base.clientes*.91),source:'Agua estimada y órdenes',method:'m³ × 1,000 / órdenes; indicador sintético.'},
-{id:'carbonProxy',name:'Huella eléctrica estimada',area:'sustentabilidad',x:0,y:0,unit:'kg CO₂e',get:()=>base.energia*.45,source:'Consumo eléctrico y factor ilustrativo',method:'kWh × factor demostrativo 0.45 kg CO₂e/kWh; no sustituye factor oficial ni inventario GEI.'}
+{id:'energyPerSale',name:'Energía por $1,000',area:'sustentabilidad',x:0,y:0,unit:'kWh',get:()=>calc().energyIntensity,source:'Lectura eléctrica y ventas',method:'kWh mensuales / (ventas en miles de pesos).'},
+{id:'waterPerOrder',name:'Agua por orden',area:'sustentabilidad',x:0,y:0,unit:'litros',get:()=>42.6*1000/Math.max(1,calc().ordersNow),source:'Agua estimada y órdenes',method:'m³ × 1,000 / órdenes; indicador sintético.'},
+{id:'carbonProxy',name:'Huella eléctrica estimada',area:'sustentabilidad',x:0,y:0,unit:'kg CO₂e',get:()=>calc().energyNow*.45,source:'Consumo eléctrico y factor ilustrativo',method:'kWh × factor demostrativo 0.45 kg CO₂e/kWh; no sustituye factor oficial ni inventario GEI.'}
 
+,
+{id:'unitContribution',name:'Contribución por orden',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().unitContribution,source:'Ticket promedio y costo variable por orden',method:'Contribución = ticket promedio − costo variable por orden; la orden es una unidad equivalente de esta demo.'},
+{id:'breakEvenOrders',name:'Órdenes de equilibrio',area:'finanzas',x:0,y:0,unit:'órdenes',get:()=>calc().breakEvenOrders,source:'Gastos fijos y contribución promedio',method:'Órdenes de equilibrio = gastos fijos ajustados / contribución por orden; aplica al ticket equivalente.'},
+{id:'breakEvenSales',name:'Ventas de equilibrio',area:'finanzas',x:0,y:0,unit:'MXN',get:()=>calc().breakEvenSales,source:'Gastos fijos y margen de contribución',method:'Ventas de equilibrio = gastos fijos ajustados / margen de contribución.'},
+{id:'wasteSaving',name:'Ahorro modelado por merma',area:'operaciones',x:0,y:0,unit:'MXN',get:()=>calc().wasteSaving,source:'Costo variable y tasa de merma mensual',method:'Costo variable antes de la mejora × merma base × porcentaje de reducción supuesto.'}
 ];
 const edges=[
 ['sales','profit','Ventas alimentan la utilidad','La utilidad parte de los ingresos y descuenta costos.','Identidad contable',1],
@@ -2932,6 +2949,14 @@ const edges=[
 ['grossProfit','margin','Utilidad bruta y margen','La utilidad bruta aporta a la formación del margen operativo.','Relación contable',.9],
 ['cac','customers','Adquisición y clientes','El costo de adquisición aproxima el gasto para atraer clientes nuevos.','Indicador comercial',.65]
 
+,
+['ticket','unitContribution','Ticket promedio y contribución','Contribución por orden = ticket promedio menos costo variable por orden.','Fórmula',1],
+['variable','unitContribution','Costo variable reduce contribución','El costo variable promedio por orden se resta al ticket promedio.','Fórmula',1],
+['fixed','breakEvenOrders','Gastos fijos y órdenes de equilibrio','Órdenes de equilibrio = gastos fijos ajustados / contribución por orden.','Fórmula',1],
+['unitContribution','breakEvenOrders','Contribución determina equilibrio','Una mayor contribución reduce las órdenes necesarias para cubrir los gastos fijos, manteniendo lo demás constante.','Fórmula',1],
+['breakEvenOrders','breakEvenSales','Órdenes y ventas de equilibrio','Ventas de equilibrio = órdenes necesarias × ticket promedio.','Fórmula',1],
+['waste','wasteSaving','Merma y ahorro potencial','La reducción de merma genera un ahorro estimado sobre el costo variable; depende de un supuesto del modelo.','Supuesto de escenario',.75],
+['wasteSaving','variable','Ahorro por merma y costo de insumos','El ahorro modelado reduce el costo variable del escenario; no se descuenta por segunda vez.','Modelo de escenario',.85]
 ];
 // Taxonomía explícita: el peso heredado del grafo expresa relevancia dentro del modelo, nunca confianza estadística.
 function describeRelationship(edge){
@@ -3015,9 +3040,67 @@ function selectIntelEdge(i,redraw=true){const e=edges[i];if(!e)return;selected={
 window.selectIntelNode=selectIntelNode;window.selectIntelEdge=selectIntelEdge;window.toggleIntelImpactMode=()=>{intelImpactMode=!intelImpactMode;const b=document.getElementById('intelImpactToggle');if(b){b.textContent='Modo impacto: '+(intelImpactMode?'encendido':'apagado');b.classList.toggle('active',intelImpactMode)}renderMap()};window.clearIntelSelection=()=>{selected=null;intelImpactMode=false;const b=document.getElementById('intelImpactToggle');if(b){b.textContent='Modo impacto: apagado';b.classList.remove('active')}document.getElementById('intelDetail').innerHTML='<span class="intel-tag">EXPLORADOR</span><h3>Selecciona un elemento del mapa</h3><p>Al elegir una estrella o conexión verás su significado, origen y relaciones. Activa el modo impacto para recorrer las variables que dependen de un nodo.</p>';renderMap()};
 window.filterIntel=(f,btn)=>{activeFilter=f;document.querySelectorAll('.intel-actions .intel-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderMap()};
 window.filterIntelRelation=(type)=>{activeRelationFilter=type||'all';renderMap()};
-function renderRisk(){const snapshot=getAnalysisSnapshot(),r=riskModel(snapshot),recommendations=recommendationModel(snapshot,r),riskLabel=s=>s<30?'Controlado':s<60?'Atención':'Elevado';document.getElementById('riskKpis').innerHTML=[['Índice ponderado',r.total+'/100'],['Nivel global',r.level],['Factores evaluados',r.risks.length],['Escenario','Base / noviembre 2026']].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');document.getElementById('riskList').innerHTML=r.risks.map(x=>'<div class="risk-item"><div class="risk-head"><strong>'+x.name+'</strong><span class="intel-tag">'+riskLabel(x.score)+'</span></div><div class="risk-score">'+Math.round(x.score)+'/100</div><div class="risk-bar"><i style="width:'+x.score+'%"></i></div><small class="intel-muted">'+x.area+' · peso '+Math.round(x.weight*100)+'%</small><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:10px">'+x.detail+'</p><p style="font-size:11px;margin-top:8px">Cálculo: '+x.formula+'</p></div>').join('');document.getElementById('recommendationList').innerHTML=recommendations.length?recommendations.map((x,i)=>'<div class="risk-item"><div class="risk-head"><strong>'+(i+1)+'. '+x.title+'</strong><span class="intel-tag">Prioridad '+x.priority+'/100</span></div><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:8px">'+x.why+'</p><p style="font-size:12px;margin-top:8px"><b>Variables:</b> '+x.variables+'</p><p style="font-size:12px;margin-top:6px"><b>Impacto estimable:</b> '+x.impact+'</p><p style="font-size:12px;margin-top:6px"><b>Impacto relativo:</b> '+x.impactScore+'/100 · <b>costo cualitativo:</b> '+x.cost+' ('+x.costScore+'/100 de facilidad por costo)</p><p style="font-size:12px;margin-top:6px"><b>Implementación:</b> costo '+x.cost+' · viabilidad '+x.viability+'/100 · urgencia '+x.urgency+'/100</p><p style="font-size:12px;margin-top:6px"><b>Dependencias:</b> '+x.dependencies+'</p><p style="font-size:12px;margin-top:6px"><b>Riesgo secundario:</b> '+x.sideEffects+'</p><p class="intel-muted" style="font-size:11px;margin-top:6px"><b>Fundamento:</b> '+x.evidence+'</p><p style="font-size:12px;margin-top:8px"><b>Acción sugerida:</b> '+x.action+'</p></div>').join(''):'<p class="intel-muted">No hay recomendaciones activadas por los umbrales actuales. Esto no significa ausencia de oportunidades; requiere revisar datos y objetivos de la empresa.</p>';document.getElementById('riskMethod').innerHTML=r.risks.map(x=>'<div><b>'+x.name+'</b> — '+x.formula+' <span class="intel-muted">(peso '+Math.round(x.weight*100)+'%)</span></div>').join('')+'<p style="margin-top:10px">Ponderaciones: '+Math.round(r.methodology.weightsSum*100)+'% · Los umbrales son ilustrativos y requieren calibración.</p>'}
-window.runIntelSimulation=()=>{const readScenario=(id,key)=>{const el=document.getElementById(id),limits=INTEL_SCENARIO_LIMITS[key],raw=Number(el&&el.value);if(!Number.isFinite(raw))throw new Error('El valor de '+key+' no es numérico.');const value=clamp(raw,limits.min,limits.max);if(el)el.value=value;return value};scenario.price=readScenario('simPrice','price');scenario.ads=readScenario('simAds','ads');scenario.energy=readScenario('simEnergy','energy');scenario.demand=readScenario('simDemand','demand');scenario.cost=readScenario('simCost','cost');scenario.cash=readScenario('simCash','cash');analysisSnapshotCache=null;const snapshot=getAnalysisSnapshot(),c=snapshot.metrics,b=base.utilidad;document.getElementById('simPriceVal').textContent=(scenario.price>0?'+':'')+scenario.price+'%';document.getElementById('simAdsVal').textContent=(scenario.ads>0?'+':'')+scenario.ads+'%';document.getElementById('simEnergyVal').textContent=scenario.energy+'%';document.getElementById('simDemandVal').textContent=(scenario.demand>0?'+':'')+scenario.demand+'%';document.getElementById('simCostVal').textContent=(scenario.cost>0?'+':'')+scenario.cost+'%';document.getElementById('simCashVal').textContent=(scenario.cash>0?'+':'')+scenario.cash+'%';document.getElementById('simProfit').textContent=fmt(c.profit);document.getElementById('simDelta').textContent=(c.profit>=b?'+':'')+fmt(c.profit-b)+' frente al escenario base';document.getElementById('simAssumptions').textContent='Supuestos activos: elasticidad precio −0.65; respuesta a publicidad +0.22 / −0.08; choque de demanda aplicado al volumen de clientes; variación de costo aplicada a costos variables; variación de caja aplicada al saldo disponible; ahorro energético sobre 11.5% del gasto fijo. Son sensibilidades ilustrativas, no pronósticos.';document.getElementById('simImpact').innerHTML=[['Ventas',c.sales],['Clientes',c.customersNow],['Costos variables',c.variableCost],['Gastos fijos',c.fixedCost],['Consumo eléctrico',c.energyNow],['Merma',c.wasteNow],['Caja disponible',c.cashNow],['Cobertura de caja',c.cashNow/Math.max(1,c.variableCost+c.fixedCost)]].map(x=>'<div class="risk-item"><small class="intel-muted">'+x[0]+'</small><div class="risk-score">'+(x[0]==='Merma'?x[1].toFixed(1)+'%':x[0]==='Consumo eléctrico'?Math.round(x[1])+' kWh':x[0]==='Clientes'?Math.round(x[1]).toLocaleString('es-MX'):x[0]==='Cobertura de caja'?x[1].toFixed(1)+' meses':fmt(x[1]))+'</div></div>').join('');renderKpis();renderMap();renderRisk()};
-window.resetIntelSimulation=()=>{['simPrice','simAds','simEnergy','simDemand','simCost','simCash'].forEach(id=>document.getElementById(id).value=0);window.runIntelSimulation()};
+function renderRisk(){const snapshot=getAnalysisSnapshot(),r=riskModel(snapshot),recommendations=recommendationModel(snapshot,r),riskLabel=s=>s<30?'Controlado':s<60?'Atención':'Elevado';document.getElementById('riskKpis').innerHTML=[['Índice ponderado',r.total+'/100'],['Nivel global',r.level],['Factores evaluados',r.risks.length],['Escenario','Activo / noviembre 2026']].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');document.getElementById('riskList').innerHTML=r.risks.map(x=>'<div class="risk-item"><div class="risk-head"><strong>'+x.name+'</strong><span class="intel-tag">'+riskLabel(x.score)+'</span></div><div class="risk-score">'+Math.round(x.score)+'/100</div><div class="risk-bar"><i style="width:'+x.score+'%"></i></div><small class="intel-muted">'+x.area+' · peso '+Math.round(x.weight*100)+'%</small><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:10px">'+x.detail+'</p><p style="font-size:11px;margin-top:8px">Cálculo: '+x.formula+'</p></div>').join('');document.getElementById('recommendationList').innerHTML=recommendations.length?recommendations.map((x,i)=>'<div class="risk-item"><div class="risk-head"><strong>'+(i+1)+'. '+x.title+'</strong><span class="intel-tag">Prioridad '+x.priority+'/100</span></div><p class="intel-muted" style="font-size:12px;line-height:1.5;margin-top:8px">'+x.why+'</p><p style="font-size:12px;margin-top:8px"><b>Variables:</b> '+x.variables+'</p><p style="font-size:12px;margin-top:6px"><b>Impacto estimable:</b> '+x.impact+'</p><p style="font-size:12px;margin-top:6px"><b>Impacto relativo:</b> '+x.impactScore+'/100 · <b>costo cualitativo:</b> '+x.cost+' ('+x.costScore+'/100 de facilidad por costo)</p><p style="font-size:12px;margin-top:6px"><b>Implementación:</b> costo '+x.cost+' · viabilidad '+x.viability+'/100 · urgencia '+x.urgency+'/100</p><p style="font-size:12px;margin-top:6px"><b>Dependencias:</b> '+x.dependencies+'</p><p style="font-size:12px;margin-top:6px"><b>Riesgo secundario:</b> '+x.sideEffects+'</p><p class="intel-muted" style="font-size:11px;margin-top:6px"><b>Fundamento:</b> '+x.evidence+'</p><p style="font-size:12px;margin-top:8px"><b>Acción sugerida:</b> '+x.action+'</p></div>').join(''):'<p class="intel-muted">No hay recomendaciones activadas por los umbrales actuales. Esto no significa ausencia de oportunidades; requiere revisar datos y objetivos de la empresa.</p>';document.getElementById('riskMethod').innerHTML=r.risks.map(x=>'<div><b>'+x.name+'</b> — '+x.formula+' <span class="intel-muted">(peso '+Math.round(x.weight*100)+'%)</span></div>').join('')+'<p style="margin-top:10px">Ponderaciones: '+Math.round(r.methodology.weightsSum*100)+'% · Los umbrales son ilustrativos y requieren calibración.</p>'}
+window.runIntelSimulation=()=>{
+ const read=(id,key)=>{const el=document.getElementById(id),lim=INTEL_SCENARIO_LIMITS[key];if(!el)throw Error('Falta el control '+id);const raw=Number(el.value);if(!Number.isFinite(raw))throw Error('El valor de '+key+' no es numérico.');const val=clamp(raw,lim.min,lim.max);el.value=val;scenario[key]=val;return val};
+ try{
+  read('simPrice','price');read('simAds','ads');read('simEnergy','energy');read('simDemand','demand');read('simCost','cost');read('simCash','cash');read('simFixed','fixed');read('simWaste','waste');
+  analysisSnapshotCache=null;const snap=getAnalysisSnapshot(),c=snap.metrics,baseProfit=base.utilidad;
+  const label=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=(v>0?'+':'')+v+'%'};
+  label('simPriceVal',scenario.price);label('simAdsVal',scenario.ads);label('simDemandVal',scenario.demand);label('simCostVal',scenario.cost);label('simFixedVal',scenario.fixed);label('simWasteVal',scenario.waste);label('simEnergyVal',scenario.energy);label('simCashVal',scenario.cash);
+  document.getElementById('simProfit').textContent=fmt(c.profit);
+  document.getElementById('simDelta').textContent=(c.profit>=baseProfit?'+':'')+fmt(c.profit-baseProfit)+' frente a la utilidad base';
+  document.getElementById('simAssumptions').textContent='Escenario determinista de un mes sobre noviembre de 2026. Respuesta publicitaria, elasticidad de precio, asignación energética y ahorro por merma son supuestos; no son probabilidades ni pronósticos.';
+  document.getElementById('simKpis').innerHTML=[
+   ['Ventas del mes',fmt(c.sales),((c.sales/base.ventas-1)*100>=0?'+':'')+((c.sales/base.ventas-1)*100).toFixed(1)+'% frente a base'],
+   ['Margen operativo',(c.margin*100).toFixed(1)+'%','Utilidad / ventas'],
+   ['Órdenes estimadas',Math.round(c.ordersNow).toLocaleString('es-MX'),'Clientes × 91% de órdenes'],
+   ['Cobertura de caja',c.cashCoverage.toFixed(2)+' meses','Caja / costo operativo']
+  ].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('');
+  const maxBar=Math.max(1,Math.abs(baseProfit),Math.abs(c.profit));
+  const bar=(name,val,cls)=>'<div class="sim-bar-row"><span>'+name+'</span><div class="sim-bar-track"><div class="sim-bar-fill '+cls+'" style="width:'+Math.max(1,Math.min(100,Math.abs(val)/maxBar*100)).toFixed(1)+'%"></div></div><b>'+fmt(val)+'</b></div>';
+  document.getElementById('simCompare').innerHTML=bar('Escenario base',baseProfit,'base')+bar('Escenario actual',c.profit,c.profit<0?'negative':'');
+  const money=v=>fmt(v),number=(v,d=0)=>Number(v).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const detail=(name,value,sub)=>'<div class="sim-detail"><small>'+name+'</small><strong>'+value+'</strong><em>'+sub+'</em></div>';
+  const beStatus=!snap.flags.breakEvenPossible?'No existe equilibrio con esta contribución':c.safetyMargin<0?'Las ventas están por debajo del equilibrio':'Las ventas están por encima del equilibrio';
+  document.getElementById('simBreakEvenPanel').innerHTML=
+   detail('Ticket promedio por orden',money(c.avgTicket),'Ventas / órdenes estimadas')+
+   detail('Contribución por orden',money(c.unitContribution),'Ticket menos costo variable por orden')+
+   detail('Margen de contribución',(c.contributionMargin*100).toFixed(1)+'%','(Ventas − costo variable) / ventas')+
+   detail('Órdenes para equilibrio',snap.flags.breakEvenPossible?number(c.breakEvenOrders,0):'No calculable','Gastos fijos / contribución por orden')+
+   detail('Ventas para equilibrio',snap.flags.breakEvenPossible?money(c.breakEvenSales):'No calculable','Nivel de ventas que cubre costos variables y fijos')+
+   detail('Margen de seguridad',snap.flags.breakEvenPossible?c.safetyMargin.toFixed(1)+'%':'—',beStatus);
+  document.getElementById('simCommercialPanel').innerHTML=
+   detail('Clientes estimados',number(c.customersNow),'Base ajustada por precio, publicidad y demanda')+
+   detail('Inversión publicitaria',money(c.adCost),'Variación aplicada al gasto publicitario base')+
+   detail('Ventas por cada $1 de publicidad',number(c.salesPerAdvertising,2)+'×','Ventas / publicidad; no es ROAS incremental')+
+   detail('Cambio en ventas',(c.salesChange>=0?'+':'')+money(c.salesChange),'Diferencia frente a las ventas base')+
+   detail('Alcance estimado',number(c.campaignReach),'Publicidad × proxy de 7.8 personas por peso')+
+   detail('Costo de adquisición proxy',money(c.cac),'Publicidad / 18% de clientes estimados');
+  document.getElementById('simSustainabilityPanel').innerHTML=
+   detail('Consumo eléctrico',number(c.energyNow)+' kWh',(scenario.energy?number(base.energia-c.energyNow)+' kWh menos':'Sin reducción frente a base'))+
+   detail('Intensidad energética',number(c.energyIntensity,2)+' kWh','Por cada $1,000 de ventas')+
+   detail('Merma estimada',c.wasteNow.toFixed(2)+'%',(scenario.waste?number(base.merma-c.wasteNow,2)+' puntos porcentuales menos':'Tasa base del último mes'))+
+   detail('Ahorro por merma',money(c.wasteSaving),'Estimación sobre costo variable y merma base')+
+   detail('Ahorro energético',money(c.energySaving),'11.5% de gastos fijos asignado a energía')+
+   detail('Ahorro en otros gastos fijos',money(c.otherFixedSaving),'No incluye publicidad ni ahorro energético');
+  document.getElementById('simImpact').innerHTML=[
+   ['Ventas',money(c.sales)],['Utilidad operativa',money(c.profit)],['Costo variable',money(c.variableCost)],['Gastos fijos ajustados',money(c.fixedCost)],['Contribución por orden',money(c.unitContribution)],['Órdenes de equilibrio',snap.flags.breakEvenPossible?number(c.breakEvenOrders):'No calculable'],['Consumo eléctrico',number(c.energyNow)+' kWh'],['Merma',c.wasteNow.toFixed(2)+'%'],['Caja disponible',money(c.cashNow)],['Cobertura de caja',c.cashCoverage.toFixed(2)+' meses']
+  ].map(x=>'<div class="risk-item"><small class="intel-muted">'+x[0]+'</small><div class="risk-score">'+x[1]+'</div></div>').join('');
+  renderKpis();renderMap();renderRisk();
+ }catch(err){const msg='No se pudo recalcular el escenario: '+(err&&err.message?err.message:'error del motor');const target=document.getElementById('simAssumptions');if(target)target.textContent=msg;console.error(msg,err)}
+};
+window.presetIntelScenario=(preset)=>{
+ const presets={margin:{price:3,ads:0,energy:12,demand:0,cost:-4,cash:0,fixed:8,waste:25},growth:{price:0,ads:35,energy:0,demand:10,cost:0,cash:0,fixed:0,waste:0},efficiency:{price:0,ads:0,energy:25,demand:0,cost:-5,cash:0,fixed:12,waste:40}};
+ const values=presets[preset];if(!values)return;
+ Object.entries(values).forEach(([key,value])=>{const id='sim'+key.charAt(0).toUpperCase()+key.slice(1),el=document.getElementById(id);if(el)el.value=value});
+ window.runIntelSimulation();
+};
+window.resetIntelSimulation=()=>{
+ Object.keys(INTEL_SCENARIO_LIMITS).forEach(key=>{const id='sim'+key.charAt(0).toUpperCase()+key.slice(1),el=document.getElementById(id);if(el)el.value=0});
+ window.runIntelSimulation();
+};
+
 function renderData(){document.getElementById('intelDataRows').innerHTML=data.map(d=>'<tr><td>'+d.m+'</td><td>'+fmt(d.ventas)+'</td><td>'+fmt(d.variables)+'</td><td>'+fmt(d.fijos)+'</td><td>'+fmt(d.utilidad)+'</td><td>'+d.clientes.toLocaleString('es-MX')+'</td><td>'+d.merma.toFixed(1)+'%</td><td>'+d.energia.toLocaleString('es-MX')+'</td></tr>').join('');document.getElementById('intelCompanyFacts').innerHTML=[['Giro','Cafetería independiente'],['Antigüedad','4 años'],['Equipo','9 personas'],['Oferta','Café, bebidas y alimentos'],['Ubicación','Ciudad Guzmán, Jalisco'],['Periodo','Dic 2025 – Nov 2026']].map(x=>'<div class="intel-kpi"><small>'+x[0]+'</small><strong style="font-size:17px">'+x[1]+'</strong></div>').join('')}
 
 const processVisual={canvas:null,ctx:null,w:0,h:0,progress:0,active:-1,raf:0,stars:[],resizeObserver:null};
