@@ -2681,12 +2681,13 @@ function getAnalysisSnapshot(){
    period:'Diciembre 2025 – noviembre 2026',
    classification:'Indicadores calculados sobre supuestos explícitos',
    formulas:Object.freeze({
-    sales:'ventas_base × (1 + cambio_precio) × factor_clientes',
-    customersNow:'clientes_base × (1 − 0.65 × cambio_precio + respuesta_publicidad)',
-    variableCost:'costo_variable_base × (clientes_actuales / clientes_base) × ajuste_energético',
+    sales:'ventas_base × (1 + cambio_precio) × factor_clientes × factor_demanda',
+    customersNow:'clientes_base × (1 − 0.65 × cambio_precio + respuesta_publicidad) × factor_demanda',
+    variableCost:'costo_variable_base × (clientes_actuales / clientes_base) × (1 + cambio_costo_insumos) × ajuste_energético',
     fixedCost:'gastos_fijos_base + variación_de_publicidad',
     profit:'ventas − costos_variables − gastos_fijos + ahorro_energético_modelado',
-    margin:'utilidad_operativa / ventas'
+    margin:'utilidad_operativa / ventas',
+    cashNow:'caja_base × (1 + variación_de_caja)'
    }),
    assumptions:Object.freeze({priceElasticity:-0.65,adsResponsePositive:.22,adsResponseNegative:.08,energyFixedCostShare:.115,energyVariableCostEffect:.015,wasteEnergyEffect:.04,demandShockIsAppliedToCustomerVolume:true,variableCostShockIsAppliedToVariableCosts:true,cashShockIsAppliedToAvailableCash:true})
   })
@@ -2700,12 +2701,12 @@ function riskModel(snapshot=getAnalysisSnapshot()){
  const liquidityMonths=m.cashNow/Math.max(1,m.variableCost+m.fixedCost);
  const liquidity=clamp((3-liquidityMonths)/3*100,0,100);
  const leverage=clamp((debt/(Math.max(1,m.sales)*1.5))*100,0,100);
- const marketing=clamp((.48-(base.publicidad/base.ventas))/.48*70 + (1-avg(customers)/Math.max(...customers))*15,0,100);
+ const marketing=clamp(((m.adCost/Math.max(1,m.sales))/.48)*70 + (1-avg(customers)/Math.max(...customers))*15,0,100);
  const wasteRisk=clamp((m.wasteNow-3)*12,0,100);
  const energyRisk=clamp((m.energyNow/Math.max(1,m.sales)*1000-18)*4,0,100);
- const risks=[{id:'margin',name:'Presión sobre el margen',area:'Finanzas',score:margin,weight:.25,detail:'Se compara el margen operativo con el umbral interno de referencia del 22%.',formula:'max(0, (22% − margen) / 22% × 100)'},{id:'liquidity',name:'Cobertura de liquidez',area:'Finanzas',score:liquidity,weight:.22,detail:'La caja disponible se compara con el gasto operativo del escenario activo.',formula:'cobertura = caja / (costos variables + gastos fijos); riesgo = max(0, (3 − cobertura) / 3 × 100).'},{id:'leverage',name:'Carga de deuda',area:'Finanzas',score:leverage,weight:.18,detail:'La deuda se compara con 1.5 meses de ventas como umbral demostrativo.',formula:'min(100, deuda / (ventas del escenario × 1.5) × 100)'},{id:'marketing',name:'Eficiencia comercial',area:'Marketing',score:marketing,weight:.15,detail:'Se pondera la proporción de publicidad sobre ventas y la variabilidad reciente de clientes.',formula:'Regla compuesta de intensidad publicitaria y estabilidad de clientes.'},{id:'waste',name:'Merma de insumos',area:'Operaciones',score:wasteRisk,weight:.12,detail:'La merma observada se compara con una referencia operativa del 3%.',formula:'max(0, (merma % − 3%) × 12)'},{id:'energy',name:'Intensidad energética',area:'Sustentabilidad',score:energyRisk,weight:.08,detail:'Consumo eléctrico normalizado por ventas; sirve como señal de eficiencia, no como huella de carbono.',formula:'Exposición por kWh relativo a ventas frente al umbral interno.'}];
+ const risks=[{id:'margin',name:'Presión sobre el margen',area:'Finanzas',score:margin,weight:.25,detail:'Se compara el margen operativo con el umbral interno de referencia del 22%.',formula:'max(0, (22% − margen) / 22% × 100)'},{id:'liquidity',name:'Cobertura de liquidez',area:'Finanzas',score:liquidity,weight:.22,detail:'La caja disponible se compara con el gasto operativo del escenario activo.',formula:'cobertura = caja / (costos variables + gastos fijos); riesgo = max(0, (3 − cobertura) / 3 × 100).'},{id:'leverage',name:'Carga de deuda',area:'Finanzas',score:leverage,weight:.18,detail:'La deuda se compara con 1.5 meses de ventas como umbral demostrativo.',formula:'min(100, deuda / (ventas del escenario × 1.5) × 100)'},{id:'marketing',name:'Presión de inversión comercial',area:'Marketing',score:marketing,weight:.15,detail:'Se pondera el gasto publicitario relativo a las ventas del escenario y la variabilidad histórica de clientes.',formula:'(publicidad / ventas) / 48% × 70 + variabilidad histórica de clientes × 15.'},{id:'waste',name:'Merma de insumos',area:'Operaciones',score:wasteRisk,weight:.12,detail:'La merma observada se compara con una referencia operativa del 3%.',formula:'max(0, (merma % − 3%) × 12)'},{id:'energy',name:'Intensidad energética',area:'Sustentabilidad',score:energyRisk,weight:.08,detail:'Consumo eléctrico normalizado por ventas; sirve como señal de eficiencia, no como huella de carbono.',formula:'Exposición por kWh relativo a ventas frente al umbral interno.'}];
  const total=risks.reduce((a,r)=>a+r.score*r.weight,0);
- return {risks,total:Math.round(total),level:total<30?'Controlado':total<60?'Atención':'Elevado',methodology:{classification:'Heurística demostrativa; no es probabilidad estadística',weightsSum:risks.reduce((a,r)=>a+r.weight,0),thresholds:{marginReference:.22,liquidityTargetMonths:3,debtToSalesReference:1.5,wasteReferencePercent:3,energyIntensityReference:18},liquidityCoverageMonths:liquidityMonths,source:'Umbrales internos ilustrativos sobre datos sintéticos; requieren calibración con datos reales.'}};
+ return {risks,total:Math.round(total),level:total<30?'Controlado':total<60?'Atención':'Elevado',methodology:{classification:'Heurística demostrativa; no es probabilidad estadística',weightsSum:risks.reduce((a,r)=>a+r.weight,0),thresholds:{marginReference:.22,liquidityTargetMonths:3,debtToSalesReference:1.5,marketingSpendToSalesReference:.48,wasteReferencePercent:3,energyIntensityReference:18},liquidityCoverageMonths:liquidityMonths,source:'Umbrales internos ilustrativos sobre datos sintéticos; requieren calibración con datos reales.'}};
 }
 function recommendationModel(snapshot=getAnalysisSnapshot(),risk=riskModel(snapshot)){
  const m=snapshot.metrics,items=[];
