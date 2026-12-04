@@ -343,7 +343,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const scene=new THREE.Scene();
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,10.6);
  scene.add(new THREE.AmbientLight(0x9ccfff,1.15));
- const key=new THREE.DirectionalLight(0xe8f8ff,3.2);key.position.set(-4,6,7);scene.add(key);
+ const key=new THREE.DirectionalLight(0xe8f8ff,4.1);key.position.set(-4,6,7);scene.add(key);
+ const rimLight=new THREE.DirectionalLight(0x5bd9e8,2.2);rimLight.position.set(4,1,-5);scene.add(rimLight);
+ const warmRim=new THREE.DirectionalLight(0xffc16b,1.25);warmRim.position.set(-4,-2,-3);scene.add(warmRim);
  const blueLight=new THREE.PointLight(0x328dff,24,12);blueLight.position.set(-3,1,3);scene.add(blueLight);
  const tealLight=new THREE.PointLight(0x13d5c4,20,12);tealLight.position.set(3,-1,2);scene.add(tealLight);
  const goldLight=new THREE.PointLight(0xffb34c,18,10);goldLight.position.set(0,-3,-3);scene.add(goldLight);
@@ -373,6 +375,42 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.2,2),new THREE.MeshBasicMaterial({color:0xeaffff}));core.position.set(0,.02,0);pyramid.add(core);
  const coreLight=new THREE.PointLight(0x8beaff,3.5,4);coreLight.position.set(0,0,0);pyramid.add(coreLight);
  const halo=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24),new THREE.MeshBasicMaterial({color:0x58bfff,transparent:true,opacity:.08,side:THREE.BackSide}));halo.position.copy(core.position);pyramid.add(halo);
+
+// Optical refinement: a second inner crystal, machined bevels and a suspended light ring.
+ const inner=new THREE.Group();pyramid.add(inner);
+ const innerApex=new THREE.Vector3(0,1.12,0),innerCorners=[
+  new THREE.Vector3(-.88,-.78,.82),new THREE.Vector3(.88,-.78,.82),
+  new THREE.Vector3(.88,-.78,-.82),new THREE.Vector3(-.88,-.78,-.82)
+ ];
+ const innerMat=new THREE.MeshPhysicalMaterial({color:0x9deaff,metalness:.08,roughness:.08,transparent:true,opacity:.16,transmission:.72,thickness:.55,ior:1.45,clearcoat:1,clearcoatRoughness:.025,side:THREE.DoubleSide,depthWrite:false});
+ for(let i=0;i<4;i++){
+  const g=new THREE.BufferGeometry();g.setFromPoints([innerApex,innerCorners[i],innerCorners[(i+1)%4]]);g.setIndex([0,1,2]);g.computeVertexNormals();
+  inner.add(new THREE.Mesh(g,innerMat));
+ }
+ const bevelMat=new THREE.MeshBasicMaterial({color:0xb8f2ff,transparent:true,opacity:.56});
+ const bevelPts=[];
+ for(let i=0;i<4;i++){
+  const a=corners[i],b=corners[(i+1)%4];
+  bevelPts.push([apex,a],[a,b]);
+ }
+ bevelPts.forEach(([a,b])=>{
+  const curve=new THREE.LineCurve3(a,b);
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.018,7,false),bevelMat);
+  pyramid.add(tube);
+ });
+ const innerCore=new THREE.Mesh(new THREE.OctahedronGeometry(.34,1),new THREE.MeshBasicMaterial({color:0x83eaff,wireframe:true,transparent:true,opacity:.48}));
+ innerCore.position.set(0,.02,0);pyramid.add(innerCore);
+ const baseRing=new THREE.Mesh(new THREE.TorusGeometry(1.72,.012,8,120),new THREE.MeshBasicMaterial({color:0x65cfff,transparent:true,opacity:.38}));
+ baseRing.rotation.x=Math.PI/2;baseRing.position.y=-1.25;pyramid.add(baseRing);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.94,.006,6,120),new THREE.MeshBasicMaterial({color:0xedae51,transparent:true,opacity:.26}));
+ ring2.rotation.x=Math.PI/2;ring2.position.y=-1.27;pyramid.add(ring2);
+ const crystalDust=new THREE.Group();scene.add(crystalDust);
+ for(let i=0;i<34;i++){
+  const a=i*2.399963,rad=1.8+(i%5)*.25;
+  const bead=new THREE.Mesh(new THREE.SphereGeometry(.012+(i%3)*.004,8,8),new THREE.MeshBasicMaterial({color:i%3===0?0xf3bd66:0x78dfff,transparent:true,opacity:.5}));
+  bead.position.set(Math.cos(a)*rad,Math.sin(a*1.7)*1.35,Math.sin(a)*.8-.4);crystalDust.add(bead);
+ }
+
  const beamGroup=new THREE.Group();scene.add(beamGroup);
  function makeBeam(points,color,radius){
   const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
@@ -405,11 +443,20 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  function render(){
   raf=requestAnimationFrame(render);
   const p=Math.max(0,Math.min(1,window.__prismaProgress||0));
-  pyramid.rotation.y=p*Math.PI*2+Math.sin(p*Math.PI*2)*.12;
-  pyramid.rotation.x=-.16+Math.sin(p*Math.PI*2)*.12;
-  pyramid.rotation.z=Math.sin(p*Math.PI*2)*.035;
-  const scale=.66+p*.83;pyramid.scale.setScalar(scale);
-  pyramid.position.y=-.03+Math.sin(p*Math.PI)*.12;
+  // A deliberate, uninterrupted 360° turn; slight camera drift adds parallax without losing the silhouette.
+  pyramid.rotation.y=p*Math.PI*2+Math.sin(p*Math.PI*2)*.08;
+  pyramid.rotation.x=-.20+Math.sin(p*Math.PI*2)*.09;
+  pyramid.rotation.z=Math.sin(p*Math.PI*2)*.025;
+  const scale=.72+p*.72;pyramid.scale.setScalar(scale);
+  pyramid.position.y=-.04+Math.sin(p*Math.PI)*.13;
+  inner.rotation.y=-p*Math.PI*1.15;
+  innerCore.rotation.set(p*.8,p*1.4,p*.45);
+  baseRing.rotation.z=p*Math.PI*2*.16;
+  ring2.rotation.z=-p*Math.PI*2*.12;
+  camera.position.x=Math.sin(p*Math.PI*2)*.18;
+  camera.position.y=Math.cos(p*Math.PI*2)*.08;
+  camera.lookAt(0,0,0);
+  crystalDust.rotation.y=-p*.32;
   const entry=Math.max(0,Math.min(1,(p-.015)/.34));
   const split=Math.max(0,Math.min(1,(p-.37)/.46));
   reveal(incoming,entry);outputs.forEach(o=>reveal(o,split));
@@ -418,7 +465,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   renderer.render(scene,camera);
  }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)render();
- else{pyramid.rotation.y=.45;renderer.render(scene,camera)}
+ else{pyramid.rotation.y=.45;inner.rotation.y=-.35;renderer.render(scene,camera)}
  addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
 })();
 </script>
