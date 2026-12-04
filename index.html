@@ -217,7 +217,7 @@ function updatePrism(){
  outgoing.forEach((path,i)=>{const len=path.getTotalLength(),q=smooth(clamp((p-.48)/.42));path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-q);path.style.opacity=String(q*.9);});
  particleNodes.forEach((node,i)=>{
   const path=document.getElementById(node.dataset.path),out=i>=3,local=out?clamp((p-.5)/.43):clamp(p/.44);
-  const point=path.getPointAtLength(path.getTotalLength()*(out?local:1-local));
+  const point=path.getPointAtLength(path.getTotalLength()*local);
   node.setAttribute('cx',point.x);node.setAttribute('cy',point.y);node.style.opacity=String(out?local:local*(1-local)*2);
  });
 }
