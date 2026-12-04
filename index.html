@@ -332,8 +332,7 @@ function updatePrism(){
  const phase=p<.34?0:p<.68?1:2;
  caption.innerHTML='<small>'+captions[phase][0]+'</small><b>'+captions[phase][1]+'</b>';
  caption.style.opacity=p>.12?1:0;
- copy.style.opacity=String(1-smooth(clamp(p/.22)));
- copy.style.transform='translateY('+(-p*32)+'px)';
+ // Hero text opacity and position are controlled by the continuous focus interpolation above.
 }
 let ticking=false;
 function onScroll(){if(!ticking){requestAnimationFrame(()=>{updatePrism();ticking=false});ticking=true}}
