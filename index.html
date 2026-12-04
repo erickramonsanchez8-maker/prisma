@@ -384,13 +384,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   const particle=new THREE.Mesh(new THREE.SphereGeometry(radius*2.6,12,12),new THREE.MeshBasicMaterial({color}));beamGroup.add(particle);
   return {curve,mesh,glow,particle};
  }
- const incoming=makeBeam([[-4.9,.08,0],[-3.2,.08,0],[-1.7,.08,0],[-.1,.08,0]],0xf2fdff,.018);
+ const incoming=makeBeam([[-3.15,.08,0],[-2.35,.08,0],[-1.45,.08,0],[-.1,.08,0]],0xf2fdff,.018);
  const outputs=[
-  makeBeam([[.08,.08,0],[1.15,.72,.06],[2.7,1.62,.1],[4.9,2.35,.16]],0x398cff,.022),
-  makeBeam([[.08,.08,0],[1.45,.08,.25],[3.1,.08,.35],[4.9,.08,.4]],0x18d1bf,.022),
-  makeBeam([[.08,.08,0],[1.15,-.7,-.08],[2.7,-1.6,-.15],[4.9,-2.35,-.2]],0xf3ae49,.022)
+  makeBeam([[.08,.08,0],[.9,.55,.06],[1.85,1.12,.1],[3.05,1.62,.16]],0x398cff,.022),
+  makeBeam([[.08,.08,0],[1.05,.08,.25],[2.05,.08,.35],[3.05,.08,.4]],0x18d1bf,.022),
+  makeBeam([[.08,.08,0],[.9,-.55,-.08],[1.85,-1.12,-.15],[3.05,-1.62,-.2]],0xf3ae49,.022)
  ];
- const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,64),new THREE.MeshBasicMaterial({color:0x1a75bd,transparent:true,opacity:.09,side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.9;floor.scale.set(1.4,.65,1);scene.add(floor);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,64),new THREE.MeshBasicMaterial({color:0x1a75bd,transparent:true,opacity:.09,side:THREE.DoubleSide}));floor.position.set(0,-1.78,-1.9);floor.scale.set(1.4,.65,1);scene.add(floor);
  function reveal(item,t){
   const count=item.mesh.geometry.index?item.mesh.geometry.index.count:item.mesh.geometry.attributes.position.count;
   const n=Math.max(0,Math.min(1,t));item.mesh.geometry.setDrawRange(0,Math.floor(count*n));item.glow.geometry.setDrawRange(0,Math.floor((item.glow.geometry.index?item.glow.geometry.index.count:item.glow.geometry.attributes.position.count)*n));
