@@ -108,7 +108,37 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 .prism-mark{position:relative;z-index:3;transform:translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 0 22px rgba(63,158,255,.26)) drop-shadow(0 9px 13px rgba(0,0,0,.42))}
 .brand-mark,.footer-mark{transform:perspective(240px) rotateY(-13deg) rotateX(7deg);filter:drop-shadow(1px 1px 0 #174c88) drop-shadow(2px 2px 0 #12396d) drop-shadow(3px 4px 4px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(63,158,255,.3))}
 .brand:hover .brand-mark{transform:perspective(240px) rotateY(-5deg) rotateX(3deg) translateY(-1px)}
-.hero{height:230svh;min-height:230svh;display:block;padding:0;overflow:visible}.hero-inner{position:sticky;top:0;height:100svh;min-height:650px;padding:125px max(6vw,24px) 80px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;overflow:hidden}.stage{height:min(690px,72vw);min-height:480px}.prism-wrap{position:relative;z-index:3;width:min(55%,410px);display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;transform:perspective(1100px) rotateY(var(--spin,18deg)) rotateX(var(--tilt,0deg)) rotateZ(var(--roll,0deg));will-change:transform;filter:drop-shadow(0 28px 55px rgba(0,0,0,.34))}.prism-mark{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 34px rgba(63,158,255,.28)) drop-shadow(0 22px 30px rgba(0,0,0,.45));transform:translateZ(0);transform-style:preserve-3d}.pyramid-body{transform-origin:210px 220px;transform:translateZ(0)}.pyramid-face{transition:filter .4s}.face-left{filter:drop-shadow(-7px 4px 8px rgba(37,147,255,.22))}.face-right{filter:drop-shadow(7px 5px 9px rgba(14,196,170,.2))}.face-back{filter:drop-shadow(0 0 10px rgba(255,177,77,.18))}.ray-halo{fill:none;stroke:#e8fbff;stroke-width:16;opacity:.15;filter:url(#rayGlow)}.beam{opacity:0;stroke-width:2.4;filter:drop-shadow(0 0 7px currentColor)}.beam-points circle{opacity:0;filter:drop-shadow(0 0 10px currentColor)}.data-field{z-index:1;width:min(100%,760px);height:auto;overflow:visible}.prism-submark{font-size:clamp(8px,.8vw,10px);letter-spacing:.2em;margin-top:10px}.prism-wordmark{font-size:clamp(25px,2.7vw,34px);letter-spacing:.48em;margin:.34em 0 0 .48em}.stage-caption{bottom:9%}.stage-index{bottom:2%}.hero-text{transition:opacity .35s,transform .35s}.reveal{opacity:0;transform:translateY(38px) scale(.985);filter:blur(5px);transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}.dimension.reveal:nth-child(2){transition-delay:.12s}.dimension.reveal:nth-child(3){transition-delay:.24s}.metric.reveal:nth-child(2){transition-delay:.12s}.metric.reveal:nth-child(3){transition-delay:.24s}.metric.reveal:nth-child(4){transition-delay:.36s}</style>
+.hero{height:230svh;min-height:230svh;display:block;padding:0;overflow:visible}.hero-inner{position:sticky;top:0;height:100svh;min-height:650px;padding:125px max(6vw,24px) 80px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;overflow:hidden}.stage{height:min(690px,72vw);min-height:480px}.prism-wrap{position:relative;z-index:3;width:min(55%,410px);display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;transform:perspective(1100px) rotateY(var(--spin,18deg)) rotateX(var(--tilt,0deg)) rotateZ(var(--roll,0deg));will-change:transform;filter:drop-shadow(0 28px 55px rgba(0,0,0,.34))}.prism-mark{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 34px rgba(63,158,255,.28)) drop-shadow(0 22px 30px rgba(0,0,0,.45));transform:translateZ(0);transform-style:preserve-3d}.pyramid-body{transform-origin:210px 220px;transform:translateZ(0)}.pyramid-face{transition:filter .4s}.face-left{filter:drop-shadow(-7px 4px 8px rgba(37,147,255,.22))}.face-right{filter:drop-shadow(7px 5px 9px rgba(14,196,170,.2))}.face-back{filter:drop-shadow(0 0 10px rgba(255,177,77,.18))}.ray-halo{fill:none;stroke:#e8fbff;stroke-width:16;opacity:.15;filter:url(#rayGlow)}.beam{opacity:0;stroke-width:2.4;filter:drop-shadow(0 0 7px currentColor)}.beam-points circle{opacity:0;filter:drop-shadow(0 0 10px currentColor)}.data-field{z-index:1;width:min(100%,760px);height:auto;overflow:visible}.prism-submark{font-size:clamp(8px,.8vw,10px);letter-spacing:.2em;margin-top:10px}.prism-wordmark{font-size:clamp(25px,2.7vw,34px);letter-spacing:.48em;margin:.34em 0 0 .48em}.stage-caption{bottom:9%}.stage-index{bottom:2%}.hero-text{transition:opacity .35s,transform .35s}.reveal{opacity:0;transform:translateY(38px) scale(.985);filter:blur(5px);transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}.dimension.reveal:nth-child(2){transition-delay:.12s}.dimension.reveal:nth-child(3){transition-delay:.24s}.metric.reveal:nth-child(2){transition-delay:.12s}.metric.reveal:nth-child(3){transition-delay:.24s}.metric.reveal:nth-child(4){transition-delay:.36s}
+/* 3D pyramid: a full revolution reveals every face instead of a slight wobble. */
+.prism-wrap{transform:perspective(1050px) rotateX(var(--tilt,8deg)) rotateY(var(--spin,0deg)) rotateZ(var(--roll,0deg));transform-style:preserve-3d;transition:filter .4s}
+.prism-mark{overflow:visible;transform:translateZ(0);filter:drop-shadow(0 0 30px rgba(63,158,255,.26)) drop-shadow(0 30px 36px rgba(0,0,0,.42))}
+.pyramid-body{transform-origin:210px 210px;transform:translateZ(0);transform-style:preserve-3d}
+.prism-wrap:after{content:"";position:absolute;z-index:-1;bottom:15%;left:18%;width:64%;height:12%;border-radius:50%;background:radial-gradient(ellipse,rgba(48,150,232,.35),transparent 70%);filter:blur(18px);transform:rotateX(72deg)}
+/* Section 03 becomes a living neural network, not a static hub-and-spoke diagram. */
+.constellation-visual{min-height:560px}
+.node-map{width:min(590px,100%);aspect-ratio:640/560;filter:drop-shadow(0 0 24px rgba(35,126,218,.1))}
+#neural-network{overflow:visible;transform:translate3d(calc(var(--mx,0)*7px),calc(var(--my,0)*7px),0);transition:transform .35s ease}
+.network-labels text{font:600 9px Manrope,sans-serif;letter-spacing:3px;fill:rgba(135,180,220,.48)}
+.synapse{stroke:rgba(87,164,232,.24);stroke-width:1.05;transition:stroke .35s,opacity .35s}
+.synapse:nth-child(3n){stroke:rgba(35,190,184,.24)}
+.synapse.connected{stroke:rgba(110,220,255,.9);stroke-width:2.2;filter:drop-shadow(0 0 5px #3cbbef)}
+.synapse-pulse{stroke:url(#synapse);stroke-width:2;stroke-dasharray:3 34;stroke-linecap:round;opacity:.75;animation:neuralFlow 4.8s linear infinite}
+.neuron{cursor:pointer;outline:none;transition:opacity .3s}
+.neuron-dot{fill:#68c9f7;stroke:#d8f8ff;stroke-width:.8;transition:r .25s,fill .25s;filter:drop-shadow(0 0 5px currentColor)}
+.neuron.hub .neuron-dot{fill:#20c2bd;stroke:#c8fff3}
+.neuron.core .neuron-dot{fill:#fff;stroke:#77dcff;stroke-width:2}
+.neuron-halo{fill:rgba(67,164,242,.08);stroke:rgba(94,187,245,.24);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:neuronPulse 3.8s ease-in-out infinite}
+.neuron.hub .neuron-halo{fill:rgba(26,190,179,.09);stroke:rgba(54,221,205,.3)}
+.neuron.core .neuron-halo{fill:rgba(89,196,255,.18);stroke:rgba(120,218,255,.58);animation-duration:2.8s}
+.neuron:hover .neuron-dot,.neuron.active .neuron-dot{r:8;fill:#fff;filter:drop-shadow(0 0 10px #65dfff)}
+.neuron.related{opacity:1}.neuron:not(.related){opacity:.42}
+.neuron-label{font:600 10px Manrope,sans-serif;letter-spacing:.06em;fill:#d7eaff;paint-order:stroke;stroke:#071326;stroke-width:4px;stroke-linejoin:round}
+@keyframes neuralFlow{to{stroke-dashoffset:-148}}
+@keyframes neuronPulse{0%,100%{opacity:.35;transform:scale(.78)}50%{opacity:.95;transform:scale(1.35)}}
+@media(max-width:800px){.constellation-visual{min-height:390px}.node-map{width:100%}}
+@media(max-width:640px){.constellation-visual{min-height:330px}.node-map{width:100%}}
+@media(prefers-reduced-motion:reduce){.synapse-pulse,.neuron-halo{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="noise"></div><div class="grid-bg"></div><div class="cursor-glow" id="glow"></div>
@@ -150,26 +180,33 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 </g>
 </svg>
 <div class="prism-wrap" id="prism-wrap">
-<svg class="prism-mark" id="scroll-prism" viewBox="0 0 420 420" role="img" aria-label="Pirámide tridimensional con los colores de PRISMA">
+<svg class="prism-mark" id="scroll-prism" viewBox="0 0 420 420" role="img" aria-label="Pirámide facetada tridimensional de PRISMA">
 <defs>
- <linearGradient id="faceTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183d83"/><stop offset="1" stop-color="#286bc2"/></linearGradient>
- <linearGradient id="faceLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55c8ef"/><stop offset="1" stop-color="#287bd0"/></linearGradient>
- <linearGradient id="faceRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16c3b4"/><stop offset="1" stop-color="#087c83"/></linearGradient>
- <linearGradient id="faceBack" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc45d"/><stop offset="1" stop-color="#d77b25"/></linearGradient>
- <radialGradient id="pyramidGlow"><stop stop-color="#65dfff" stop-opacity=".3"/><stop offset="1" stop-color="#65dfff" stop-opacity="0"/></radialGradient>
- <filter id="pyramidShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+ <linearGradient id="pyrBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bdcff"/><stop offset=".48" stop-color="#398cff"/><stop offset="1" stop-color="#123c91"/></linearGradient>
+ <linearGradient id="pyrTeal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fffea"/><stop offset=".5" stop-color="#17b8ad"/><stop offset="1" stop-color="#075b72"/></linearGradient>
+ <linearGradient id="pyrAmber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5a0"/><stop offset=".55" stop-color="#f3b64b"/><stop offset="1" stop-color="#a94e1c"/></linearGradient>
+ <linearGradient id="pyrGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+ <radialGradient id="pyrCore"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8cecff" stop-opacity=".8"/><stop offset="1" stop-color="#398cff" stop-opacity="0"/></radialGradient>
+ <filter id="pyrShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
 </defs>
-<ellipse cx="210" cy="345" rx="132" ry="28" fill="#267fba" opacity=".24" filter="url(#pyramidShadow)"/>
-<circle cx="210" cy="210" r="190" fill="url(#pyramidGlow)"/>
-<!-- Faceted tetrahedral pyramid -->
-<g class="pyramid-body" stroke-linejoin="round" stroke-width="2.2">
- <path class="pyramid-face face-back" d="M70 300 L210 350 L350 300 Z" fill="url(#faceBack)" stroke="#ffd18a" stroke-opacity=".78"/>
- <path class="pyramid-face face-left" d="M210 52 L210 350 L70 300 Z" fill="url(#faceLeft)" stroke="#9ce8ff" stroke-opacity=".82"/>
- <path class="pyramid-face face-right" d="M210 52 L350 300 L210 350 Z" fill="url(#faceRight)" stroke="#8bf2df" stroke-opacity=".85" opacity=".92"/>
-
- <path d="M210 52 L210 350 M70 300 L210 52 L350 300 M70 300 L210 350 L350 300" fill="none" stroke="#e2f8ff" stroke-opacity=".65" stroke-width="1.6"/>
+<ellipse cx="210" cy="360" rx="145" ry="25" fill="#167ac1" opacity=".3" filter="url(#pyrShadow)"/>
+<circle cx="210" cy="210" r="185" fill="url(#pyrCore)" opacity=".18"/>
+<g class="pyramid-body" stroke-linejoin="round">
+ <!-- Four triangular faces form a square-based pyramid in perspective. -->
+ <path d="M210 48 L65 260 L210 345Z" fill="url(#pyrBlue)" stroke="#b7eaff" stroke-opacity=".82" stroke-width="2"/>
+ <path d="M210 48 L210 345 L355 260Z" fill="url(#pyrTeal)" stroke="#a8fff0" stroke-opacity=".8" stroke-width="2"/>
+ <path d="M210 48 L355 260 L210 175Z" fill="#145a9e" fill-opacity=".78" stroke="#9dd8ff" stroke-opacity=".55" stroke-width="1.5"/>
+ <path d="M210 48 L210 175 L65 260Z" fill="url(#pyrAmber)" fill-opacity=".88" stroke="#ffe2a3" stroke-opacity=".7" stroke-width="1.5"/>
+ <path d="M210 48 L210 345 L65 260Z" fill="url(#pyrGlass)" opacity=".28"/>
+ <path d="M210 48 L355 260 L210 345" fill="none" stroke="#e8fbff" stroke-opacity=".8" stroke-width="2.2"/>
+ <path d="M65 260 L210 175 L355 260 M210 175 L210 345" fill="none" stroke="#dff8ff" stroke-opacity=".38" stroke-width="1.4"/>
+ <path d="M210 48 L210 345" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
+ <path d="M95 252 L207 72 L180 270Z" fill="#fff" opacity=".075"/>
+ <path d="M226 72 L338 250 L236 190Z" fill="#fff" opacity=".11"/>
+ <path d="M210 345 L65 260 L210 175 L355 260Z" fill="none" stroke="#a6dfff" stroke-opacity=".55" stroke-width="1.5"/>
 </g>
-<circle class="pyramid-core" cx="210" cy="265" r="65" fill="url(#prismCore)" opacity="0"/>
+<circle class="pyramid-core" cx="210" cy="220" r="70" fill="url(#pyrCore)" opacity=".2"/>
+<path d="M210 48 L210 345" stroke="#fff" stroke-opacity=".16" stroke-width="7" filter="url(#pyrShadow)"/>
 </svg>
 <div class="prism-wordmark">PRISMA</div>
 <div class="prism-submark">MARKETING · FINANZAS · SUSTENTABILIDAD</div>
@@ -193,17 +230,16 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 <article class="dimension glass-panel reveal delay2"><div class="dim-top"><span class="dim-num">DIMENSIÓN 03</span><div class="dim-icon">◈</div></div><h3>Sustentabilidad</h3><p>Identifica el uso de recursos, la eficiencia operativa y las oportunidades para reducir desperdicios e impacto.</p><div class="dimension-foot"><span>Recursos · Eficiencia · Impacto</span><span>03</span></div></article>
 </div></div></section>
 <section class="section" id="inteligencia"><div class="container constellation">
-<div class="constellation-visual reveal"><div class="node-map"><svg viewBox="0 0 520 520" role="img" aria-label="Mapa interactivo de relaciones empresariales">
-<defs><radialGradient id="core"><stop stop-color="#6DE3FF" stop-opacity=".85"/><stop offset="1" stop-color="#2676D9" stop-opacity=".05"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="7"/></filter></defs>
-<circle cx="260" cy="260" r="100" fill="url(#core)" opacity=".55" filter="url(#blur)"/><circle cx="260" cy="260" r="62" fill="rgba(22,82,151,.28)" stroke="rgba(116,202,255,.5)"/><path d="M260 210 286 260 260 310 234 260Z" fill="none" stroke="#7BD7FF" stroke-width="1.5"/><path d="M260 210 260 310M234 260h52" stroke="#7BD7FF" stroke-opacity=".6"/>
-<g stroke="rgba(104,185,245,.35)" stroke-width="1.3"><path d="M260 260 105 125 120 340 260 260 420 120 410 360 260 260 260 55 260 455"/><path d="m105 125 155-70 160 65M120 340l140 115 150-95"/></g>
-<g class="node active" data-node="core" tabindex="0"><circle cx="260" cy="260" r="7" fill="#e8f8ff" stroke="#6ed7ff" stroke-width="3"/><text x="260" y="350" text-anchor="middle">PRISMA</text></g>
-<g class="node" data-node="marketing" tabindex="0" style="color:#398cff"><circle cx="105" cy="125" r="7" fill="#398cff"/><text x="105" y="102" text-anchor="middle">Marketing</text></g>
-<g class="node" data-node="finanzas" tabindex="0" style="color:#55d6ed"><circle cx="420" cy="120" r="7" fill="#55d6ed"/><text x="420" y="96" text-anchor="middle">Finanzas</text></g>
-<g class="node" data-node="sustentabilidad" tabindex="0" style="color:#f3b64b"><circle cx="410" cy="360" r="7" fill="#f3b64b"/><text x="410" y="388" text-anchor="middle">Sustentabilidad</text></g>
-<g class="node" data-node="operacion" tabindex="0" style="color:#70b8ff"><circle cx="120" cy="340" r="6" fill="#70b8ff"/><text x="120" y="370" text-anchor="middle">Operación</text></g>
-<g class="node" data-node="crecimiento" tabindex="0" style="color:#8bded4"><circle cx="260" cy="55" r="6" fill="#8bded4"/><text x="260" y="31" text-anchor="middle">Crecimiento</text></g>
-<g class="node" data-node="riesgo" tabindex="0" style="color:#f3c66d"><circle cx="260" cy="455" r="6" fill="#f3c66d"/><text x="260" y="484" text-anchor="middle">Riesgo</text></g>
+<div class="constellation-visual reveal"><div class="node-map"><svg id="neural-network" viewBox="0 0 640 560" role="img" aria-label="Red neuronal interactiva de relaciones empresariales">
+<defs>
+ <radialGradient id="networkCore"><stop stop-color="#75e7ff" stop-opacity=".42"/><stop offset=".55" stop-color="#2676d9" stop-opacity=".12"/><stop offset="1" stop-color="#2676d9" stop-opacity="0"/></radialGradient>
+ <filter id="networkGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="nodeGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+ <linearGradient id="synapse"><stop stop-color="#398cff" stop-opacity=".1"/><stop offset=".5" stop-color="#65d9ee" stop-opacity=".8"/><stop offset="1" stop-color="#17b8ad" stop-opacity=".1"/></linearGradient>
+</defs>
+<circle cx="320" cy="280" r="220" fill="url(#networkCore)"/>
+<g id="network-edges"></g><g id="network-pulses"></g><g id="network-nodes"></g>
+<g class="network-labels" pointer-events="none"><text x="320" y="534" text-anchor="middle">SISTEMA DE RELACIONES · PRISMA</text></g>
 </svg></div></div>
 <div class="constellation-copy reveal delay1"><div class="eyebrow">03 / Inteligencia conectada</div><h2>Los datos muestran qué sucede. Las conexiones revelan por qué.</h2><p>PRISMA busca relaciones entre indicadores para encontrar señales que podrían pasar desapercibidas al revisar cada área por separado.</p>
 <div class="insight" id="insight"><small>Explora las conexiones</small><h3>Una visión que conecta todo</h3><p>Selecciona un nodo del mapa para descubrir cómo se relaciona con el resto del negocio.</p></div></div>
@@ -223,8 +259,62 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 const nav=$('#navlinks'),menu=$('#menu');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const glow=$('#glow');if(matchMedia('(pointer:fine)').matches&&!reduce){addEventListener('pointermove',e=>{glow.style.opacity='1';glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true})}
-const info={core:['Una visión que conecta todo','PRISMA observa el negocio como un sistema de relaciones, no como áreas aisladas.'],marketing:['Marketing impulsa el movimiento','Los cambios en clientes, ventas y precios repercuten directamente en ingresos, márgenes y capacidad operativa.'],finanzas:['Finanzas traduce decisiones en resultados','Los costos, la liquidez y la rentabilidad permiten medir el efecto real de las decisiones comerciales y operativas.'],sustentabilidad:['La eficiencia también es rentabilidad','El uso de recursos y la reducción de desperdicios pueden modificar costos, márgenes y capacidad de crecimiento.'],operacion:['La operación conecta la estrategia con la realidad','Los procesos convierten las decisiones comerciales y financieras en resultados cotidianos.'],crecimiento:['Crecer requiere equilibrio','Una oportunidad comercial debe contrastarse con la capacidad financiera y operativa para sostenerla.'],riesgo:['Los riesgos rara vez aparecen aislados','Una señal en un área puede anticipar consecuencias en otras dimensiones del negocio.']};
-document.querySelectorAll('.node').forEach(n=>{const activate=()=>{document.querySelectorAll('.node').forEach(x=>x.classList.remove('active'));n.classList.add('active');const d=info[n.dataset.node];$('#insight').innerHTML='<small>Relación empresarial</small><h3>'+d[0]+'</h3><p>'+d[1]+'</p>'};n.addEventListener('click',activate);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+const info={
+ core:['Núcleo de inteligencia','PRISMA conecta señales de distintas áreas para explicar cómo una variación puede propagarse por todo el negocio.'],
+ marketing:['Marketing y demanda','Una campaña puede elevar la demanda; si inventario, capacidad o margen no acompañan, el crecimiento puede convertirse en presión operativa.'],
+ finanzas:['Finanzas y rentabilidad','El precio, los costos y el flujo de efectivo determinan si el crecimiento comercial realmente crea valor.'],
+ sustentabilidad:['Sustentabilidad y eficiencia','El consumo de energía, agua y materiales modifica costos, productividad y capacidad de operar a largo plazo.'],
+ operacion:['Operación y capacidad','Los procesos, tiempos e inventarios conectan la demanda con el costo real de entregar cada producto o servicio.'],
+ crecimiento:['Crecimiento sostenible','Una oportunidad de mercado debe contrastarse con liquidez, capacidad operativa y disponibilidad de recursos.'],
+ riesgo:['Riesgo interconectado','Una alerta aislada puede ser el primer indicio de un problema mayor cuando se combina con otras señales.'],
+ clientes:['Comportamiento del cliente','La frecuencia de compra y la retención influyen en ventas, pronósticos y necesidades de capital.'],
+ inventario:['Inventario y abastecimiento','La rotación y las mermas conectan compras, costos, disponibilidad y satisfacción del cliente.'],
+ margen:['Margen de contribución','El margen permite evaluar cuánto aporta cada venta después de cubrir sus costos variables.'],
+ energia:['Consumo energético','El uso de energía repercute tanto en el impacto ambiental como en el costo operativo.'],
+ reputacion:['Reputación de marca','La percepción del cliente puede modificar la demanda, la recomendación y el costo de adquisición.']
+};
+const svgNS='http://www.w3.org/2000/svg',edgeLayer=$('#network-edges'),pulseLayer=$('#network-pulses'),nodeLayer=$('#network-nodes');
+const networkNodes=[
+ {id:'core',x:320,y:280,type:'core',label:'PRISMA'},
+ {id:'marketing',x:154,y:130,type:'hub',label:'Marketing'},
+ {id:'finanzas',x:493,y:143,type:'hub',label:'Finanzas'},
+ {id:'sustentabilidad',x:475,y:411,type:'hub',label:'Sustentabilidad'},
+ {id:'operacion',x:143,y:390,type:'hub',label:'Operación'},
+ {id:'crecimiento',x:320,y:62,type:'hub',label:'Crecimiento'},
+ {id:'riesgo',x:320,y:493,type:'hub',label:'Riesgo'}
+];
+const extraIds=['clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion'];
+extraIds.forEach((id,i)=>{const a=i*2.3999632297,rad=105+(i%4)*27;networkNodes.push({id:id+'-'+i,topic:id,x:320+Math.cos(a)*rad*1.42,y:280+Math.sin(a)*rad*.93,type:'signal',label:''})});
+const edges=new Set();
+networkNodes.forEach((n,i)=>{
+ const nearest=networkNodes.map((m,j)=>({j,d:Math.hypot(n.x-m.x,n.y-m.y)})).filter(v=>v.j!==i).sort((a,b)=>a.d-b.d).slice(0,i===0?11:3);
+ nearest.forEach(v=>{const key=[Math.min(i,v.j),Math.max(i,v.j)].join('-');edges.add(key)});
+});
+[...edges].forEach((key,i)=>{const [a,b]=key.split('-').map(Number),u=networkNodes[a],v=networkNodes[b],line=document.createElementNS(svgNS,'line');line.setAttribute('x1',u.x);line.setAttribute('y1',u.y);line.setAttribute('x2',v.x);line.setAttribute('y2',v.y);line.setAttribute('class','synapse');line.dataset.a=u.id;line.dataset.b=v.id;line.style.animationDelay=(i%9)*-.37+'s';edgeLayer.appendChild(line);
+ if(i%3===0){const pulse=document.createElementNS(svgNS,'line');pulse.setAttribute('x1',u.x);pulse.setAttribute('y1',u.y);pulse.setAttribute('x2',v.x);pulse.setAttribute('y2',v.y);pulse.setAttribute('class','synapse-pulse');pulse.style.animationDelay=(i%12)*-.42+'s';pulseLayer.appendChild(pulse)}
+});
+networkNodes.forEach((n,i)=>{
+ const g=document.createElementNS(svgNS,'g');g.setAttribute('class','neuron '+n.type);g.dataset.node=n.topic||n.id;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.label||info[n.topic]?.[0]||n.topic);
+ const halo=document.createElementNS(svgNS,'circle');halo.setAttribute('cx',n.x);halo.setAttribute('cy',n.y);halo.setAttribute('r',n.type==='core'?24:n.type==='hub'?13:7);halo.setAttribute('class','neuron-halo');
+ const dot=document.createElementNS(svgNS,'circle');dot.setAttribute('cx',n.x);dot.setAttribute('cy',n.y);dot.setAttribute('r',n.type==='core'?9:n.type==='hub'?5.5:3.2);dot.setAttribute('class','neuron-dot');
+ g.append(halo,dot);
+ if(n.label){const t=document.createElementNS(svgNS,'text');t.setAttribute('x',n.x);t.setAttribute('y',n.y+(n.id==='core'?34:n.y<100?-16: n.y>450?22: -15));t.setAttribute('text-anchor','middle');t.setAttribute('class','neuron-label');t.textContent=n.label;g.appendChild(t)}
+ nodeLayer.appendChild(g);
+});
+function activateNeuron(g){
+ const id=g.dataset.node,base=id==='core'?'core':id.replace(/-\d+$/,'');
+ const d=info[base]||info[id]||info.core;
+ nodeLayer.querySelectorAll('.neuron').forEach(n=>n.classList.toggle('active',n===g));
+ const related=new Set([id]);
+ edgeLayer.querySelectorAll('.synapse').forEach(e=>{const on=e.dataset.a===id||e.dataset.b===id;e.classList.toggle('connected',on);if(on){related.add(e.dataset.a);related.add(e.dataset.b)}});
+ nodeLayer.querySelectorAll('.neuron').forEach(n=>n.classList.toggle('related',related.has(n.dataset.node)));
+ $('#insight').innerHTML='<small>Conexión detectada</small><h3>'+d[0]+'</h3><p>'+d[1]+'</p>';
+}
+nodeLayer.addEventListener('click',e=>{const g=e.target.closest('.neuron');if(g)activateNeuron(g)});
+nodeLayer.addEventListener('keydown',e=>{const g=e.target.closest('.neuron');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activateNeuron(g)}});
+const network=$('#neural-network');
+network.addEventListener('pointermove',e=>{const r=network.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;network.style.setProperty('--mx',x.toFixed(3));network.style.setProperty('--my',y.toFixed(3))});
+network.addEventListener('pointerleave',()=>{network.style.setProperty('--mx',0);network.style.setProperty('--my',0)});
 // Scroll-driven PRISMA mark: rotation and light flow are tied to page progress.
 const hero=$('#inicio'),stage=$('#stage'),mark=$('#prism-wrap'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
 // The hero symbol is a custom faceted 3D pyramid, built as a layered vector object.
@@ -242,7 +332,7 @@ const captions=[
 function updatePrism(){
  const rect=hero.getBoundingClientRect(),range=Math.max(1,hero.offsetHeight-innerHeight);
  const p=clamp(-rect.top/range);
- const spin=18+Math.sin(p*Math.PI*2)*8,tilt=-8+Math.sin(p*Math.PI)*16,roll=Math.sin(p*Math.PI*2)*2.5;
+ const spin=p*360,tilt=9+Math.sin(p*Math.PI)*7,roll=Math.sin(p*Math.PI*2)*1.5;
  mark.style.setProperty('--spin',spin+'deg');
  mark.style.setProperty('--tilt',tilt+'deg');
  mark.style.setProperty('--roll',roll+'deg');
