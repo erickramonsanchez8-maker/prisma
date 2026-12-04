@@ -43,6 +43,38 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 @media(max-width:900px){.hero-inner{grid-template-columns:1fr 1fr;gap:0}.stage{min-height:420px}.dimensions{grid-template-columns:1fr}.dimension{min-height:280px}.dimension h3{margin-top:34px}.dimension-foot{position:static;margin-top:32px}.constellation{grid-template-columns:1fr;gap:15px}.constellation-visual{min-height:430px}.scoreboard{grid-template-columns:1fr}.score-main{min-height:260px}.process{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:20px}}
 @media(max-width:640px){.nav{top:8px;width:calc(100% - 20px);height:60px;padding:0 14px;border-radius:18px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(6,16,33,.94);backdrop-filter:blur(25px);flex-direction:column;gap:18px;align-items:stretch}.navlinks.open{display:flex}.navlinks a{padding:7px}.nav .pill{display:none}.menu{display:block}.hero{padding:125px 22px 75px;min-height:auto}.hero-inner{grid-template-columns:1fr;gap:5px}.hero-copy{font-size:15px;margin:20px 0 25px}.hero-foot{margin-top:30px}.stage{height:390px;min-height:0;margin:0 -25px}.float-card{padding:11px 13px;font-size:9px}.float-card b{font-size:12px}.float-card.one{right:5%;top:13%}.float-card.two{left:5%;bottom:12%}.float-card.three{right:7%;bottom:5%}.scrollcue{display:none}.section{padding:95px 22px}.section-head{margin-bottom:38px}.thesis{grid-template-columns:1fr;gap:25px}.thesis-copy{font-size:15px}.dimension{min-height:260px;padding:24px}.dimension h3{font-size:25px}.constellation-visual{min-height:340px}.node-map{width:100%}.node text{font-size:10px}.scoreboard{padding:16px}.metric{padding:17px}.metric strong{font-size:24px}.process{grid-template-columns:1fr}.process-card{min-height:190px}.process-card h3{margin-top:20px}.final{padding:110px 22px}.footer-inner{flex-direction:column;align-items:flex-start}.marquee span{padding:0 20px}.marquee span:after{margin-left:40px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* PRISMA scroll-led identity: the official faceted mark is the only hero object. */
+.hero{height:220svh;min-height:0;display:block;padding:0;overflow:visible}
+.hero-inner{position:sticky;top:0;height:100svh;min-height:620px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:2vw;padding:110px max(6vw,24px) 70px;overflow:hidden}
+.hero-text{position:relative;z-index:5;transition:opacity .35s ease,transform .5s var(--ease)}
+.stage{height:100%;min-height:0;max-height:none;position:relative;display:grid;place-items:center;perspective:1300px;isolation:isolate}
+.stage:before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(29,115,217,.2),rgba(18,185,176,.07) 44%,transparent 70%);filter:blur(24px);animation:aura 8s ease-in-out infinite alternate}
+.stage:after{content:"";display:none}
+.prism-halo{position:absolute;width:70%;aspect-ratio:1;border:1px solid rgba(115,190,255,.14);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 80px rgba(38,139,230,.12),inset 0 0 55px rgba(65,185,230,.06)}
+.prism-halo:before,.prism-halo:after{content:"";position:absolute;inset:12% -10%;border:1px solid rgba(77,197,210,.17);border-radius:50%;transform:rotate(38deg)}
+.prism-halo:after{inset:28% -18%;transform:rotate(-54deg);border-color:rgba(241,163,58,.16)}
+.data-field{position:absolute;width:min(100%,720px);height:auto;z-index:1;overflow:visible}
+.beam{fill:none;stroke-width:1.5;stroke-linecap:round;opacity:.0;filter:drop-shadow(0 0 5px currentColor)}
+#in-blue{stroke:url(#beamBlue)}#in-teal{stroke:url(#beamTeal)}#in-amber{stroke:url(#beamAmber)}
+#out-blue{stroke:url(#beamBlue)}#out-teal{stroke:url(#beamTeal)}#out-amber{stroke:url(#beamAmber)}
+.beam-points circle{opacity:0;filter:drop-shadow(0 0 8px currentColor)}
+.prism-wrap{position:relative;z-index:3;width:min(58%,390px);display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;transform:perspective(1100px) rotateY(var(--spin,0deg)) rotateX(var(--tilt,0deg)) rotateZ(var(--roll,0deg));will-change:transform;filter:drop-shadow(0 28px 55px rgba(0,0,0,.34))}
+.prism-mark{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 32px rgba(63,158,255,.2))}
+.logo-facets{transform-origin:150px 170px}
+.prism-wordmark{font:800 clamp(21px,2.4vw,30px) Manrope,sans-serif;letter-spacing:.42em;margin:.2em 0 0 .42em;color:#f2f7ff;text-shadow:0 5px 28px rgba(55,153,255,.25)}
+.prism-submark{font:600 clamp(7px,.72vw,9px) Manrope,sans-serif;letter-spacing:.18em;color:#94abc9;margin-top:8px;text-align:center;white-space:nowrap}
+.stage-caption{position:absolute;z-index:4;bottom:13%;left:50%;transform:translateX(-50%);width:min(370px,80%);text-align:center;opacity:0;transition:opacity .25s}
+.stage-caption small{display:block;color:#6bc9f4;font:600 9px Manrope,sans-serif;letter-spacing:.24em;margin-bottom:8px}
+.stage-caption b{font:500 15px Manrope,sans-serif;color:#e8f2ff;letter-spacing:-.02em}
+.stage-index{position:absolute;right:1%;bottom:5%;left:1%;display:flex;justify-content:space-between;color:rgba(142,174,214,.48);font:600 9px Manrope,sans-serif;letter-spacing:.2em}
+.float-card,.orbit{display:none!important}
+.hero .scrollcue{position:fixed;z-index:6;bottom:28px}
+.hero-foot{margin-top:42px}
+@media(max-width:900px){.hero{height:205svh}.hero-inner{grid-template-columns:1fr 1fr;gap:0;padding-inline:4vw}.stage{min-height:0}.prism-wrap{width:min(70%,330px)}.stage-caption{bottom:10%}}
+@media(max-width:640px){.hero{height:210svh;min-height:0}.hero-inner{height:100svh;min-height:680px;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding:112px 22px 48px;gap:0}.hero-text{max-width:100%}h1{font-size:clamp(43px,12vw,60px);margin-top:18px}.hero-copy{font-size:14px;margin:17px 0 20px}.hero-foot{margin-top:24px}.stage{min-height:0;height:100%;margin:0 -15px}.prism-wrap{width:min(61%,260px);margin-top:-12px}.prism-submark{font-size:7px;letter-spacing:.12em}.data-field{width:115%;max-width:none}.stage-caption{bottom:9%;width:90%}.stage-caption b{font-size:13px}.stage-index{bottom:2%;font-size:8px}.hero .scrollcue{display:none}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto;min-height:100svh}.hero-inner{position:relative;height:auto;min-height:100svh}.prism-wrap{transform:none!important}.stage-caption{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -63,11 +95,50 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 <div class="actions"><a class="btn btn-primary" href="PRISMA_INTELLIGENCE_CAFE_JHOON_DEER_ADAMS.html">Descubre PRISMA Intelligence <span>↗</span></a><a class="btn btn-ghost" href="#enfoque">Conoce nuestro enfoque <span>↓</span></a></div>
 <div class="hero-foot">Marketing · Finanzas · Sustentabilidad</div>
 </div>
-<div class="stage" id="stage">
-<div class="orbit"></div><canvas id="prism" aria-label="Prisma tridimensional interactivo"></canvas>
-<div class="float-card one"><span class="dot"></span>VISIÓN INTEGRAL<b>Una sola perspectiva</b></div>
-<div class="float-card two">DIMENSIONES CONECTADAS<b>Marketing + Finanzas</b></div>
-<div class="float-card three">ANÁLISIS CONTINUO<b>Datos que revelan</b></div>
+<div class="stage" id="stage" aria-label="El prisma de PRISMA se transforma al avanzar por la página">
+<div class="prism-halo"></div>
+<svg class="data-field" viewBox="0 0 700 620" aria-hidden="true">
+<defs>
+ <linearGradient id="beamBlue"><stop stop-color="#398cff" stop-opacity="0"/><stop offset=".7" stop-color="#398cff"/><stop offset="1" stop-color="#9bd5ff"/></linearGradient>
+ <linearGradient id="beamTeal"><stop stop-color="#12b9b0" stop-opacity="0"/><stop offset=".7" stop-color="#12b9b0"/><stop offset="1" stop-color="#b5fff0"/></linearGradient>
+ <linearGradient id="beamAmber"><stop stop-color="#f1a33a" stop-opacity="0"/><stop offset=".7" stop-color="#f1a33a"/><stop offset="1" stop-color="#ffe1a0"/></linearGradient>
+ <filter id="beamGlow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<path id="in-blue" class="beam incoming" d="M20 155 C145 155 190 225 310 290"/>
+<path id="in-teal" class="beam incoming" d="M680 145 C555 150 505 225 390 290"/>
+<path id="in-amber" class="beam incoming" d="M350 8 C350 110 350 190 350 255"/>
+<path id="out-blue" class="beam outgoing" d="M300 320 C205 380 140 430 25 470"/>
+<path id="out-teal" class="beam outgoing" d="M400 320 C500 380 560 435 675 480"/>
+<path id="out-amber" class="beam outgoing" d="M350 355 C350 445 350 500 350 610"/>
+<g class="beam-points">
+ <circle data-path="in-blue" r="4" fill="#8bc9f4"/><circle data-path="in-teal" r="4" fill="#7ce5d9"/><circle data-path="in-amber" r="4" fill="#ffd17a"/>
+ <circle data-path="out-blue" r="3.5" fill="#8bc9f4"/><circle data-path="out-teal" r="3.5" fill="#7ce5d9"/><circle data-path="out-amber" r="3.5" fill="#ffd17a"/>
+</g>
+</svg>
+<div class="prism-wrap" id="prism-wrap">
+<svg class="prism-mark" id="scroll-prism" viewBox="0 0 300 340" role="img" aria-label="Logotipo geométrico multicolor de PRISMA">
+<defs>
+ <linearGradient id="facetBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bc9f4"/><stop offset="1" stop-color="#398cff"/></linearGradient>
+ <linearGradient id="facetNavy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173f9b"/><stop offset="1" stop-color="#091b48"/></linearGradient>
+ <linearGradient id="facetTeal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58e1d0"/><stop offset="1" stop-color="#12a99f"/></linearGradient>
+ <linearGradient id="facetAmber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#e99528"/></linearGradient>
+</defs>
+<g class="logo-facets">
+ <path d="M150 16 282 270 150 326 18 270Z" fill="#07152e" stroke="#cceaff" stroke-opacity=".8" stroke-width="2"/>
+ <path d="M150 16 150 166 18 270Z" fill="url(#facetBlue)"/>
+ <path d="M150 16 282 270 150 166Z" fill="url(#facetNavy)"/>
+ <path d="M18 270 150 166 150 326Z" fill="#4a8fe8"/>
+ <path d="M150 166 282 270 150 326Z" fill="url(#facetTeal)"/>
+ <path d="M150 16 150 166 282 270Z" fill="url(#facetAmber)" opacity=".96"/>
+ <path d="M150 16 18 270 150 166Z" fill="#8bc9f4" opacity=".82"/>
+ <path d="M150 16 150 326M18 270 282 270M150 166 18 270M150 166 282 270" fill="none" stroke="#e5f6ff" stroke-opacity=".72" stroke-width="1.6"/>
+</g>
+</svg>
+<div class="prism-wordmark">PRISMA</div>
+<div class="prism-submark">MARKETING · FINANZAS · SUSTENTABILIDAD</div>
+</div>
+<div class="stage-caption" id="stage-caption"><small>01 / ENTRADA</small><b>La información comienza a converger.</b></div>
+<div class="stage-index"><span>PRISMA / EXPERIENCE</span><span id="scroll-percent">00%</span></div>
 </div>
 </div>
 <div class="scrollcue"><i></i>Desliza para descubrir</div>
@@ -110,7 +181,6 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 <section class="final"><div class="container reveal"><div class="eyebrow">PRISMA EXPERIENCE</div><h2>Tu negocio tiene más de una dimensión. <em style="font-style:normal;color:#66cafa">Descúbrelas.</em></h2><p>Explora una nueva forma de comprender la información de tu empresa y descubrir lo que puede haber detrás de cada decisión.</p><a class="btn btn-primary" href="PRISMA_INTELLIGENCE_CAFE_JHOON_DEER_ADAMS.html">Entrar a PRISMA Intelligence <span>↗</span></a></div></section>
 </main>
 <footer><div class="footer-inner"><div class="footer-brand">PRISMA</div><div>Marketing · Finanzas · Sustentabilidad</div><div>© 2026 PRISMA. Mira tu negocio desde otro ángulo.</div></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s);
 const nav=$('#navlinks'),menu=$('#menu');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
@@ -118,37 +188,43 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 const glow=$('#glow');if(matchMedia('(pointer:fine)').matches&&!reduce){addEventListener('pointermove',e=>{glow.style.opacity='1';glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true})}
 const info={core:['Una visión que conecta todo','PRISMA observa el negocio como un sistema de relaciones, no como áreas aisladas.'],marketing:['Marketing impulsa el movimiento','Los cambios en clientes, ventas y precios repercuten directamente en ingresos, márgenes y capacidad operativa.'],finanzas:['Finanzas traduce decisiones en resultados','Los costos, la liquidez y la rentabilidad permiten medir el efecto real de las decisiones comerciales y operativas.'],sustentabilidad:['La eficiencia también es rentabilidad','El uso de recursos y la reducción de desperdicios pueden modificar costos, márgenes y capacidad de crecimiento.'],operacion:['La operación conecta la estrategia con la realidad','Los procesos convierten las decisiones comerciales y financieras en resultados cotidianos.'],crecimiento:['Crecer requiere equilibrio','Una oportunidad comercial debe contrastarse con la capacidad financiera y operativa para sostenerla.'],riesgo:['Los riesgos rara vez aparecen aislados','Una señal en un área puede anticipar consecuencias en otras dimensiones del negocio.']};
 document.querySelectorAll('.node').forEach(n=>{const activate=()=>{document.querySelectorAll('.node').forEach(x=>x.classList.remove('active'));n.classList.add('active');const d=info[n.dataset.node];$('#insight').innerHTML='<small>Relación empresarial</small><h3>'+d[0]+'</h3><p>'+d[1]+'</p>'};n.addEventListener('click',activate);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
-const canvas=$('#prism'),stage=$('#stage');let renderer,scene,camera,group,raf,visible=true,px=0,py=0,tx=0,ty=0;
-function init3d(){if(!window.THREE||!canvas)return;try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,0,7.8);group=new THREE.Group();scene.add(group);
-const prismAura=new THREE.PointLight(0x38bdf8,18,9);prismAura.position.set(0,0,1.6);scene.add(prismAura);
-const dataColors=[0x398cff,0x8bc9f4,0x12b9b0,0xf1a33a,0x4a8fe8];
-const streamDefs=[
- {from:new THREE.Vector3(-3.3,1.35,-.5),to:new THREE.Vector3(-.35,.25,0),color:0x398cff},
- {from:new THREE.Vector3(3.2,1.1,-.8),to:new THREE.Vector3(.35,.2,0),color:0xf1a33a},
- {from:new THREE.Vector3(-3.1,-1.25,-.4),to:new THREE.Vector3(-.3,-.25,0),color:0x4a8fe8},
- {from:new THREE.Vector3(3.1,-1.35,-.3),to:new THREE.Vector3(.3,-.3,0),color:0x12b9b0},
- {from:new THREE.Vector3(0,3,-.7),to:new THREE.Vector3(0,.45,0),color:0x8bc9f4}
+// Scroll-driven PRISMA mark: rotation and light flow are tied to page progress.
+const hero=$('#inicio'),stage=$('#stage'),mark=$('#prism-wrap'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
+const incoming=['in-blue','in-teal','in-amber'].map(id=>document.getElementById(id));
+const outgoing=['out-blue','out-teal','out-amber'].map(id=>document.getElementById(id));
+const particleNodes=[...document.querySelectorAll('.beam-points circle')];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const smooth=t=>t*t*(3-2*t);
+const captions=[
+ ['01 / ENTRADA','Marketing, finanzas y sustentabilidad envían sus señales.'],
+ ['02 / CONVERGENCIA','Las perspectivas se encuentran dentro del prisma.'],
+ ['03 / INTELIGENCIA','La información emerge convertida en relaciones y oportunidades.']
 ];
-const streams=streamDefs.map((d,i)=>{const curve=new THREE.CatmullRomCurve3([d.from,new THREE.Vector3(d.from.x*.55,d.from.y*.55,1.1),new THREE.Vector3(d.to.x*1.8,d.to.y*1.8,.6),d.to]);const line=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.009,5,false),new THREE.MeshBasicMaterial({color:d.color,transparent:true,opacity:.36}));scene.add(line);return {curve,color:d.color,particles:Array.from({length:9},(_,j)=>({t:(j/9+i*.071)%1,speed:.0014+(j%3)*.00035}))}});
-const particleGeo=new THREE.BufferGeometry(),particlePositions=new Float32Array(streams.length*9*3),particleColors=new Float32Array(streams.length*9*3);
-let pi=0;streams.forEach(s=>s.particles.forEach(()=>{const col=new THREE.Color(s.color);particleColors[pi*3]=col.r;particleColors[pi*3+1]=col.g;particleColors[pi*3+2]=col.b;pi++}));
-particleGeo.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));particleGeo.setAttribute('color',new THREE.BufferAttribute(particleColors,3));
-const dataParticles=new THREE.Points(particleGeo,new THREE.PointsMaterial({size:.052,vertexColors:true,transparent:true,opacity:.98,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dataParticles);
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.19,2),new THREE.MeshBasicMaterial({color:0xdaf7ff,transparent:true,opacity:.82}));group.add(core);
+function updatePrism(){
+ const rect=hero.getBoundingClientRect(),range=Math.max(1,hero.offsetHeight-innerHeight);
+ const p=clamp(-rect.top/range);
+ const spin=p*360,tilt=Math.sin(p*Math.PI)*13,roll=Math.sin(p*Math.PI*2)*3.5;
+ mark.style.setProperty('--spin',spin+'deg');
+ mark.style.setProperty('--tilt',tilt+'deg');
+ mark.style.setProperty('--roll',roll+'deg');
+ percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';
+ const phase=p<.34?0:p<.69?1:2;
+ caption.innerHTML='<small>'+captions[phase][0]+'</small><b>'+captions[phase][1]+'</b>';
+ caption.style.opacity=p>.12?1:0;
+ copy.style.opacity=String(1-smooth(clamp(p/.22)));
+ copy.style.transform='translateY('+(-p*32)+'px)';
+ incoming.forEach((path,i)=>{const len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-smooth(clamp(p/.42)));path.style.opacity=String(clamp(p/.08)*(.9-smooth(clamp((p-.42)/.18))*.9));});
+ outgoing.forEach((path,i)=>{const len=path.getTotalLength(),q=smooth(clamp((p-.48)/.42));path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-q);path.style.opacity=String(q*.9);});
+ particleNodes.forEach((node,i)=>{
+  const path=document.getElementById(node.dataset.path),out=i>=3,local=out?clamp((p-.5)/.43):clamp(p/.44);
+  const point=path.getPointAtLength(path.getTotalLength()*(out?local:1-local));
+  node.setAttribute('cx',point.x);node.setAttribute('cy',point.y);node.style.opacity=String(out?local:local*(1-local)*2);
+ });
+}
+let ticking=false;
+function onScroll(){if(!ticking){requestAnimationFrame(()=>{updatePrism();ticking=false});ticking=true}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',updatePrism);updatePrism();
 
-const verts=[0,1.85,0,-1.55,-1.05,1.25,1.55,-1.05,1.25,0,-1.05,-1.65];const faces=[[0,1,2],[0,2,3],[0,3,1],[1,3,2]];const colors=[0x173f9b,0x12b9b0,0xf1a33a,0x4a8fe8];
-faces.forEach((f,i)=>{const arr=[];f.forEach(k=>arr.push(verts[k*3],verts[k*3+1],verts[k*3+2]));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));g.computeVertexNormals();const m=new THREE.MeshPhysicalMaterial({color:colors[i],metalness:.08,roughness:.16,transmission:.32,thickness:1.9,ior:1.48,transparent:true,opacity:.96,side:THREE.DoubleSide,clearcoat:1,clearcoatRoughness:.05,emissive:colors[i],emissiveIntensity:.24});group.add(new THREE.Mesh(g,m))});
-const edgeGeo=new THREE.BufferGeometry();const edgePts=[];[[0,1],[0,2],[0,3],[1,2],[2,3],[3,1]].forEach(([a,b])=>{edgePts.push(verts[a*3],verts[a*3+1],verts[a*3+2],verts[b*3],verts[b*3+1],verts[b*3+2])});edgeGeo.setAttribute('position',new THREE.Float32BufferAttribute(edgePts,3));group.add(new THREE.LineSegments(edgeGeo,new THREE.LineBasicMaterial({color:0xc7edff,transparent:true,opacity:.72})));
-const halo=new THREE.Mesh(new THREE.TorusGeometry(2.15,.008,8,180),new THREE.MeshBasicMaterial({color:0x4cb9ff,transparent:true,opacity:.28}));halo.rotation.x=1.15;group.add(halo);
-scene.add(new THREE.HemisphereLight(0x9bcfff,0x08152d,1.5));const key=new THREE.PointLight(0x8ddcff,34,20);key.position.set(3,4,5);scene.add(key);const fill=new THREE.PointLight(0x168cff,22,20);fill.position.set(-4,-2,3);scene.add(fill);const warm=new THREE.PointLight(0xffbd64,12,18);warm.position.set(1,-3,-3);scene.add(warm);
-const stars=new THREE.BufferGeometry(),count=260,positions=new Float32Array(count*3);for(let i=0;i<count;i++){const r=3.2+Math.random()*3.5,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);positions[i*3]=r*Math.sin(b)*Math.cos(a);positions[i*3+1]=r*Math.sin(b)*Math.sin(a);positions[i*3+2]=r*Math.cos(b)}stars.setAttribute('position',new THREE.BufferAttribute(positions,3));scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0x8dcfff,size:.018,transparent:true,opacity:.55})));
-const resize=()=>{if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(stage);
-stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5},{passive:true});stage.addEventListener('pointerleave',()=>{tx=0;ty=0});
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!raf)render()},{threshold:0}).observe(stage);
-let clock=0;function render(){if(!visible){raf=0;return}raf=requestAnimationFrame(render);clock+=.016;if(!reduce){px+=(tx-px)*.035;py+=(ty-py)*.035;group.rotation.y+=.0025;group.rotation.y+=px*.001;group.rotation.x+=(py*.32-group.rotation.x)*.025;group.rotation.z=Math.sin(clock*.23)*.035}else group.rotation.y=.25;
-let k=0;streams.forEach((s,si)=>s.particles.forEach(p=>{p.t=(p.t+p.speed)%1;const v=s.curve.getPoint(p.t);particlePositions[k*3]=v.x;particlePositions[k*3+1]=v.y;particlePositions[k*3+2]=v.z;k++}));particleGeo.attributes.position.needsUpdate=true;core.scale.setScalar(1+Math.sin(clock*2.4)*.11);prismAura.intensity=15+Math.sin(clock*2)*4;renderer.render(scene,camera)}render();
-}catch(e){console.warn('3D prism fallback',e)}}
-if(!reduce)init3d();else{canvas.style.opacity='.8'}
 })();
 </script>
 </body></html>
