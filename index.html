@@ -315,6 +315,7 @@ nodeLayer.addEventListener('keydown',e=>{const g=e.target.closest('.neuron');if(
 const network=$('#neural-network');
 network.addEventListener('pointermove',e=>{const r=network.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;network.style.setProperty('--mx',x.toFixed(3));network.style.setProperty('--my',y.toFixed(3))});
 network.addEventListener('pointerleave',()=>{network.style.setProperty('--mx',0);network.style.setProperty('--my',0)});
+activateNeuron(nodeLayer.querySelector('[data-node="core"]'));
 // Scroll-driven PRISMA mark: rotation and light flow are tied to page progress.
 const hero=$('#inicio'),stage=$('#stage'),mark=$('#prism-wrap'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
 // The hero symbol is a custom faceted 3D pyramid, built as a layered vector object.
