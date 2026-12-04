@@ -138,6 +138,15 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 @media(max-width:800px){.constellation-visual{min-height:390px}.node-map{width:100%}}
 @media(max-width:640px){.constellation-visual{min-height:330px}.node-map{width:100%}}
 @media(prefers-reduced-motion:reduce){.synapse-pulse,.neuron-halo{animation:none!important}}
+
+/* Hero rebuilt as a real-time 3D scene (WebGL), not a perspective SVG. */
+.prism-wrap{width:min(78%,590px);min-width:330px;transform:none!important;filter:none!important;perspective:none;position:relative}
+#prism-canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;overflow:visible;outline:none}
+.prism-wordmark{position:relative;margin-top:-5%;text-shadow:0 8px 35px rgba(35,130,220,.22)}
+.stage .data-field{z-index:4;pointer-events:none}
+.stage .prism-wrap{z-index:3}
+@media(max-width:800px){.prism-wrap{width:min(76%,490px);min-width:280px}#prism-canvas{aspect-ratio:1/1}}
+@media(max-width:640px){.prism-wrap{width:min(94%,410px);min-width:0}#prism-canvas{aspect-ratio:1/1}.prism-wordmark{margin-top:-7%}}
 </style>
 </head>
 <body>
@@ -180,34 +189,7 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 </g>
 </svg>
 <div class="prism-wrap" id="prism-wrap">
-<svg class="prism-mark" id="scroll-prism" viewBox="0 0 420 420" role="img" aria-label="Pirámide facetada tridimensional de PRISMA">
-<defs>
- <linearGradient id="pyrBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bdcff"/><stop offset=".48" stop-color="#398cff"/><stop offset="1" stop-color="#123c91"/></linearGradient>
- <linearGradient id="pyrTeal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fffea"/><stop offset=".5" stop-color="#17b8ad"/><stop offset="1" stop-color="#075b72"/></linearGradient>
- <linearGradient id="pyrAmber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5a0"/><stop offset=".55" stop-color="#f3b64b"/><stop offset="1" stop-color="#a94e1c"/></linearGradient>
- <linearGradient id="pyrGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".4" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
- <radialGradient id="pyrCore"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8cecff" stop-opacity=".8"/><stop offset="1" stop-color="#398cff" stop-opacity="0"/></radialGradient>
- <filter id="pyrShadow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
-</defs>
-<ellipse cx="210" cy="360" rx="145" ry="25" fill="#167ac1" opacity=".3" filter="url(#pyrShadow)"/>
-<circle cx="210" cy="210" r="185" fill="url(#pyrCore)" opacity=".18"/>
-<g class="pyramid-body" stroke-linejoin="round">
- <!-- Four triangular faces form a square-based pyramid in perspective. -->
- <path d="M210 48 L65 260 L210 345Z" fill="url(#pyrBlue)" stroke="#b7eaff" stroke-opacity=".82" stroke-width="2"/>
- <path d="M210 48 L210 345 L355 260Z" fill="url(#pyrTeal)" stroke="#a8fff0" stroke-opacity=".8" stroke-width="2"/>
- <path d="M210 48 L355 260 L210 175Z" fill="#145a9e" fill-opacity=".78" stroke="#9dd8ff" stroke-opacity=".55" stroke-width="1.5"/>
- <path d="M210 48 L210 175 L65 260Z" fill="url(#pyrAmber)" fill-opacity=".88" stroke="#ffe2a3" stroke-opacity=".7" stroke-width="1.5"/>
- <path d="M210 48 L210 345 L65 260Z" fill="url(#pyrGlass)" opacity=".28"/>
- <path d="M210 48 L355 260 L210 345" fill="none" stroke="#e8fbff" stroke-opacity=".8" stroke-width="2.2"/>
- <path d="M65 260 L210 175 L355 260 M210 175 L210 345" fill="none" stroke="#dff8ff" stroke-opacity=".38" stroke-width="1.4"/>
- <path d="M210 48 L210 345" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"/>
- <path d="M95 252 L207 72 L180 270Z" fill="#fff" opacity=".075"/>
- <path d="M226 72 L338 250 L236 190Z" fill="#fff" opacity=".11"/>
- <path d="M210 345 L65 260 L210 175 L355 260Z" fill="none" stroke="#a6dfff" stroke-opacity=".55" stroke-width="1.5"/>
-</g>
-<circle class="pyramid-core" cx="210" cy="220" r="70" fill="url(#pyrCore)" opacity=".2"/>
-<path d="M210 48 L210 345" stroke="#fff" stroke-opacity=".16" stroke-width="7" filter="url(#pyrShadow)"/>
-</svg>
+<canvas id="prism-canvas" aria-label="Pirámide tridimensional de PRISMA: la luz entra y se separa en tres dimensiones empresariales"></canvas>
 <div class="prism-wordmark">PRISMA</div>
 <div class="prism-submark">MARKETING · FINANZAS · SUSTENTABILIDAD</div>
 </div>
@@ -317,9 +299,8 @@ network.addEventListener('pointermove',e=>{const r=network.getBoundingClientRect
 network.addEventListener('pointerleave',()=>{network.style.setProperty('--mx',0);network.style.setProperty('--my',0)});
 activateNeuron(nodeLayer.querySelector('[data-node="core"]'));
 // Scroll-driven PRISMA mark: rotation and light flow are tied to page progress.
-const hero=$('#inicio'),stage=$('#stage'),mark=$('#prism-wrap'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
-// The hero symbol is a custom faceted 3D pyramid, built as a layered vector object.
-const frontMark=$('#scroll-prism');
+const hero=$('#inicio'),stage=$('#stage'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
+// Three.js renders the pyramid as actual 3D geometry; scroll progress drives its scale and light split.
 const incoming=['in-white'].map(id=>document.getElementById(id));
 const outgoing=['out-blue','out-teal','out-amber'].map(id=>document.getElementById(id));
 const particleNodes=[...document.querySelectorAll('.beam-points circle')];
@@ -377,6 +358,100 @@ const scoreObserver=new IntersectionObserver(entries=>{
 scoreObserver.observe(scoreboard);
 
 
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const canvas=document.getElementById('prism-canvas'),stage=document.getElementById('stage');
+ if(!canvas||!stage)return;
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.setClearColor(0x000000,0);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.28;
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,10.6);
+ scene.add(new THREE.AmbientLight(0x9ccfff,1.15));
+ const key=new THREE.DirectionalLight(0xe8f8ff,3.2);key.position.set(-4,6,7);scene.add(key);
+ const blueLight=new THREE.PointLight(0x328dff,24,12);blueLight.position.set(-3,1,3);scene.add(blueLight);
+ const tealLight=new THREE.PointLight(0x13d5c4,20,12);tealLight.position.set(3,-1,2);scene.add(tealLight);
+ const goldLight=new THREE.PointLight(0xffb34c,18,10);goldLight.position.set(0,-3,-3);scene.add(goldLight);
+ const root=new THREE.Group();scene.add(root);
+ const pyramid=new THREE.Group();root.add(pyramid);
+ const apex=new THREE.Vector3(0,1.72,0),corners=[
+  new THREE.Vector3(-1.38,-1.22,1.28),new THREE.Vector3(1.38,-1.22,1.28),
+  new THREE.Vector3(1.38,-1.22,-1.28),new THREE.Vector3(-1.38,-1.22,-1.28)
+ ];
+ const materials=[
+  new THREE.MeshPhysicalMaterial({color:0x2779e7,metalness:.32,roughness:.16,transparent:true,opacity:.94,clearcoat:1,clearcoatRoughness:.08,side:THREE.DoubleSide,emissive:0x061a48,emissiveIntensity:.35}),
+  new THREE.MeshPhysicalMaterial({color:0x12c9b7,metalness:.28,roughness:.13,transparent:true,opacity:.92,clearcoat:1,clearcoatRoughness:.06,side:THREE.DoubleSide,emissive:0x033b37,emissiveIntensity:.32}),
+  new THREE.MeshPhysicalMaterial({color:0xeda43e,metalness:.38,roughness:.18,transparent:true,opacity:.91,clearcoat:1,side:THREE.DoubleSide,emissive:0x4b2304,emissiveIntensity:.24}),
+  new THREE.MeshPhysicalMaterial({color:0x174d9a,metalness:.42,roughness:.2,transparent:true,opacity:.95,clearcoat:1,side:THREE.DoubleSide,emissive:0x071c49,emissiveIntensity:.32})
+ ];
+ function face(a,b,c,mat){
+  const geo=new THREE.BufferGeometry();geo.setFromPoints([a,b,c]);geo.setIndex([0,1,2]);geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,mat);pyramid.add(mesh);
+ }
+ for(let i=0;i<4;i++)face(apex,corners[i],corners[(i+1)%4],materials[i]);
+ const baseGeo=new THREE.BufferGeometry();baseGeo.setFromPoints(corners);baseGeo.setIndex([0,1,2,0,2,3]);baseGeo.computeVertexNormals();
+ pyramid.add(new THREE.Mesh(baseGeo,new THREE.MeshPhysicalMaterial({color:0x123b70,metalness:.45,roughness:.22,transparent:true,opacity:.8,side:THREE.DoubleSide})));
+ const edgePts=[apex,...corners,apex,corners[0],corners[2],corners[1],corners[3],corners[0]];
+ const edgeGeo=new THREE.BufferGeometry().setFromPoints(edgePts);
+ pyramid.add(new THREE.LineSegments(new THREE.EdgesGeometry(baseGeo),new THREE.LineBasicMaterial({color:0x9feaff,transparent:true,opacity:.55})));
+ const edgeLine=new THREE.Line(edgeGeo,new THREE.LineBasicMaterial({color:0xd7f8ff,transparent:true,opacity:.72}));pyramid.add(edgeLine);
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.2,2),new THREE.MeshBasicMaterial({color:0xeaffff}));core.position.set(0,.02,0);pyramid.add(core);
+ const coreLight=new THREE.PointLight(0x8beaff,3.5,4);coreLight.position.set(0,0,0);pyramid.add(coreLight);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24),new THREE.MeshBasicMaterial({color:0x58bfff,transparent:true,opacity:.08,side:THREE.BackSide}));halo.position.copy(core.position);pyramid.add(halo);
+ const beamGroup=new THREE.Group();scene.add(beamGroup);
+ function makeBeam(points,color,radius){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const geo=new THREE.TubeGeometry(curve,100,radius,8,false);geo.setDrawRange(0,0);
+  const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.96}));
+  beamGroup.add(mesh);
+  const glow=new THREE.Mesh(new THREE.TubeGeometry(curve,100,radius*3.6,8,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.13,blending:THREE.AdditiveBlending,depthWrite:false}));
+  glow.geometry.setDrawRange(0,0);beamGroup.add(glow);
+  const particle=new THREE.Mesh(new THREE.SphereGeometry(radius*2.6,12,12),new THREE.MeshBasicMaterial({color}));beamGroup.add(particle);
+  return {curve,mesh,glow,particle};
+ }
+ const incoming=makeBeam([[-4.9,.08,0],[-3.2,.08,0],[-1.7,.08,0],[-.1,.08,0]],0xf2fdff,.018);
+ const outputs=[
+  makeBeam([[.08,.08,0],[1.15,.72,.06],[2.7,1.62,.1],[4.9,2.35,.16]],0x398cff,.022),
+  makeBeam([[.08,.08,0],[1.45,.08,.25],[3.1,.08,.35],[4.9,.08,.4]],0x18d1bf,.022),
+  makeBeam([[.08,.08,0],[1.15,-.7,-.08],[2.7,-1.6,-.15],[4.9,-2.35,-.2]],0xf3ae49,.022)
+ ];
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,64),new THREE.MeshBasicMaterial({color:0x1a75bd,transparent:true,opacity:.09,side:THREE.DoubleSide}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.9;floor.scale.set(1.4,.65,1);scene.add(floor);
+ function reveal(item,t){
+  const count=item.mesh.geometry.index?item.mesh.geometry.index.count:item.mesh.geometry.attributes.position.count;
+  const n=Math.max(0,Math.min(1,t));item.mesh.geometry.setDrawRange(0,Math.floor(count*n));item.glow.geometry.setDrawRange(0,Math.floor((item.glow.geometry.index?item.glow.geometry.index.count:item.glow.geometry.attributes.position.count)*n));
+  item.particle.visible=n>.02&&n<.99;if(item.particle.visible)item.particle.position.copy(item.curve.getPoint(n));
+ }
+ function resize(){
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ }
+ new ResizeObserver(resize).observe(canvas);resize();
+ let raf=0;
+ function render(){
+  raf=requestAnimationFrame(render);
+  const p=Math.max(0,Math.min(1,window.__prismaProgress||0));
+  pyramid.rotation.y=p*Math.PI*2+Math.sin(p*Math.PI*2)*.12;
+  pyramid.rotation.x=-.16+Math.sin(p*Math.PI*2)*.12;
+  pyramid.rotation.z=Math.sin(p*Math.PI*2)*.035;
+  const scale=.66+p*.83;pyramid.scale.setScalar(scale);
+  pyramid.position.y=-.03+Math.sin(p*Math.PI)*.12;
+  const entry=Math.max(0,Math.min(1,(p-.015)/.34));
+  const split=Math.max(0,Math.min(1,(p-.37)/.46));
+  reveal(incoming,entry);outputs.forEach(o=>reveal(o,split));
+  core.scale.setScalar(1+.25*Math.sin(performance.now()*.002));
+  halo.scale.setScalar(1.1+.18*Math.sin(performance.now()*.0016));
+  renderer.render(scene,camera);
+ }
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)render();
+ else{pyramid.rotation.y=.45;renderer.render(scene,camera)}
+ addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
 })();
 </script>
 </body></html>
