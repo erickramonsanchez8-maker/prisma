@@ -141,12 +141,16 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 
 /* Hero rebuilt as a real-time 3D scene (WebGL), not a perspective SVG. */
 .prism-wrap{width:min(78%,590px);min-width:330px;transform:none!important;filter:none!important;perspective:none;position:relative}
-#prism-canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;overflow:visible;outline:none}
+.prism-wrap{aspect-ratio:1/1}
+.prism-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;animation:pf-breathe 7s ease-in-out infinite alternate}
+@keyframes pf-breathe{from{transform:scale(.985)}to{transform:scale(1.015)}}
+#prism-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;outline:none}
+.prism-wrap.webgl-ready .prism-fallback{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
 .prism-wordmark{position:relative;margin-top:-5%;text-shadow:0 8px 35px rgba(35,130,220,.22)}
 .stage .data-field{z-index:4;pointer-events:none}
 .stage .prism-wrap{z-index:3}
-@media(max-width:800px){.prism-wrap{width:min(76%,490px);min-width:280px}#prism-canvas{aspect-ratio:1/1}}
-@media(max-width:640px){.prism-wrap{width:min(94%,410px);min-width:0}#prism-canvas{aspect-ratio:1/1}.prism-wordmark{margin-top:-7%}}
+@media(max-width:800px){.prism-wrap{width:min(76%,490px);min-width:280px}}
+@media(max-width:640px){.prism-wrap{width:min(94%,410px);min-width:0}.prism-wordmark{margin-top:-7%}}
 
 /* The hero composition morphs continuously with scroll; no abrupt layout swap. */
 .hero-inner{transition:none}
@@ -183,6 +187,37 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 <div class="prism-halo"></div>
 
 <div class="prism-wrap" id="prism-wrap">
+<svg class="prism-fallback" viewBox="0 0 600 600" aria-hidden="true">
+ <defs>
+  <linearGradient id="pf-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bd8ff"/><stop offset=".48" stop-color="#247de7"/><stop offset="1" stop-color="#102e70"/></linearGradient>
+  <linearGradient id="pf-teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bfff0"/><stop offset=".5" stop-color="#12c9b7"/><stop offset="1" stop-color="#08756f"/></linearGradient>
+  <linearGradient id="pf-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0a0"/><stop offset=".5" stop-color="#eda43e"/><stop offset="1" stop-color="#a34d19"/></linearGradient>
+  <radialGradient id="pf-glow"><stop stop-color="#4aaeff" stop-opacity=".34"/><stop offset="1" stop-color="#4aaeff" stop-opacity="0"/></radialGradient>
+  <filter id="pf-blur"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="pf-shadow"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <ellipse cx="300" cy="330" rx="205" ry="225" fill="url(#pf-glow)"/>
+ <ellipse cx="300" cy="490" rx="150" ry="22" fill="#258bce" opacity=".18" filter="url(#pf-blur)"/>
+ <g class="pf-beams" fill="none" stroke-linecap="round">
+  <path d="M24 300H226" stroke="#f3fbff" stroke-width="3" opacity=".9"/>
+  <path d="M24 300H226" stroke="#8bdfff" stroke-width="13" opacity=".18" filter="url(#pf-blur)"/>
+  <path d="M370 290C430 265 475 220 566 175" stroke="#3d9cff" stroke-width="3"/>
+  <path d="M370 300H574" stroke="#18d1bf" stroke-width="3"/>
+  <path d="M370 310C430 340 480 385 566 430" stroke="#f3ae49" stroke-width="3"/>
+ </g>
+ <g transform="translate(0 6)" stroke="#c5f0ff" stroke-opacity=".55" stroke-width="2">
+  <path d="M300 112L455 390L300 465L145 390Z" fill="#102e70" fill-opacity=".42"/>
+  <path d="M300 112L300 465L145 390Z" fill="url(#pf-blue)"/>
+  <path d="M300 112L455 390L300 465Z" fill="url(#pf-teal)"/>
+  <path d="M300 112L455 390L300 465L145 390Z" fill="none" stroke="#d9f7ff" stroke-width="3" stroke-opacity=".8"/>
+  <path d="M300 112L300 465" stroke="#e8fbff" stroke-opacity=".65"/>
+  <path d="M145 390L300 112L455 390" fill="none" stroke="#e6faff" stroke-opacity=".45"/>
+ </g>
+ <path d="M300 112V300" stroke="#f5fdff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+ <circle cx="300" cy="300" r="13" fill="#e9fbff" opacity=".8" filter="url(#pf-shadow)"/>
+ <circle cx="300" cy="300" r="4" fill="#fff"/>
+ <g fill="none" stroke="#72d8ff" opacity=".3"><ellipse cx="300" cy="445" rx="170" ry="24"/><ellipse cx="300" cy="445" rx="195" ry="31"/></g>
+</svg>
 <canvas id="prism-canvas" aria-label="Pirámide tridimensional de PRISMA: la luz entra y se separa en tres dimensiones empresariales"></canvas>
 <div class="prism-wordmark">PRISMA</div>
 <div class="prism-submark">MARKETING · FINANZAS · SUSTENTABILIDAD</div>
@@ -367,7 +402,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 (()=>{
  const canvas=document.getElementById('prism-canvas'),stage=document.getElementById('stage');
  if(!canvas||!stage)return;
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+ let renderer;
+ try{
+ renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+ }catch(error){
+  console.warn('PRISMA: WebGL no disponible; se conserva la pirámide de respaldo.',error);
+  return;
+ }
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
  renderer.setClearColor(0x000000,0);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -496,6 +537,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   core.scale.setScalar(1+.25*Math.sin(performance.now()*.002));
   halo.scale.setScalar(1.1+.18*Math.sin(performance.now()*.0016));
   renderer.render(scene,camera);
+  if(!canvas.parentElement.classList.contains('webgl-ready'))canvas.parentElement.classList.add('webgl-ready');
  }
  if(reducedMotion){pyramid.rotation.y=.45;inner.rotation.y=-.35}
  renderer.setAnimationLoop(render);
