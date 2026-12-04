@@ -97,6 +97,16 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 @media(max-width:640px){.prism-wrap{width:min(64%,270px)}.prism-mark{max-height:250px}.prism-wordmark{font-size:27px}.prism-submark{font-size:7px;letter-spacing:.12em}.brand-mark{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.metric-bar i,.score-ring circle#score-progress,.scoreboard .metric{transition:none!important;transform:none!important;opacity:1!important}}
 
+
+/* 3D extrusion of the original PRISMA mark: genuine depth layers, not a flat drop-shadow. */
+.prism-wrap{transform-style:preserve-3d}
+.prism-depth{position:absolute;top:0;left:0;width:100%;aspect-ratio:200/175;z-index:1;pointer-events:none;transform-style:preserve-3d}
+.prism-depth img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.prism-depth .prism-side{filter:brightness(.38) saturate(1.35) contrast(1.08) drop-shadow(0 0 5px rgba(43,155,224,.22))}
+.prism-depth .prism-backface{filter:brightness(.48) saturate(1.25);transform:rotateY(180deg) translateZ(-18px);backface-visibility:visible;-webkit-backface-visibility:visible}
+.prism-mark{position:relative;z-index:3;transform:translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 0 22px rgba(63,158,255,.26)) drop-shadow(0 9px 13px rgba(0,0,0,.42))}
+.brand-mark,.footer-mark{transform:perspective(240px) rotateY(-13deg) rotateX(7deg);filter:drop-shadow(1px 1px 0 #174c88) drop-shadow(2px 2px 0 #12396d) drop-shadow(3px 4px 4px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(63,158,255,.3))}
+.brand:hover .brand-mark{transform:perspective(240px) rotateY(-5deg) rotateX(3deg) translateY(-1px)}
 </style>
 </head>
 <body>
@@ -195,6 +205,14 @@ const info={core:['Una visión que conecta todo','PRISMA observa el negocio como
 document.querySelectorAll('.node').forEach(n=>{const activate=()=>{document.querySelectorAll('.node').forEach(x=>x.classList.remove('active'));n.classList.add('active');const d=info[n.dataset.node];$('#insight').innerHTML='<small>Relación empresarial</small><h3>'+d[0]+'</h3><p>'+d[1]+'</p>'};n.addEventListener('click',activate);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
 // Scroll-driven PRISMA mark: rotation and light flow are tied to page progress.
 const hero=$('#inicio'),stage=$('#stage'),mark=$('#prism-wrap'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
+// Build a real extruded 3D stack from the exact official logo artwork.
+const frontMark=$('#scroll-prism');
+if(frontMark&&!frontMark.dataset.extruded){
+ const depth=document.createElement('div');depth.className='prism-depth';depth.setAttribute('aria-hidden','true');
+ for(let i=14;i>=1;i--){const layer=frontMark.cloneNode(true);layer.removeAttribute('id');layer.removeAttribute('alt');layer.className='prism-side';layer.style.transform='translate3d('+((15-i)*.22)+'px,'+((15-i)*.22)+'px,'+(-i*1.35)+'px)';depth.appendChild(layer)}
+ const back=frontMark.cloneNode(true);back.removeAttribute('id');back.removeAttribute('alt');back.className='prism-backface';depth.appendChild(back);
+ frontMark.parentNode.insertBefore(depth,frontMark);frontMark.dataset.extruded='true';
+}
 const incoming=['in-blue','in-teal','in-amber'].map(id=>document.getElementById(id));
 const outgoing=['out-blue','out-teal','out-amber'].map(id=>document.getElementById(id));
 const particleNodes=[...document.querySelectorAll('.beam-points circle')];
