@@ -480,7 +480,6 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exam
  const roomEnvironment=new RoomEnvironment();
  const environmentTexture=pmremGenerator.fromScene(roomEnvironment,.04).texture;
  scene.environment=environmentTexture;
- roomEnvironment.dispose();
  pmremGenerator.dispose();
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,10.6);
  scene.add(new THREE.AmbientLight(0x9ccfff,1.15));
