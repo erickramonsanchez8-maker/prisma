@@ -148,19 +148,15 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 @media(max-width:800px){.prism-wrap{width:min(76%,490px);min-width:280px}#prism-canvas{aspect-ratio:1/1}}
 @media(max-width:640px){.prism-wrap{width:min(94%,410px);min-width:0}#prism-canvas{aspect-ratio:1/1}.prism-wordmark{margin-top:-7%}}
 
-/* As the headline exits, the crystal takes over the full hero stage. */
-.hero-inner .stage{transition:width .85s cubic-bezier(.2,.75,.2,1),transform .85s cubic-bezier(.2,.75,.2,1)}
-.hero-inner .prism-wrap{transition:width .9s cubic-bezier(.2,.75,.2,1),min-width .9s cubic-bezier(.2,.75,.2,1)}
-.hero-inner.hero-focus .hero-text{opacity:0!important;pointer-events:none;transform:translate3d(-34px,-8px,0)!important}
-.hero-inner.hero-focus .stage{position:absolute;inset:0;width:100%;height:100%;z-index:2;max-width:none}
-.hero-inner.hero-focus .prism-wrap{width:min(91vw,900px);min-width:0}
-.hero-inner.hero-focus .stage:before{width:74%;background:radial-gradient(circle,rgba(29,115,217,.27),rgba(18,185,176,.11) 44%,transparent 70%)}
+/* The hero composition morphs continuously with scroll; no abrupt layout swap. */
+.hero-inner{transition:none}
+.hero-inner .hero-text{min-width:0;will-change:opacity,transform}
+.hero-inner .stage{min-width:0;will-change:transform}
+.hero-inner .prism-wrap{transition:none;will-change:width}
+.hero-inner .stage:before{transition:opacity .2s linear,width .2s linear}
 @media(max-width:800px){
- .hero-inner.hero-focus .stage{inset:0}
- .hero-inner.hero-focus .prism-wrap{width:min(94vw,760px);min-width:0}
-}
-@media(max-width:640px){
- .hero-inner.hero-focus .prism-wrap{width:min(108vw,690px);min-width:0;max-width:none}
+ .hero-inner .stage{transition:none}
+ .hero-inner .prism-wrap{transition:none}
 }
 
 </style>
@@ -310,7 +306,27 @@ function updatePrism(){
  const rect=hero.getBoundingClientRect(),range=Math.max(1,hero.offsetHeight-innerHeight);
  const p=clamp(-rect.top/range);
  const heroInner=hero.querySelector('.hero-inner');
- heroInner.classList.toggle('hero-focus',p>.19);
+ const heroText=heroInner.querySelector('.hero-text');
+ const stage=heroInner.querySelector('.stage');
+ const prismWrap=heroInner.querySelector('.prism-wrap');
+ // Blend the text away while the stage widens and recentres; every value follows scroll progress.
+ const focus=smooth(clamp((p-.08)/.58));
+ if(matchMedia('(min-width: 801px)').matches){
+  heroInner.style.gridTemplateColumns=(.92*(1-focus))+'fr '+(1.08+.92*focus)+'fr';
+  heroText.style.opacity=String(1-focus);
+  heroText.style.transform='translate3d('+(-34*focus)+'px,'+(-8*focus)+'px,0)';
+  heroText.style.pointerEvents=focus>.96?'none':'auto';
+  stage.style.transform='translateX('+(-10*focus)+'px)';
+  prismWrap.style.width=(58+focus*30)+'%';
+  prismWrap.style.maxWidth=(390+focus*510)+'px';
+ }else{
+  heroText.style.opacity=String(1-focus);
+  heroText.style.transform='translate3d(0,'+(-18*focus)+'px,0)';
+  heroText.style.pointerEvents=focus>.96?'none':'auto';
+  stage.style.transform='translateY('+(-54*focus)+'px)';
+  prismWrap.style.width=(58+focus*36)+'%';
+  prismWrap.style.maxWidth=(390+focus*300)+'px';
+ }
  window.__prismaProgress=p;
  percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';
  const phase=p<.34?0:p<.68?1:2;
