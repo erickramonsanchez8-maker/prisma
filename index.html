@@ -294,7 +294,7 @@ networkNodes.forEach((n,i)=>{
  if(i%3===0){const pulse=document.createElementNS(svgNS,'line');pulse.setAttribute('x1',u.x);pulse.setAttribute('y1',u.y);pulse.setAttribute('x2',v.x);pulse.setAttribute('y2',v.y);pulse.setAttribute('class','synapse-pulse');pulse.style.animationDelay=(i%12)*-.42+'s';pulseLayer.appendChild(pulse)}
 });
 networkNodes.forEach((n,i)=>{
- const g=document.createElementNS(svgNS,'g');g.setAttribute('class','neuron '+n.type);g.dataset.node=n.topic||n.id;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.label||info[n.topic]?.[0]||n.topic);
+ const g=document.createElementNS(svgNS,'g');g.setAttribute('class','neuron '+n.type);g.dataset.node=n.id;g.dataset.topic=n.topic||n.id;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.label||info[n.topic]?.[0]||n.topic);
  const halo=document.createElementNS(svgNS,'circle');halo.setAttribute('cx',n.x);halo.setAttribute('cy',n.y);halo.setAttribute('r',n.type==='core'?24:n.type==='hub'?13:7);halo.setAttribute('class','neuron-halo');
  const dot=document.createElementNS(svgNS,'circle');dot.setAttribute('cx',n.x);dot.setAttribute('cy',n.y);dot.setAttribute('r',n.type==='core'?9:n.type==='hub'?5.5:3.2);dot.setAttribute('class','neuron-dot');
  g.append(halo,dot);
@@ -302,7 +302,7 @@ networkNodes.forEach((n,i)=>{
  nodeLayer.appendChild(g);
 });
 function activateNeuron(g){
- const id=g.dataset.node,base=id==='core'?'core':id.replace(/-\d+$/,'');
+ const id=g.dataset.node,base=g.dataset.topic||id.replace(/-\d+$/,'');
  const d=info[base]||info[id]||info.core;
  nodeLayer.querySelectorAll('.neuron').forEach(n=>n.classList.toggle('active',n===g));
  const related=new Set([id]);
