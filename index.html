@@ -147,6 +147,22 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 .stage .prism-wrap{z-index:3}
 @media(max-width:800px){.prism-wrap{width:min(76%,490px);min-width:280px}#prism-canvas{aspect-ratio:1/1}}
 @media(max-width:640px){.prism-wrap{width:min(94%,410px);min-width:0}#prism-canvas{aspect-ratio:1/1}.prism-wordmark{margin-top:-7%}}
+
+/* As the headline exits, the crystal takes over the full hero stage. */
+.hero-inner .stage{transition:width .85s cubic-bezier(.2,.75,.2,1),transform .85s cubic-bezier(.2,.75,.2,1)}
+.hero-inner .prism-wrap{transition:width .9s cubic-bezier(.2,.75,.2,1),min-width .9s cubic-bezier(.2,.75,.2,1)}
+.hero-inner.hero-focus .hero-text{opacity:0!important;pointer-events:none;transform:translate3d(-34px,-8px,0)!important}
+.hero-inner.hero-focus .stage{position:absolute;inset:0;width:100%;height:100%;z-index:2;max-width:none}
+.hero-inner.hero-focus .prism-wrap{width:min(91vw,900px);min-width:0}
+.hero-inner.hero-focus .stage:before{width:74%;background:radial-gradient(circle,rgba(29,115,217,.27),rgba(18,185,176,.11) 44%,transparent 70%)}
+@media(max-width:800px){
+ .hero-inner.hero-focus .stage{inset:0}
+ .hero-inner.hero-focus .prism-wrap{width:min(94vw,760px);min-width:0}
+}
+@media(max-width:640px){
+ .hero-inner.hero-focus .prism-wrap{width:min(108vw,690px);min-width:0;max-width:none}
+}
+
 </style>
 </head>
 <body>
@@ -293,6 +309,8 @@ const captions=[
 function updatePrism(){
  const rect=hero.getBoundingClientRect(),range=Math.max(1,hero.offsetHeight-innerHeight);
  const p=clamp(-rect.top/range);
+ const heroInner=hero.querySelector('.hero-inner');
+ heroInner.classList.toggle('hero-focus',p>.19);
  window.__prismaProgress=p;
  percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';
  const phase=p<.34?0:p<.68?1:2;
@@ -447,7 +465,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   pyramid.rotation.y=p*Math.PI*2+Math.sin(p*Math.PI*2)*.08;
   pyramid.rotation.x=-.20+Math.sin(p*Math.PI*2)*.09;
   pyramid.rotation.z=Math.sin(p*Math.PI*2)*.025;
-  const scale=.72+p*.72;pyramid.scale.setScalar(scale);
+  const scale=1.0+p*.78;pyramid.scale.setScalar(scale);
   pyramid.position.y=-.04+Math.sin(p*Math.PI)*.13;
   inner.rotation.y=-p*Math.PI*1.15;
   innerCore.rotation.set(p*.8,p*1.4,p*.45);
