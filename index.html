@@ -169,25 +169,7 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 </div>
 <div class="stage" id="stage" aria-label="El prisma de PRISMA se transforma al avanzar por la página">
 <div class="prism-halo"></div>
-<svg class="data-field" id="light-system" viewBox="0 0 700 620" aria-hidden="true">
-<defs>
- <linearGradient id="whiteBeam"><stop stop-color="#d9f5ff" stop-opacity="0"/><stop offset=".75" stop-color="#e8fbff"/><stop offset="1" stop-color="#fff"/></linearGradient>
- <linearGradient id="splitBlue"><stop stop-color="#398cff"/><stop offset="1" stop-color="#9bd5ff"/></linearGradient>
- <linearGradient id="splitTeal"><stop stop-color="#12b9b0"/><stop offset="1" stop-color="#b5fff0"/></linearGradient>
- <linearGradient id="splitAmber"><stop stop-color="#f1a33a"/><stop offset="1" stop-color="#ffe1a0"/></linearGradient>
- <filter id="rayGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
- <radialGradient id="prismCore"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#8eeaff" stop-opacity=".45"/><stop offset="1" stop-color="#398cff" stop-opacity="0"/></radialGradient>
-</defs>
-<path id="in-white" class="beam incoming" d="M12 310 C105 310 190 310 282 310" stroke="url(#whiteBeam)" />
-<path id="out-blue" class="beam outgoing" d="M405 275 C485 230 560 185 688 130" stroke="url(#splitBlue)"/>
-<path id="out-teal" class="beam outgoing" d="M410 310 C505 310 580 310 690 310" stroke="url(#splitTeal)"/>
-<path id="out-amber" class="beam outgoing" d="M405 345 C485 390 560 435 688 490" stroke="url(#splitAmber)"/>
-<path class="ray-halo" d="M12 310 C105 310 190 310 282 310" />
-<g class="beam-points">
- <circle data-path="in-white" r="5" fill="#e9fbff"/>
- <circle data-path="out-blue" r="4" fill="#8bc9ff"/><circle data-path="out-teal" r="4" fill="#7ce5d9"/><circle data-path="out-amber" r="4" fill="#ffd17a"/>
-</g>
-</svg>
+
 <div class="prism-wrap" id="prism-wrap">
 <canvas id="prism-canvas" aria-label="Pirámide tridimensional de PRISMA: la luz entra y se separa en tres dimensiones empresariales"></canvas>
 <div class="prism-wordmark">PRISMA</div>
@@ -299,11 +281,8 @@ network.addEventListener('pointermove',e=>{const r=network.getBoundingClientRect
 network.addEventListener('pointerleave',()=>{network.style.setProperty('--mx',0);network.style.setProperty('--my',0)});
 activateNeuron(nodeLayer.querySelector('[data-node="core"]'));
 // Scroll-driven PRISMA mark: rotation and light flow are tied to page progress.
-const hero=$('#inicio'),stage=$('#stage'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
+const hero=$('#inicio'),caption=$('#stage-caption'),percent=$('#scroll-percent'),copy=$('.hero-text');
 // Three.js renders the pyramid as actual 3D geometry; scroll progress drives its scale and light split.
-const incoming=['in-white'].map(id=>document.getElementById(id));
-const outgoing=['out-blue','out-teal','out-amber'].map(id=>document.getElementById(id));
-const particleNodes=[...document.querySelectorAll('.beam-points circle')];
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const smooth=t=>t*t*(3-2*t);
 const captions=[
@@ -314,24 +293,13 @@ const captions=[
 function updatePrism(){
  const rect=hero.getBoundingClientRect(),range=Math.max(1,hero.offsetHeight-innerHeight);
  const p=clamp(-rect.top/range);
- const spin=p*360,tilt=9+Math.sin(p*Math.PI)*7,roll=Math.sin(p*Math.PI*2)*1.5;
- mark.style.setProperty('--spin',spin+'deg');
- mark.style.setProperty('--tilt',tilt+'deg');
- mark.style.setProperty('--roll',roll+'deg');
- const core=$('.pyramid-core');if(core)core.style.opacity=String(smooth(clamp((p-.2)/.28))*(1-smooth(clamp((p-.72)/.22))));
+ window.__prismaProgress=p;
  percent.textContent=String(Math.round(p*100)).padStart(2,'0')+'%';
  const phase=p<.34?0:p<.68?1:2;
  caption.innerHTML='<small>'+captions[phase][0]+'</small><b>'+captions[phase][1]+'</b>';
  caption.style.opacity=p>.12?1:0;
  copy.style.opacity=String(1-smooth(clamp(p/.22)));
  copy.style.transform='translateY('+(-p*32)+'px)';
- incoming.forEach((path,i)=>{const len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-smooth(clamp((p-.02)/.34)));path.style.opacity=String(clamp(p/.05)*(.95-smooth(clamp((p-.38)/.12))*.95));});
- outgoing.forEach((path,i)=>{const len=path.getTotalLength(),q=smooth(clamp((p-.38)/.48));path.style.strokeDasharray=len;path.style.strokeDashoffset=len*(1-q);path.style.opacity=String(q*.9);});
- particleNodes.forEach((node,i)=>{
-  const path=document.getElementById(node.dataset.path),out=node.dataset.path!=='in-white',local=out?clamp((p-.4)/.48):clamp(p/.36);
-  const point=path.getPointAtLength(path.getTotalLength()*local);
-  node.setAttribute('cx',point.x);node.setAttribute('cy',point.y);node.style.opacity=String(out?local:local*(1-local)*2);
- });
 }
 let ticking=false;
 function onScroll(){if(!ticking){requestAnimationFrame(()=>{updatePrism();ticking=false});ticking=true}}
