@@ -648,7 +648,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exam
    prismGroup.scale.setScalar(1+p*.25);
    channels.forEach(({g,paths,bloom,sheath},i)=>{
     const k=.018+p*.982;g.scale.x=k;
-    paths.forEach(line=>line.material.opacity=(line===paths[2]?.98:.52)*(.22+p*.78));
+    paths.forEach(line=>line.material.opacity=(line===paths[2] ? .98 : .52)*(.22+p*.78));
     bloom.material.opacity=.035+p*.15;sheath.material.opacity=.08+p*.28;
    });
    const reveal=clamp((p-.12)/.88,0,1);
