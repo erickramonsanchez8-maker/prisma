@@ -278,6 +278,21 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 }
 </style>
 
+
+
+<style id="hero-clean-reset">
+/* Clean baseline for the hero: the prism experiment has been removed. */
+.hero{height:auto!important;min-height:100svh!important;display:grid!important;align-items:center!important;padding:145px max(7vw,28px) 90px!important;overflow:hidden!important}
+.hero-inner{position:relative!important;top:auto!important;height:auto!important;min-height:calc(100svh - 210px)!important;width:min(1120px,100%)!important;margin:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:center!important;gap:0!important;padding:0!important}
+.hero .hero-text{width:min(820px,100%)!important;max-width:820px!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+.hero h1{max-width:850px}
+.hero .stage,.hero .scrollcue{display:none!important}
+@media(max-width:800px){
+ .hero{min-height:100svh!important;padding:120px 24px 70px!important}
+ .hero-inner{min-height:calc(100svh - 190px)!important}
+ .hero .hero-text{max-width:100%!important}
+}
+</style>
 <style id="prisma-optic-hero-styles">
 /* PRISMA — optical intelligence hero */
 .prisma-optic-hero{height:165svh!important;min-height:0!important;display:block!important;padding:0!important;overflow:clip!important;position:relative!important;background:radial-gradient(ellipse at 76% 48%,rgba(24,92,170,.15),transparent 43%),linear-gradient(115deg,#070d1d 0%,#081226 58%,#060b18 100%)!important}
@@ -328,19 +343,6 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 @media(prefers-reduced-motion:reduce){.optic-scroll span{animation:none!important}}
 </style>
 
-<style id="hero-clean-reset">
-/* Clean baseline for the hero: the prism experiment has been removed. */
-.hero{height:auto!important;min-height:100svh!important;display:grid!important;align-items:center!important;padding:145px max(7vw,28px) 90px!important;overflow:hidden!important}
-.hero-inner{position:relative!important;top:auto!important;height:auto!important;min-height:calc(100svh - 210px)!important;width:min(1120px,100%)!important;margin:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:center!important;gap:0!important;padding:0!important}
-.hero .hero-text{width:min(820px,100%)!important;max-width:820px!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
-.hero h1{max-width:850px}
-.hero .stage,.hero .scrollcue{display:none!important}
-@media(max-width:800px){
- .hero{min-height:100svh!important;padding:120px 24px 70px!important}
- .hero-inner{min-height:calc(100svh - 190px)!important}
- .hero .hero-text{max-width:100%!important}
-}
-</style>
 </head>
 <body>
 <div class="noise"></div><div class="grid-bg"></div><div class="cursor-glow" id="glow"></div>
