@@ -459,160 +459,389 @@ scoreObserver.observe(scoreboard);
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
-(()=>{
- const canvas=document.getElementById('prism-canvas'),stage=document.getElementById('stage');
- if(!canvas||!stage)return;
+
+(() => {
+ const wrap=document.getElementById('prism-wrap');
+ const canvas=document.getElementById('prism-canvas');
+ if(!wrap||!canvas)return;
+
+ // PRISMA brand palette
+ const C={
+  navy:0x101f49,blue:0x3978c8,ice:0xa9c9eb,
+  teal:0x18b7aa,orange:0xe99a3c,yellow:0xf2c35d,
+  white:0xf4f6fb
+ };
+ const clamp=THREE.MathUtils.clamp;
+ const smooth=THREE.MathUtils.smoothstep;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
  let renderer;
  try{
- renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer=new THREE.WebGLRenderer({
+   canvas,alpha:true,antialias:true,
+   powerPreference:'high-performance',
+   premultipliedAlpha:false
+  });
  }catch(error){
-  console.warn('PRISMA: WebGL no disponible; se conserva la pirámide de respaldo.',error);
+  console.warn('PRISMA Crystal: WebGL no disponible; se conserva el cristal de respaldo.',error);
   return;
  }
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
  renderer.setClearColor(0x000000,0);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure=1.12;
- renderer.physicallyCorrectLights=true;
+ if('transmissionResolutionScale' in renderer)renderer.transmissionResolutionScale=.7;
+
  const scene=new THREE.Scene();
- const pmremGenerator=new THREE.PMREMGenerator(renderer);
- const roomEnvironment=new RoomEnvironment();
- const environmentTexture=pmremGenerator.fromScene(roomEnvironment,.04).texture;
- scene.environment=environmentTexture;
- pmremGenerator.dispose();
- const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,10.6);
- scene.add(new THREE.AmbientLight(0x9ccfff,1.15));
- const key=new THREE.DirectionalLight(0xe8f8ff,4.1);key.position.set(-4,6,7);scene.add(key);
- const rimLight=new THREE.DirectionalLight(0x5bd9e8,2.2);rimLight.position.set(4,1,-5);scene.add(rimLight);
- const warmRim=new THREE.DirectionalLight(0xffc16b,1.25);warmRim.position.set(-4,-2,-3);scene.add(warmRim);
- const blueLight=new THREE.PointLight(0x328dff,24,12);blueLight.position.set(-3,1,3);scene.add(blueLight);
- const tealLight=new THREE.PointLight(0x13d5c4,20,12);tealLight.position.set(3,-1,2);scene.add(tealLight);
- const goldLight=new THREE.PointLight(0xffb34c,18,10);goldLight.position.set(0,-3,-3);scene.add(goldLight);
- const root=new THREE.Group();scene.add(root);
- const pyramid=new THREE.Group();root.add(pyramid);
- const apex=new THREE.Vector3(0,1.72,0),corners=[
-  new THREE.Vector3(-1.38,-1.22,1.28),new THREE.Vector3(1.38,-1.22,1.28),
-  new THREE.Vector3(1.38,-1.22,-1.28),new THREE.Vector3(-1.38,-1.22,-1.28)
- ];
- const materials=[
-  new THREE.MeshPhysicalMaterial({color:0x78aee9,metalness:0,roughness:.055,transmission:.88,thickness:1.25,ior:1.52,clearcoat:1,clearcoatRoughness:.025,envMapIntensity:1.65,side:THREE.DoubleSide,attenuationColor:0x3978c8,attenuationDistance:2.6}),
-  new THREE.MeshPhysicalMaterial({color:0x72e2d3,metalness:0,roughness:.045,transmission:.9,thickness:1.35,ior:1.52,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.8,side:THREE.DoubleSide,attenuationColor:0x18b7aa,attenuationDistance:2.4}),
-  new THREE.MeshPhysicalMaterial({color:0xf4c982,metalness:0,roughness:.06,transmission:.86,thickness:1.2,ior:1.52,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.7,side:THREE.DoubleSide,attenuationColor:0xe99a3c,attenuationDistance:2.2}),
-  new THREE.MeshPhysicalMaterial({color:0x7596d0,metalness:0,roughness:.07,transmission:.88,thickness:1.25,ior:1.52,clearcoat:1,clearcoatRoughness:.025,envMapIntensity:1.7,side:THREE.DoubleSide,attenuationColor:0x101f49,attenuationDistance:2.8})
- ];
- function face(a,b,c,mat){
-  const geo=new THREE.BufferGeometry();geo.setFromPoints([a,b,c]);geo.setIndex([0,1,2]);geo.computeVertexNormals();
-  const mesh=new THREE.Mesh(geo,mat);pyramid.add(mesh);
- }
- for(let i=0;i<4;i++)face(apex,corners[i],corners[(i+1)%4],materials[i]);
- const baseGeo=new THREE.BufferGeometry();baseGeo.setFromPoints(corners);baseGeo.setIndex([0,1,2,0,2,3]);baseGeo.computeVertexNormals();
- pyramid.add(new THREE.Mesh(baseGeo,new THREE.MeshPhysicalMaterial({color:0x5678b1,metalness:0,roughness:.075,transmission:.78,thickness:1.1,ior:1.52,clearcoat:1,envMapIntensity:1.5,side:THREE.DoubleSide,attenuationColor:0x101f49,attenuationDistance:2.5})));
- const edgePts=[apex,...corners,apex,corners[0],corners[2],corners[1],corners[3],corners[0]];
- const edgeGeo=new THREE.BufferGeometry().setFromPoints(edgePts);
- pyramid.add(new THREE.LineSegments(new THREE.EdgesGeometry(baseGeo),new THREE.LineBasicMaterial({color:0x9feaff,transparent:true,opacity:.55})));
- const edgeLine=new THREE.Line(edgeGeo,new THREE.LineBasicMaterial({color:0xd7f8ff,transparent:true,opacity:.72}));pyramid.add(edgeLine);
- const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.2,2),new THREE.MeshBasicMaterial({color:0xeaffff}));core.position.set(0,.02,0);pyramid.add(core);
- const coreLight=new THREE.PointLight(0x8beaff,3.5,4);coreLight.position.set(0,0,0);pyramid.add(coreLight);
- const halo=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24),new THREE.MeshBasicMaterial({color:0x58bfff,transparent:true,opacity:.08,side:THREE.BackSide}));halo.position.copy(core.position);pyramid.add(halo);
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+ camera.position.set(0,.12,9.3);
 
-// Optical refinement: a second inner crystal, machined bevels and a suspended light ring.
- const inner=new THREE.Group();pyramid.add(inner);
- const innerApex=new THREE.Vector3(0,1.12,0),innerCorners=[
-  new THREE.Vector3(-.88,-.78,.82),new THREE.Vector3(.88,-.78,.82),
-  new THREE.Vector3(.88,-.78,-.82),new THREE.Vector3(-.88,-.78,-.82)
+ // Synthetic studio environment: broad highlights and liquid-glass reflections.
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ const room=new RoomEnvironment();
+ const env=pmrem.fromScene(room,.04).texture;
+ scene.environment=env;
+ pmrem.dispose();
+
+ scene.add(new THREE.HemisphereLight(0xe7f3ff,0x101b38,1.45));
+ const key=new THREE.DirectionalLight(0xffffff,3.1);
+ key.position.set(-4,5,6);scene.add(key);
+ const rim=new THREE.DirectionalLight(C.ice,2.5);
+ rim.position.set(4,1,-5);scene.add(rim);
+ const blueLight=new THREE.PointLight(C.blue,32,13,2);
+ blueLight.position.set(-3,1.2,2.5);scene.add(blueLight);
+ const tealLight=new THREE.PointLight(C.teal,25,12,2);
+ tealLight.position.set(3,-1,2);scene.add(tealLight);
+ const warmLight=new THREE.PointLight(C.orange,18,10,2);
+ warmLight.position.set(0,3,-3);scene.add(warmLight);
+
+ const root=new THREE.Group();
+ scene.add(root);
+
+ // Four thick optical-glass triangular panels, with a real beveled perimeter.
+ const apex=new THREE.Vector3(0,1.68,0);
+ const base=[
+  new THREE.Vector3(-1.34,-1.17,1.08),
+  new THREE.Vector3(1.34,-1.17,1.08),
+  new THREE.Vector3(1.34,-1.17,-1.08),
+  new THREE.Vector3(-1.34,-1.17,-1.08)
  ];
- const innerMat=new THREE.MeshPhysicalMaterial({color:0xb8e7f5,metalness:0,roughness:.025,transmission:.96,thickness:1.8,ior:1.52,clearcoat:1,clearcoatRoughness:.012,envMapIntensity:2,side:THREE.DoubleSide,depthWrite:false,attenuationColor:0x8dc9e9,attenuationDistance:3.5});
- for(let i=0;i<4;i++){
-  const g=new THREE.BufferGeometry();g.setFromPoints([innerApex,innerCorners[i],innerCorners[(i+1)%4]]);g.setIndex([0,1,2]);g.computeVertexNormals();
-  inner.add(new THREE.Mesh(g,innerMat));
+
+ const glassTints=[C.ice,C.teal,C.orange,C.blue];
+ const glassMaterials=glassTints.map(tint=>new THREE.MeshPhysicalMaterial({
+  color:0xffffff,
+  metalness:0,
+  roughness:.04,
+  transmission:.92,
+  thickness:2.7,
+  ior:1.58,
+  clearcoat:1,
+  clearcoatRoughness:.03,
+  iridescence:.12,
+  iridescenceIOR:1.32,
+  iridescenceThicknessRange:[180,420],
+  attenuationColor:new THREE.Color(tint),
+  attenuationDistance:3.4,
+  envMapIntensity:1.85,
+  side:THREE.DoubleSide
+ }));
+
+ function makeBeveledPanel(points,material,depth=.065){
+  const center=points.reduce((sum,p)=>sum.add(p.clone()),new THREE.Vector3()).multiplyScalar(1/points.length);
+  const xAxis=points[1].clone().sub(points[0]).normalize();
+  const normal=points[1].clone().sub(points[0]).cross(points[2].clone().sub(points[0])).normalize();
+  const yAxis=normal.clone().cross(xAxis).normalize();
+  const shape=new THREE.Shape();
+  points.forEach((point,index)=>{
+   const d=point.clone().sub(center);
+   const x=d.dot(xAxis),y=d.dot(yAxis);
+   if(index===0)shape.moveTo(x,y);else shape.lineTo(x,y);
+  });
+  shape.closePath();
+  const geometry=new THREE.ExtrudeGeometry(shape,{
+   depth,steps:1,bevelEnabled:true,bevelSegments:3,
+   bevelSize:.022,bevelThickness:.018,curveSegments:8
+  });
+  const basis=new THREE.Matrix4().makeBasis(xAxis,yAxis,normal);
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.position.copy(center).addScaledVector(normal,-depth/2);
+  mesh.quaternion.setFromRotationMatrix(basis);
+  mesh.castShadow=false;mesh.receiveShadow=false;
+  root.add(mesh);
+  return mesh;
  }
- const bevelMat=new THREE.MeshPhysicalMaterial({color:0xc8e9ff,metalness:.18,roughness:.12,clearcoat:1,envMapIntensity:1.6,emissive:0x3978c8,emissiveIntensity:.12});
- const bevelPts=[];
+
  for(let i=0;i<4;i++){
-  const a=corners[i],b=corners[(i+1)%4];
-  bevelPts.push([apex,a],[a,b]);
+  makeBeveledPanel([apex,base[i],base[(i+1)%4]],glassMaterials[i]);
  }
- bevelPts.forEach(([a,b])=>{
+
+ const baseMaterial=new THREE.MeshPhysicalMaterial({
+  color:0xffffff,metalness:0,roughness:.045,transmission:.94,
+  thickness:2.5,ior:1.58,clearcoat:1,clearcoatRoughness:.025,
+  attenuationColor:new THREE.Color(C.navy),attenuationDistance:4,
+  envMapIntensity:1.8,side:THREE.DoubleSide
+ });
+ makeBeveledPanel(base,baseMaterial,.07);
+
+ // Fine polished edge bevels catch clean brand-coloured highlights.
+ const edgeMaterial=new THREE.MeshPhysicalMaterial({
+  color:0xeaf7ff,metalness:.1,roughness:.035,transmission:.28,
+  thickness:.7,ior:1.52,clearcoat:1,clearcoatRoughness:.02,
+  envMapIntensity:2.1,emissive:C.blue,emissiveIntensity:.075
+ });
+ const edgePairs=[
+  [apex,base[0]],[apex,base[1]],[apex,base[2]],[apex,base[3]],
+  [base[0],base[1]],[base[1],base[2]],[base[2],base[3]],[base[3],base[0]]
+ ];
+ edgePairs.forEach(([a,b])=>{
   const curve=new THREE.LineCurve3(a,b);
-  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.018,7,false),bevelMat);
-  pyramid.add(tube);
+  root.add(new THREE.Mesh(new THREE.TubeGeometry(curve,32,.014,8,false),edgeMaterial));
  });
- const innerCore=new THREE.Mesh(new THREE.OctahedronGeometry(.34,1),new THREE.MeshBasicMaterial({color:0x83eaff,wireframe:true,transparent:true,opacity:.48}));
- innerCore.position.set(0,.02,0);pyramid.add(innerCore);
- const baseRing=new THREE.Mesh(new THREE.TorusGeometry(1.72,.012,8,120),new THREE.MeshBasicMaterial({color:0x65cfff,transparent:true,opacity:.38}));
- baseRing.rotation.x=Math.PI/2;baseRing.position.y=-1.25;pyramid.add(baseRing);
- const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.94,.006,6,120),new THREE.MeshBasicMaterial({color:0xedae51,transparent:true,opacity:.26}));
- ring2.rotation.x=Math.PI/2;ring2.position.y=-1.27;pyramid.add(ring2);
- const crystalDust=new THREE.Group();scene.add(crystalDust);
- for(let i=0;i<34;i++){
-  const a=i*2.399963,rad=1.8+(i%5)*.25;
-  const bead=new THREE.Mesh(new THREE.SphereGeometry(.012+(i%3)*.004,8,8),new THREE.MeshBasicMaterial({color:i%3===0?0xf3bd66:0x78dfff,transparent:true,opacity:.5}));
-  bead.position.set(Math.cos(a)*rad,Math.sin(a*1.7)*1.35,Math.sin(a)*.8-.4);crystalDust.add(bead);
+
+ // Inner suspended crystal creates layered refraction and optical depth.
+ const inner=new THREE.Group();
+ inner.scale.setScalar(.63);
+ inner.position.set(0,-.015,.02);
+ root.add(inner);
+ const innerApex=new THREE.Vector3(0,1.55,0);
+ const innerBase=base.map(p=>p.clone().multiplyScalar(.72));
+ const innerMaterial=new THREE.MeshPhysicalMaterial({
+  color:0xffffff,metalness:0,roughness:.025,transmission:.96,
+  thickness:3.1,ior:1.62,clearcoat:1,clearcoatRoughness:.02,
+  iridescence:.16,iridescenceIOR:1.34,
+  iridescenceThicknessRange:[220,480],
+  attenuationColor:new THREE.Color(C.ice),attenuationDistance:4,
+  envMapIntensity:2,side:THREE.DoubleSide,depthWrite:false
+ });
+ for(let i=0;i<4;i++){
+  const geo=new THREE.BufferGeometry();
+  geo.setFromPoints([innerApex,innerBase[i],innerBase[(i+1)%4]]);
+  geo.setIndex([0,1,2]);geo.computeVertexNormals();
+  inner.add(new THREE.Mesh(geo,innerMaterial));
+ }
+ const innerCore=new THREE.Mesh(
+  new THREE.OctahedronGeometry(.22,1),
+  new THREE.MeshPhysicalMaterial({
+   color:C.ice,metalness:.05,roughness:.08,transmission:.55,
+   thickness:.8,ior:1.52,clearcoat:1,emissive:C.blue,emissiveIntensity:.12
+  })
+ );
+ innerCore.position.set(0,.05,.04);root.add(innerCore);
+
+ // Floating optical rings under the crystal.
+ const ringBlue=new THREE.Mesh(
+  new THREE.TorusGeometry(1.66,.012,8,144),
+  new THREE.MeshPhysicalMaterial({color:C.ice,metalness:.2,roughness:.07,clearcoat:1,envMapIntensity:1.8,emissive:C.blue,emissiveIntensity:.12})
+ );
+ ringBlue.rotation.x=Math.PI/2;ringBlue.position.y=-1.28;root.add(ringBlue);
+ const ringTeal=new THREE.Mesh(
+  new THREE.TorusGeometry(1.9,.007,8,144),
+  new THREE.MeshBasicMaterial({color:C.teal,transparent:true,opacity:.5})
+ );
+ ringTeal.rotation.x=Math.PI/2;ringTeal.position.y=-1.31;root.add(ringTeal);
+
+ // Soft volumetric light sheets: feathered shader gradients, not solid tubes.
+ const vertexShader=`
+  varying vec2 vUv;
+  void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
+ `;
+ const fragmentShader=`
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  uniform float uWidth;
+  uniform float uCore;
+  varying vec2 vUv;
+  void main(){
+   float x=abs(vUv.x-.5)*2.0;
+   float body=exp(-pow(x/max(uWidth,.001),2.0)*2.0);
+   float core=exp(-pow(x/max(uCore,.001),2.0)*2.0);
+   float startFade=smoothstep(0.0,.1,vUv.y);
+   float endFade=1.0-smoothstep(.76,1.0,vUv.y);
+   float alpha=(body*.23+core*.77)*startFade*endFade*uOpacity;
+   gl_FragColor=vec4(uColor,alpha);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+  }
+ `;
+
+ function beam(color,width,opacity,core=.075){
+  const material=new THREE.ShaderMaterial({
+   uniforms:{
+    uColor:{value:new THREE.Color(color)},
+    uOpacity:{value:opacity},
+    uWidth:{value:width},
+    uCore:{value:core}
+   },
+   vertexShader,fragmentShader,
+   transparent:true,depthWrite:false,depthTest:false,
+   blending:THREE.AdditiveBlending,
+   side:THREE.DoubleSide,toneMapped:false
+  });
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),material);
+  mesh.frustumCulled=false;scene.add(mesh);
+  return mesh;
  }
 
- const beamGroup=new THREE.Group();scene.add(beamGroup);
- function makeBeam(points,color,radius){
-  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
-  const geo=new THREE.TubeGeometry(curve,100,radius,8,false);geo.setDrawRange(0,0);
-  const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.96}));
-  beamGroup.add(mesh);
-  const glow=new THREE.Mesh(new THREE.TubeGeometry(curve,100,radius*3.6,8,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.13,blending:THREE.AdditiveBlending,depthWrite:false}));
-  glow.geometry.setDrawRange(0,0);beamGroup.add(glow);
-  const particle=new THREE.Mesh(new THREE.SphereGeometry(radius*2.6,12,12),new THREE.MeshBasicMaterial({color}));beamGroup.add(particle);
-  return {curve,mesh,glow,particle};
+ function placeBeam(mesh,start,end,width){
+  const a=new THREE.Vector3(...start),b=new THREE.Vector3(...end);
+  const direction=b.clone().sub(a);
+  const length=direction.length();
+  const midpoint=a.clone().add(b).multiplyScalar(.5);
+  const view=camera.position.clone().sub(midpoint).normalize();
+  let across=direction.clone().cross(view).normalize();
+  if(across.lengthSq()<.001)across.set(0,1,0);
+  const normal=across.clone().cross(direction).normalize();
+  const basis=new THREE.Matrix4().makeBasis(across,direction.normalize(),normal);
+  mesh.position.copy(midpoint);
+  mesh.scale.set(width,length,1);
+  mesh.quaternion.setFromRotationMatrix(basis);
  }
- const incoming=makeBeam([[-3.15,.08,0],[-2.35,.08,0],[-1.45,.08,0],[-.1,.08,0]],0xf2fdff,.018);
- const outputs=[
-  makeBeam([[.08,.08,0],[.9,.55,.06],[1.85,1.12,.1],[3.05,1.62,.16]],0x398cff,.022),
-  makeBeam([[.08,.08,0],[1.05,.08,.25],[2.05,.08,.35],[3.05,.08,.4]],0x18d1bf,.022),
-  makeBeam([[.08,.08,0],[.9,-.55,-.08],[1.85,-1.12,-.15],[3.05,-1.62,-.2]],0xf3ae49,.022)
- ];
- const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,64),new THREE.MeshBasicMaterial({color:0x1a75bd,transparent:true,opacity:.09,side:THREE.DoubleSide}));floor.position.set(0,-1.78,-1.9);floor.scale.set(1.4,.65,1);scene.add(floor);
- function reveal(item,t){
-  const count=item.mesh.geometry.index?item.mesh.geometry.index.count:item.mesh.geometry.attributes.position.count;
-  const n=Math.max(0,Math.min(1,t));item.mesh.geometry.setDrawRange(0,Math.floor(count*n));item.glow.geometry.setDrawRange(0,Math.floor((item.glow.geometry.index?item.glow.geometry.index.count:item.glow.geometry.attributes.position.count)*n));
-  item.particle.visible=n>.02&&n<.99;if(item.particle.visible)item.particle.position.copy(item.curve.getPoint(n));
+
+ const incomingCore=beam(C.white,.11,.96,.035);
+ const incomingHalo=beam(C.ice,.34,.24,.15);
+ const outgoing=[
+  {color:C.navy,angle:-.22,width:.045,opacity:.48},
+  {color:C.blue,angle:-.13,width:.055,opacity:.72},
+  {color:C.ice,angle:-.045,width:.05,opacity:.76},
+  {color:C.teal,angle:.045,width:.055,opacity:.76},
+  {color:C.orange,angle:.14,width:.052,opacity:.7},
+  {color:C.yellow,angle:.22,width:.04,opacity:.48}
+ ].map(ray=>({
+  ...ray,
+  core:beam(ray.color,.08,ray.opacity,.035),
+  halo:beam(ray.color,.24,ray.opacity*.2,.12)
+ }));
+
+ // A small field of restrained optical dust.
+ const dustCount=72;
+ const dustPositions=new Float32Array(dustCount*3);
+ for(let i=0;i<dustCount;i++){
+  const angle=i*2.399963;
+  const radius=1.7+(i%6)*.28;
+  dustPositions[i*3]=Math.cos(angle)*radius;
+  dustPositions[i*3+1]=Math.sin(angle*1.7)*1.7;
+  dustPositions[i*3+2]=Math.sin(angle)*1.1-1;
  }
+ const dustGeometry=new THREE.BufferGeometry();
+ dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
+ const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({
+  color:C.ice,size:.018,transparent:true,opacity:.4,
+  depthWrite:false,blending:THREE.AdditiveBlending
+ }));
+ scene.add(dust);
+
+ let targetProgress=window.__prismaProgress||0;
+ let currentProgress=targetProgress;
+ let lastTime=0;
+ let animationFrameActive=false;
+
  function resize(){
-  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  const width=Math.max(1,wrap.clientWidth);
+  const height=Math.max(1,wrap.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(width,height,false);
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
+  if(reducedMotion)render(performance.now());
  }
- new ResizeObserver(resize).observe(canvas);resize();
- const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
- // Keep WebGL drawing continuously, even when the page is idle. Scroll only changes scene state.
- function render(){
-  const p=reducedMotion?0:Math.max(0,Math.min(1,window.__prismaProgress||0));
-  // A deliberate, uninterrupted 360° turn; slight camera drift adds parallax without losing the silhouette.
-  pyramid.rotation.y=p*Math.PI*2+Math.sin(p*Math.PI*2)*.08;
-  pyramid.rotation.x=-.20+Math.sin(p*Math.PI*2)*.09;
-  pyramid.rotation.z=Math.sin(p*Math.PI*2)*.025;
-  const scale=.96+p*.38;pyramid.scale.setScalar(scale);
-  pyramid.position.y=-.04+Math.sin(p*Math.PI)*.1;
-  camera.position.z=10.6+p*1.15;
-  inner.rotation.y=-p*Math.PI*1.15;
-  innerCore.rotation.set(p*.8,p*1.4,p*.45);
-  baseRing.rotation.z=p*Math.PI*2*.16;
-  ring2.rotation.z=-p*Math.PI*2*.12;
-  camera.position.x=Math.sin(p*Math.PI*2)*.12;
-  camera.position.y=Math.cos(p*Math.PI*2)*.06;
-  camera.lookAt(0,0,0);
-  crystalDust.rotation.y=-p*.32;
-  const entry=Math.max(0,Math.min(1,(p-.015)/.34));
-  const split=Math.max(0,Math.min(1,(p-.37)/.46));
-  reveal(incoming,entry);outputs.forEach(o=>reveal(o,split));
-  core.scale.setScalar(1+.25*Math.sin(performance.now()*.002));
-  halo.scale.setScalar(1.1+.18*Math.sin(performance.now()*.0016));
+ const observer=new ResizeObserver(resize);
+ observer.observe(wrap);
+ resize();
+
+ function render(time=0){
+  const delta=Math.min((time-lastTime)/1000||.016,.05);
+  lastTime=time;
+  targetProgress=reducedMotion?0:clamp(window.__prismaProgress||0);
+  if(!reducedMotion){
+   const damping=1-Math.exp(-delta*6.2);
+   currentProgress+=(targetProgress-currentProgress)*damping;
+  }else currentProgress=0;
+
+  const p=currentProgress;
+  const split=smooth(p,.28,.82);
+  const rotation=p*Math.PI*2;
+
+  root.rotation.y=.28+rotation;
+  root.rotation.x=-.12+Math.sin(rotation)*.055;
+  root.rotation.z=Math.sin(rotation)*.018;
+  root.scale.setScalar(.96+p*.2);
+  inner.rotation.y=-rotation*.62;
+  inner.rotation.x=p*.08;
+  innerCore.rotation.set(p*.7,p*1.2,p*.35);
+  ringBlue.rotation.z=p*.8;
+  ringTeal.rotation.z=-p*.62;
+  dust.rotation.y=-p*.25;
+
+  blueLight.intensity=30+split*12;
+  tealLight.intensity=24+split*12;
+  warmLight.intensity=18+split*8;
+
+  const inputStart=[-3.6,.04,.12];
+  const inputEnd=[-.82,.04,.12];
+  placeBeam(incomingCore,inputStart,inputEnd,.12);
+  placeBeam(incomingHalo,inputStart,inputEnd,.4);
+
+  outgoing.forEach((ray,index)=>{
+   const angle=ray.angle*(.35+split*1.8);
+   const length=2.5+split*1.2;
+   const start=[.78,.04,.16];
+   const end=[
+    start[0]+length,
+    start[1]+Math.sin(angle)*length,
+    start[2]+(index-2.5)*.025
+   ];
+   placeBeam(ray.core,start,end,ray.width*(1+split*.28));
+   placeBeam(ray.halo,start,end,ray.width*3.8*(1+split*.4));
+  });
+
   renderer.render(scene,camera);
-  if(!canvas.parentElement.classList.contains('webgl-ready'))canvas.parentElement.classList.add('webgl-ready');
+  if(!wrap.classList.contains('webgl-ready'))wrap.classList.add('webgl-ready');
  }
- if(reducedMotion){pyramid.rotation.y=.45;inner.rotation.y=-.35}
- renderer.setAnimationLoop(render);
- addEventListener('pagehide',()=>renderer.setAnimationLoop(null),{once:true});
- document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)renderer.setAnimationLoop(render);
-  else renderer.setAnimationLoop(null);
- });
+
+ if(reducedMotion){
+  root.rotation.y=.42;
+  inner.rotation.y=-.25;
+  render(performance.now());
+ }else{
+  renderer.setAnimationLoop(render);
+  animationFrameActive=true;
+ }
+
+ const onVisibility=()=>{
+  if(reducedMotion)return;
+  if(document.hidden)renderer.setAnimationLoop(null);
+  else renderer.setAnimationLoop(render);
+ };
+ document.addEventListener('visibilitychange',onVisibility);
+
+ // Keep the fallback available if the WebGL context is lost.
+ const onContextLost=event=>{
+  event.preventDefault();
+  wrap.classList.remove('webgl-ready');
+  renderer.setAnimationLoop(null);
+ };
+ canvas.addEventListener('webglcontextlost',onContextLost,false);
+
+ window.addEventListener('pagehide',()=>{
+  renderer.setAnimationLoop(null);
+  observer.disconnect();
+  document.removeEventListener('visibilitychange',onVisibility);
+  canvas.removeEventListener('webglcontextlost',onContextLost);
+  scene.traverse(object=>{
+   if(object.geometry)object.geometry.dispose();
+   if(object.material){
+    const materials=Array.isArray(object.material)?object.material:[object.material];
+    materials.forEach(material=>{
+     Object.values(material).forEach(value=>{if(value&&value.isTexture)value.dispose();});
+     material.dispose();
+    });
+   }
+  });
+  env.dispose();
+  renderer.dispose();
+ },{once:true});
 })();
 </script>
 </body></html>
