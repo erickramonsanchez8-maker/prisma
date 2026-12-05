@@ -278,6 +278,56 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 }
 </style>
 
+<style id="prisma-optic-hero-styles">
+/* PRISMA — optical intelligence hero */
+.prisma-optic-hero{height:165svh!important;min-height:0!important;display:block!important;padding:0!important;overflow:clip!important;position:relative!important;background:radial-gradient(ellipse at 76% 48%,rgba(24,92,170,.15),transparent 43%),linear-gradient(115deg,#070d1d 0%,#081226 58%,#060b18 100%)!important}
+.prisma-optic-hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:linear-gradient(rgba(150,190,240,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,240,.035) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(90deg,transparent 8%,#000 65%,transparent)}
+.prisma-optic-hero .hero-inner{position:sticky!important;top:0!important;height:100svh!important;min-height:650px!important;width:min(1440px,100%)!important;padding:120px max(5.5vw,28px) 76px!important;display:grid!important;grid-template-columns:minmax(390px,.78fr) minmax(0,1.22fr)!important;align-items:center!important;gap:0!important;overflow:hidden!important;z-index:1}
+.prisma-optic-hero .hero-text{width:100%!important;max-width:610px!important;z-index:4!important;opacity:1;transform:translateY(0);transition:none!important}
+.prisma-optic-hero h1{max-width:660px!important;font-size:clamp(54px,6.3vw,91px)!important;line-height:.99!important;letter-spacing:-.065em!important}
+.prisma-optic-hero .hero-copy{max-width:470px!important;font-size:17px!important;line-height:1.8!important;color:#aab8ce!important}
+.prisma-optic-hero .hero-foot{margin-top:43px!important}
+.optic-visual{position:absolute;inset:0 0 0 34%;z-index:2;pointer-events:none;overflow:visible}
+#prisma-optic-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:0}
+.optic-visual:before{content:"";position:absolute;width:68%;height:64%;right:-8%;top:18%;background:radial-gradient(ellipse,rgba(41,113,190,.12),rgba(13,33,65,.04) 43%,transparent 72%);filter:blur(28px)}
+.optic-label{position:absolute;z-index:2;color:#91a7c4;font:600 9px/1.4 Manrope,sans-serif;letter-spacing:.2em;white-space:nowrap;text-shadow:0 2px 16px #071020}
+.optic-label span{display:block;margin-top:6px;color:#627895;font:400 10px "DM Sans",sans-serif;letter-spacing:.04em}
+.optic-label-in{left:1.5%;top:47%;transform:translateY(-50%);text-align:left}
+.optic-label-marketing{right:7%;top:27%;color:#77a8f0}
+.optic-label-finance{right:1%;top:49%;color:#49d8c8}
+.optic-label-sustain{right:6%;top:71%;color:#f0b35f}
+.optic-label i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:8px;background:currentColor;box-shadow:0 0 12px currentColor}
+.optic-caption{position:absolute;right:8%;bottom:16%;display:flex;align-items:center;gap:13px;color:#c4d1e4;font:400 12px "DM Sans",sans-serif;letter-spacing:.02em;z-index:3}
+.optic-caption-line{width:34px;height:1px;background:linear-gradient(90deg,#3978c8,#18b7aa,#e99a3c)}
+.optic-scroll{position:absolute;left:0;bottom:6.5%;display:flex;align-items:center;gap:12px;color:#71839e;font:600 8px Manrope,sans-serif;letter-spacing:.2em;z-index:3}
+.optic-scroll span{height:26px;width:1px;background:linear-gradient(#8eb7e9,transparent);transform-origin:top;animation:optic-scroll-pulse 1.8s ease-in-out infinite}
+@keyframes optic-scroll-pulse{0%,100%{transform:scaleY(.55);opacity:.45}50%{transform:scaleY(1);opacity:1}}
+@media(max-width:900px){
+ .prisma-optic-hero{height:150svh!important}
+ .prisma-optic-hero .hero-inner{grid-template-columns:minmax(310px,.9fr) minmax(0,1.1fr)!important;padding-inline:4vw!important}
+ .prisma-optic-hero h1{font-size:clamp(48px,7vw,72px)!important}
+ .optic-visual{left:27%}
+ .optic-label{font-size:8px}
+}
+@media(max-width:640px){
+ .prisma-optic-hero{height:145svh!important;overflow:clip!important}
+ .prisma-optic-hero .hero-inner{height:100svh!important;min-height:680px!important;display:block!important;padding:116px 23px 50px!important}
+ .prisma-optic-hero .hero-text{position:relative!important;max-width:100%!important}
+ .prisma-optic-hero h1{font-size:clamp(46px,12vw,65px)!important;max-width:560px!important}
+ .prisma-optic-hero .hero-copy{font-size:14px!important;max-width:420px!important;margin:18px 0 22px!important}
+ .prisma-optic-hero .hero-foot{margin-top:23px!important;font-size:9px!important}
+ .optic-visual{inset:34% -8% 0 -9%;opacity:.96}
+ .optic-label-in{left:3%;top:39%;font-size:7px}
+ .optic-label-in span{font-size:8px}
+ .optic-label-marketing{right:9%;top:22%}
+ .optic-label-finance{right:2%;top:43%}
+ .optic-label-sustain{right:6%;top:64%}
+ .optic-caption{right:10%;bottom:15%;font-size:10px}
+ .optic-scroll{left:23px;bottom:5%;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.optic-scroll span{animation:none!important}}
+</style>
+
 <style id="hero-clean-reset">
 /* Clean baseline for the hero: the prism experiment has been removed. */
 .hero{height:auto!important;min-height:100svh!important;display:grid!important;align-items:center!important;padding:145px max(7vw,28px) 90px!important;overflow:hidden!important}
@@ -301,7 +351,7 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
 </nav>
 <main>
-<section class="hero" id="inicio">
+<section class="hero prisma-optic-hero" id="inicio">
 <div class="hero-inner">
 <div class="hero-text">
 <div class="kicker">Una nueva perspectiva empresarial</div>
@@ -310,7 +360,16 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 <div class="actions"><a class="btn btn-primary" href="PRISMA_INTELLIGENCE_CAFE_JHOON_DEER_ADAMS.html">Descubre PRISMA Intelligence <span>↗</span></a><a class="btn btn-ghost" href="#enfoque">Conoce nuestro enfoque <span>↓</span></a></div>
 <div class="hero-foot">Marketing · Finanzas · Sustentabilidad</div>
 </div>
-
+<div class="optic-visual" aria-label="Un haz de luz atraviesa un cristal y se transforma en tres redes de información">
+ <canvas id="prisma-optic-canvas" aria-hidden="true"></canvas>
+ <div class="optic-label optic-label-in">UNA SOLA FUENTE <span>Información empresarial</span></div>
+ <div class="optic-label optic-label-marketing"><i></i> MARKETING</div>
+ <div class="optic-label optic-label-finance"><i></i> FINANZAS</div>
+ <div class="optic-label optic-label-sustain"><i></i> SUSTENTABILIDAD</div>
+ <div class="optic-caption"><span class="optic-caption-line"></span><span id="optic-caption-text">La información revela nuevas perspectivas.</span></div>
+ <div class="optic-scroll"><span></span> DESPLÁZATE PARA EXPLORAR</div>
+</div>
+</div>
 </section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Perspectiva integral</span><span>Decisiones estratégicas</span><span>Datos conectados</span><span>Crecimiento sostenible</span><span>Perspectiva integral</span><span>Decisiones estratégicas</span><span>Datos conectados</span><span>Crecimiento sostenible</span></div></div>
 <section class="section" id="enfoque"><div class="container thesis">
@@ -436,4 +495,109 @@ scoreObserver.observe(scoreboard);
 })();
 </script>
 
+
+<script type="module" id="prisma-optic-engine">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const canvas=document.getElementById('prisma-optic-canvas'),hero=document.querySelector('.prisma-optic-hero'),caption=document.getElementById('optic-caption-text');
+ if(!canvas||!hero)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer,scene,camera,root,prismGroup,beamGroup,networkGroup,raf=0,progress=0,ready=false;
+ const colors={blue:0x3978c8,teal:0x18b7aa,amber:0xe99a3c,light:0xe9f3ff};
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+  renderer.setSize(canvas.clientWidth||900,canvas.clientHeight||700,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.22;
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(34,1,.1,100);
+  camera.position.set(0,0,11.8);
+  root=new THREE.Group();scene.add(root);
+  const ambient=new THREE.AmbientLight(0x8aaedc,1.35);scene.add(ambient);
+  const key=new THREE.DirectionalLight(0xe5f3ff,3.2);key.position.set(-3,5,7);scene.add(key);
+  const blueLight=new THREE.PointLight(0x3978c8,34,13);blueLight.position.set(2,2,3);scene.add(blueLight);
+  const tealLight=new THREE.PointLight(0x18b7aa,28,12);tealLight.position.set(3,-2,2);scene.add(tealLight);
+  const goldLight=new THREE.PointLight(0xe99a3c,22,10);goldLight.position.set(4,-3,-1);scene.add(goldLight);
+  // A custom triangular optical body: beveled glass, visible edge refraction and internal facets.
+  const shape=new THREE.Shape();shape.moveTo(-1.42,-1.18);shape.lineTo(-1.42,1.18);shape.lineTo(1.43,0);shape.closePath();
+  const geometry=new THREE.ExtrudeGeometry(shape,{depth:.72,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.085,bevelThickness:.085,curveSegments:2});
+  geometry.computeVertexNormals();
+  prismGroup=new THREE.Group();root.add(prismGroup);
+  const glass=new THREE.MeshPhysicalMaterial({color:0xdcecff,metalness:.08,roughness:.055,transmission:.72,thickness:1.35,ior:1.48,clearcoat:1,clearcoatRoughness:.035,transparent:true,opacity:.82,side:THREE.DoubleSide});
+  const crystal=new THREE.Mesh(geometry,glass);crystal.position.z=-.36;prismGroup.add(crystal);
+  const edges=new THREE.EdgesGeometry(geometry,12);
+  const edgeMat=new THREE.LineBasicMaterial({color:0xb9d9ff,transparent:true,opacity:.72});
+  const edgeMesh=new THREE.LineSegments(edges,edgeMat);edgeMesh.position.copy(crystal.position);prismGroup.add(edgeMesh);
+  const innerShape=new THREE.Shape();innerShape.moveTo(-.82,-.78);innerShape.lineTo(-.82,.78);innerShape.lineTo(.95,0);innerShape.closePath();
+  const innerGeo=new THREE.ShapeGeometry(innerShape);
+  const inner=new THREE.Mesh(innerGeo,new THREE.MeshBasicMaterial({color:0x9dcfff,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false}));
+  inner.position.z=.12;prismGroup.add(inner);
+  const facetMat=new THREE.LineBasicMaterial({color:0xd5e9ff,transparent:true,opacity:.24});
+  const facets=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.35,0,.38),new THREE.Vector3(1.35,0,.38),new THREE.Vector3(-1.35,1.1,.38),new THREE.Vector3(1.35,0,.38),new THREE.Vector3(-1.35,-1.1,.38),new THREE.Vector3(1.35,0,.38)]);
+  prismGroup.add(new THREE.LineSegments(facets,facetMat));
+  // Fine white light entering the crystal.
+  const incoming=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,3.45,12),new THREE.MeshBasicMaterial({color:0xeaf5ff,transparent:true,opacity:.9}));
+  incoming.rotation.z=Math.PI/2;incoming.position.set(-3.08,0,.12);root.add(incoming);
+  const inGlow=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,3.4,16),new THREE.MeshBasicMaterial({color:0x8ebcff,transparent:true,opacity:.085,blending:THREE.AdditiveBlending,depthWrite:false}));
+  inGlow.rotation.z=Math.PI/2;inGlow.position.copy(incoming.position);root.add(inGlow);
+  // The three separated rays expand with scroll.
+  beamGroup=new THREE.Group();root.add(beamGroup);
+  const outputSpecs=[{y:1.13,color:colors.blue},{y:0,color:colors.teal},{y:-1.13,color:colors.amber}];
+  const outputs=[];
+  outputSpecs.forEach((spec,i)=>{
+   const pts=[];for(let j=0;j<=32;j++){const t=j/32;pts.push(new THREE.Vector3(t*4.15,Math.sin(t*Math.PI*.5)*spec.y,0.08+i*.018))}
+   const curve=new THREE.CatmullRomCurve3(pts);
+   const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.018,8,false),new THREE.MeshBasicMaterial({color:spec.color,transparent:true,opacity:.94,blending:THREE.AdditiveBlending,depthWrite:false}));
+   tube.position.x=1.28;tube.scale.x=.08;beamGroup.add(tube);
+   const halo=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.075,8,false),new THREE.MeshBasicMaterial({color:spec.color,transparent:true,opacity:.09,blending:THREE.AdditiveBlending,depthWrite:false}));
+   halo.position.x=1.28;halo.scale.x=.08;beamGroup.add(halo);outputs.push({tube,halo});
+  });
+  // Three-dimensional constellation of business signals, not a flat particle wallpaper.
+  networkGroup=new THREE.Group();root.add(networkGroup);
+  const hubs=[new THREE.Vector3(2.15,1.35,.1),new THREE.Vector3(2.55,0,.35),new THREE.Vector3(2.12,-1.35,-.1)];
+  const nodePositions=[];
+  hubs.forEach((hub,k)=>{for(let i=0;i<18;i++){
+   const angle=i*2.399963+k*.72,rad=.38+(i%5)*.19;
+   nodePositions.push(new THREE.Vector3(hub.x+Math.cos(angle)*rad,hub.y+Math.sin(angle)*rad*.68,(i%4-1.5)*.28));
+  }});
+  const pointGeo=new THREE.BufferGeometry().setFromPoints(nodePositions);
+  const pointMat=new THREE.PointsMaterial({color:0xc8e2ff,size:.045,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+  const points=new THREE.Points(pointGeo,pointMat);networkGroup.add(points);
+  const linkPositions=[];
+  nodePositions.forEach((p,i)=>{const candidates=nodePositions.map((q,j)=>({q,j,d:p.distanceTo(q)})).filter(v=>v.j!==i&&v.d<.82).slice(0,3);candidates.forEach(v=>{if(v.j>i)linkPositions.push(p,v.q)})});
+  const linkGeo=new THREE.BufferGeometry().setFromPoints(linkPositions);
+  const linkMat=new THREE.LineBasicMaterial({color:0x78aeea,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+  networkGroup.add(new THREE.LineSegments(linkGeo,linkMat));
+  const rings=[];
+  hubs.forEach((p,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.009,6,64),new THREE.MeshBasicMaterial({color:[colors.blue,colors.teal,colors.amber][i],transparent:true,opacity:.0,blending:THREE.AdditiveBlending}));ring.position.copy(p);ring.rotation.x=.5+i*.28;networkGroup.add(ring);rings.push(ring)});
+  // A restrained field of distant motes adds depth without obscuring the object.
+  const motePositions=[];for(let i=0;i<95;i++){const a=i*2.39996,r=2.2+(i%9)*.27;motePositions.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*.62,-1.2-(i%5)*.35))}
+  const motes=new THREE.Points(new THREE.BufferGeometry().setFromPoints(motePositions),new THREE.PointsMaterial({color:0x9bb9df,size:.018,transparent:true,opacity:.4,depthWrite:false}));root.add(motes);
+  const resize=()=>{const w=canvas.clientWidth||hero.clientWidth,h=canvas.clientHeight||hero.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.x=w<650?0:.15;camera.position.z=w<650?14.8:11.8;camera.updateProjectionMatrix();};
+  new ResizeObserver(resize).observe(canvas);resize();
+  const setProgress=()=>{const r=hero.getBoundingClientRect(),travel=Math.max(1,hero.offsetHeight-innerHeight);progress=THREE.MathUtils.clamp(-r.top/travel,0,1)};
+  const captions=['La información revela nuevas perspectivas.','Tres dimensiones. Una visión conectada.','Las relaciones entre datos revelan oportunidades.','De información dispersa a decisiones estratégicas.'];
+  const render=()=>{
+   raf=requestAnimationFrame(render);setProgress();
+   const p=progress,t=performance.now()*.00035;
+   prismGroup.rotation.y=.14+Math.sin(t)*.055+p*.42;
+   prismGroup.rotation.z=Math.sin(t*.7)*.018+p*.035;
+   prismGroup.position.x=-.25-p*.28;
+   prismGroup.scale.setScalar(1+p*.22);
+   outputs.forEach(({tube,halo})=>{const k=.08+p*.92;tube.scale.x=k;halo.scale.x=k;tube.material.opacity=.25+p*.72;halo.material.opacity=.025+p*.095});
+   pointMat.opacity=Math.max(0,(p-.22)/.78)*.82;linkMat.opacity=Math.max(0,(p-.28)/.72)*.34;
+   rings.forEach((ring,i)=>{ring.material.opacity=Math.max(0,(p-.25)/.75)*.65;ring.rotation.z=t*(i%2?1:-1)});
+   networkGroup.scale.setScalar(.72+p*.28);networkGroup.position.x=.18+p*.15;
+   motes.rotation.z=t*.18;
+   incoming.material.opacity=1-p*.28;inGlow.material.opacity=.085+p*.035;
+   if(!reduced){root.rotation.y=Math.sin(t*.42)*.018;root.rotation.x=Math.sin(t*.31)*.012}
+   renderer.render(scene,camera);
+   const idx=Math.min(3,Math.floor(p*4));if(caption&&caption.dataset.index!==String(idx)){caption.dataset.index=String(idx);caption.textContent=captions[idx]}
+  };
+  render();ready=true;
+ }catch(err){console.warn('PRISMA optical scene unavailable:',err);canvas.style.display='none';}
+})();
+</script>
 </body></html>
