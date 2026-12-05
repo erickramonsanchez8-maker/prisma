@@ -209,7 +209,9 @@ body:before{background:
 h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--logo-blue) 48%,var(--logo-teal) 70%,var(--logo-orange) 88%,var(--logo-yellow));background-clip:text;-webkit-background-clip:text;color:transparent}
 .btn-primary{background:linear-gradient(110deg,#285ca8 0%,var(--logo-blue) 34%,var(--logo-teal) 68%,#b97831 100%);box-shadow:0 12px 36px rgba(35,103,174,.25),inset 0 1px rgba(255,255,255,.3);border-color:rgba(201,224,248,.35)}
 .btn-primary:hover{box-shadow:0 18px 48px rgba(35,103,174,.35),inset 0 1px rgba(255,255,255,.4)}
-.pill{border-color:rgba(169,201,235,.28);background:linear-gradient(120deg,rgba(57,120,200,.22),rgba(24,183,170,.12) 65%,rgba(233,154,60,.1))}
+.pill{position:relative;isolation:isolate;border:1px solid rgba(135,239,226,.58)!important;color:#f5fffe!important;background:linear-gradient(112deg,#087f89 0%,#12a99e 48%,#2388bd 100%)!important;box-shadow:0 8px 28px rgba(18,183,170,.23),0 0 0 1px rgba(255,255,255,.08) inset,inset 0 1px rgba(255,255,255,.28)!important;text-shadow:0 1px 8px rgba(0,30,45,.3);font-weight:750!important;letter-spacing:.01em;transition:transform .3s,box-shadow .3s,filter .3s!important}
+.pill:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(110deg,rgba(255,255,255,.17),transparent 48%);z-index:-1;pointer-events:none}
+.pill:hover{transform:translateY(-2px) scale(1.025)!important;filter:saturate(1.18) brightness(1.08);box-shadow:0 12px 36px rgba(18,183,170,.34),0 0 24px rgba(57,120,200,.2),inset 0 1px rgba(255,255,255,.32)!important}
 .stage:before{background:radial-gradient(circle,rgba(57,120,200,.24),rgba(24,183,170,.1) 38%,rgba(233,154,60,.045) 56%,transparent 72%)}
 .stage:after{color:rgba(169,201,235,.65)}
 .orbit{border-color:rgba(169,201,235,.12);box-shadow:0 0 55px rgba(57,120,200,.07),inset 0 0 35px rgba(24,183,170,.035)}
@@ -242,6 +244,74 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 .hero-inner .stage{overflow:visible}
 #prism-canvas{overflow:visible}
 @media(max-width:640px){.hero-inner .stage{overflow:visible}.prism-wrap{max-width:100%!important}}
+
+/* Section 01 — an editorial systems diagram gives the thesis a visual anchor. */
+.thesis{row-gap:42px}
+.thesis-heading{position:relative}
+.thesis-index{display:flex;align-items:center;gap:12px;margin-top:30px;color:#7188a9;font:600 9px Manrope,sans-serif;letter-spacing:.18em}
+.thesis-index i{display:block;width:58px;height:1px;background:linear-gradient(90deg,var(--logo-blue),var(--logo-teal),transparent)}
+.thesis-copy{display:flex;flex-direction:column;align-items:flex-start}
+.thesis-proof{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:14px 16px;border:1px solid rgba(169,201,235,.13);border-radius:14px;background:linear-gradient(110deg,rgba(57,120,200,.09),rgba(24,183,170,.045),rgba(233,154,60,.035))}
+.proof-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;color:#9fe4f1;background:rgba(57,120,200,.16);font-size:18px}
+.thesis-proof b,.thesis-proof small{display:block}.thesis-proof b{font:600 11px Manrope;color:#e5effc}.thesis-proof small{margin-top:3px;color:#8ca3c2;font-size:10px}
+.proof-line{height:1px;flex:1;background:linear-gradient(90deg,rgba(57,120,200,.5),rgba(24,183,170,.4),transparent)}
+.proof-end{color:#70d9cf;font:700 9px Manrope;letter-spacing:.2em}
+.thesis-system{grid-column:1/-1;position:relative;overflow:hidden;padding:24px 30px 18px;border:1px solid rgba(169,201,235,.15);border-radius:24px;background:radial-gradient(ellipse at 50% 45%,rgba(57,120,200,.12),transparent 55%),linear-gradient(120deg,rgba(169,201,235,.055),rgba(255,255,255,.018) 55%,rgba(24,183,170,.04));box-shadow:inset 0 1px rgba(255,255,255,.1),0 22px 65px rgba(0,0,0,.13)}
+.thesis-system:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(169,201,235,.045) 48%,transparent 70%);background-size:220% 100%;animation:prisma-system-sheen 9s ease-in-out infinite}
+.system-head,.system-foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;color:#7f96b5;font:600 9px Manrope;letter-spacing:.18em}
+.system-live{display:flex;align-items:center;gap:8px;color:#69d7ca;font-size:8px}
+.system-live i{width:6px;height:6px;border-radius:50%;background:#52d6c6;box-shadow:0 0 12px #52d6c6;animation:system-live 2s ease-in-out infinite}
+.system-flow{position:relative;z-index:1;display:grid;grid-template-columns:1fr .45fr 1fr .45fr 1fr;grid-template-rows:auto 32px auto;align-items:center;gap:0;max-width:880px;margin:30px auto 24px}
+.system-source{grid-row:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.system-source:nth-of-type(1){grid-column:1}.system-core{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;min-height:140px}
+.system-source.finance{grid-column:5}.system-source.sustainability{grid-column:3;grid-row:3}
+.system-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid rgba(104,180,245,.28);background:rgba(57,120,200,.12);color:#9ed4ff;font-size:20px;box-shadow:0 0 25px rgba(57,120,200,.1)}
+.finance .system-icon{color:#6fe0d1;border-color:rgba(24,183,170,.3);background:rgba(24,183,170,.1)}
+.sustainability .system-icon{color:#f1c36a;border-color:rgba(233,154,60,.3);background:rgba(233,154,60,.1)}
+.system-source b{font:600 12px Manrope;color:#e3efff}.system-source small{font-size:9px;color:#8298b7}
+.system-core .core-symbol{display:grid;place-items:center;width:64px;height:64px;border-radius:19px;background:linear-gradient(145deg,#235ca0,#0c9c9b 72%,#c18a3d);border:1px solid rgba(213,241,255,.55);box-shadow:0 0 35px rgba(24,183,170,.18),inset 0 1px rgba(255,255,255,.35);font:700 26px Manrope;color:white}
+.system-core b{font:700 11px Manrope;letter-spacing:.25em;color:#f1f7ff}.system-core small{font-size:9px;color:#91a9c8}
+.core-orbit{position:absolute;width:104px;height:104px;border:1px solid rgba(169,201,235,.18);border-radius:50%;animation:prisma-orbit-spin 24s linear infinite}
+.core-orbit:before,.core-orbit:after{content:"";position:absolute;inset:12px -8px;border:1px solid rgba(24,183,170,.2);border-radius:50%;transform:rotate(58deg)}
+.core-orbit:after{transform:rotate(-58deg);border-color:rgba(233,154,60,.18)}
+.system-link{grid-row:1;grid-column:2;display:flex;justify-content:center;gap:5px;align-items:center}.system-link.reverse{grid-column:4}
+.system-link i,.system-bottom-link i{width:4px;height:4px;border-radius:50%;background:#62d8e0;box-shadow:0 0 9px rgba(98,216,224,.8);animation:system-flow 2.4s ease-in-out infinite}
+.system-link i:nth-child(2),.system-bottom-link i:nth-child(2){animation-delay:.4s}.system-link i:nth-child(3),.system-bottom-link i:nth-child(3){animation-delay:.8s}
+.system-bottom-link{grid-column:3;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.system-bottom-link i{width:4px;height:4px}
+.system-foot{max-width:880px;margin:auto;padding-top:15px;border-top:1px solid rgba(169,201,235,.1);font-size:8px}
+@keyframes system-flow{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+@keyframes system-live{50%{opacity:.35;box-shadow:0 0 3px #52d6c6}}
+@keyframes prisma-system-sheen{0%,70%{background-position:120% 0}100%{background-position:-30% 0}}
+/* Section 03 — deeper neural depth, data particles and responsive node focus. */
+.network-orbits circle,.network-orbits ellipse{stroke:rgba(115,190,230,.18);stroke-width:1;stroke-dasharray:2 10;animation:neural-orbit 46s linear infinite;transform-origin:320px 280px}
+.network-orbits ellipse:nth-child(2){stroke:rgba(24,183,170,.19);animation-duration:34s;animation-direction:reverse}
+.network-orbits ellipse:nth-child(3){stroke:rgba(233,154,60,.15);animation-duration:54s}
+.network-constellation path{stroke:rgba(169,201,235,.11);stroke-width:1;stroke-dasharray:3 9;fill:none}
+#network-edges .synapse{stroke-width:1.15;transition:stroke .35s,opacity .35s,stroke-width .35s}
+#network-edges .synapse.connected{stroke-width:2.5;stroke:rgba(133,235,255,.98);filter:drop-shadow(0 0 8px rgba(80,208,255,.9))}
+#network-pulses .synapse-pulse{stroke-width:2.3;stroke-dasharray:2 21;animation:neuralFlow 2.5s linear infinite}
+#network-nodes .neuron{animation:neuron-arrive .8s cubic-bezier(.2,.8,.2,1) both}
+#network-nodes .neuron:nth-child(3n){animation-delay:.18s}
+#network-nodes .neuron:nth-child(4n){animation-delay:.32s}
+#network-nodes .neuron:not(.related){opacity:.28;transition:opacity .45s}
+#network-nodes .neuron.related{opacity:1;filter:drop-shadow(0 0 9px rgba(101,217,238,.24))}
+#network-nodes .neuron.active .neuron-halo{stroke:rgba(255,255,255,.8);stroke-width:1.6;animation-duration:1.7s}
+#network-nodes .neuron.active .neuron-dot{r:10;fill:#fff;filter:drop-shadow(0 0 13px #65dfff)}
+.network-particle{fill:#e9fdff;stroke:#65d9ee;stroke-width:1.5;filter:drop-shadow(0 0 6px #65d9ee);opacity:0;animation:particle-appear 2.2s ease-in-out infinite}
+.network-particle.p1{fill:#79eddb;stroke:#79eddb;animation-delay:.7s}.network-particle.p2{fill:#fff0c8;stroke:#f2bd5a;animation-delay:1.2s}.network-particle.p3{animation-delay:1.7s}
+.constellation-visual{min-height:590px}
+.node-map{width:min(620px,100%)}
+.constellation-copy{align-self:center}
+.constellation-copy h2{max-width:550px}
+.constellation-copy .insight{min-height:155px;padding:28px}
+.insight h3{font-size:22px}
+@keyframes neural-orbit{to{transform:rotate(360deg)}}
+@keyframes neuron-arrive{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes particle-appear{0%,100%{opacity:.25}50%{opacity:1}}
+@media(max-width:900px){.thesis-system{padding:22px 18px}.constellation-visual{min-height:440px}.node-map{width:min(570px,100%)}}
+@media(max-width:640px){.thesis{row-gap:25px}.thesis-system{padding:18px 12px}.system-flow{grid-template-columns:1fr .28fr 1fr .28fr 1fr;margin:25px auto 20px}.system-icon{width:32px;height:32px;font-size:16px}.system-source b{font-size:10px}.system-source small{font-size:8px}.system-core .core-symbol{width:52px;height:52px}.core-orbit{width:86px;height:86px}.system-foot{font-size:6px;letter-spacing:.1em}.system-link{gap:3px}.system-link i{width:3px;height:3px}.constellation-visual{min-height:360px}.constellation-copy h2{font-size:34px}.constellation-copy .insight{padding:21px}}
+@media(prefers-reduced-motion:reduce){.thesis-system:after,.system-live i,.core-orbit,.system-link i,.system-bottom-link i,.network-orbits circle,.network-orbits ellipse,#network-nodes .neuron,.network-particle{animation:none!important}}
 
 /* PRISMA 03 + 04 — movimiento ambiental, respuesta e interacción */
 .constellation-visual{isolation:isolate}
@@ -417,8 +487,21 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 </section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Perspectiva integral</span><span>Decisiones estratégicas</span><span>Datos conectados</span><span>Crecimiento sostenible</span><span>Perspectiva integral</span><span>Decisiones estratégicas</span><span>Datos conectados</span><span>Crecimiento sostenible</span></div></div>
 <section class="section" id="enfoque"><div class="container thesis">
-<div class="reveal"><div class="eyebrow">01 / El enfoque PRISMA</div><h2>Una empresa no funciona por partes. <span>Sus decisiones tampoco deberían hacerlo.</span></h2></div>
-<div class="thesis-copy reveal delay1"><div class="microline"></div><p>Una decisión comercial puede modificar los costos. Un cambio operativo puede transformar la rentabilidad. Una inversión puede abrir oportunidades o generar nuevos riesgos.</p><p>PRISMA analiza esas conexiones para comprender el negocio como un sistema: no solo qué está pasando, sino qué lo provoca y dónde actuar.</p></div>
+<div class="thesis-heading reveal"><div class="eyebrow">01 / El enfoque PRISMA</div><h2>Una empresa no funciona por partes. <span>Sus decisiones tampoco deberían hacerlo.</span></h2><div class="thesis-index"><span>UNA VISIÓN INTEGRAL</span><i></i><span>01 — 03</span></div></div>
+<div class="thesis-copy reveal delay1"><div class="microline"></div><p>Una decisión comercial puede modificar los costos. Un cambio operativo puede transformar la rentabilidad. Una inversión puede abrir oportunidades o generar nuevos riesgos.</p><p>PRISMA analiza esas conexiones para comprender el negocio como un sistema: no solo qué está pasando, sino qué lo provoca y dónde actuar.</p><div class="thesis-proof"><span class="proof-mark">↗</span><span><b>De indicadores aislados</b><small>a decisiones con contexto.</small></span><span class="proof-line"></span><span class="proof-end">PRISMA</span></div></div>
+<div class="thesis-system reveal">
+ <div class="system-head"><span>EL NEGOCIO COMO SISTEMA</span><span class="system-live"><i></i> CONEXIONES ACTIVAS</span></div>
+ <div class="system-flow">
+  <div class="system-source"><span class="system-icon">↗</span><b>Marketing</b><small>Demanda y clientes</small></div>
+  <div class="system-link"><i></i><i></i><i></i></div>
+  <div class="system-core"><span class="core-orbit"></span><span class="core-symbol">P</span><b>PRISMA</b><small>Interpreta relaciones</small></div>
+  <div class="system-link reverse"><i></i><i></i><i></i></div>
+  <div class="system-source finance"><span class="system-icon">⌁</span><b>Finanzas</b><small>Costos y rentabilidad</small></div>
+  <div class="system-bottom-link"><i></i><i></i><i></i></div>
+  <div class="system-source sustainability"><span class="system-icon">◌</span><b>Sustentabilidad</b><small>Recursos e impacto</small></div>
+ </div>
+ <div class="system-foot"><span>01 / DATOS</span><span>02 / RELACIONES</span><span>03 / DECISIONES</span></div>
+</div>
 </div></section>
 <section class="section" id="dimensiones"><div class="container">
 <div class="section-head reveal"><div><div class="eyebrow">02 / Tres dimensiones</div><h2>Tres perspectivas.<br>Una visión conectada.</h2></div><p>El valor aparece cuando cada área deja de analizarse de forma aislada y comienza a explicar lo que sucede en las demás.</p></div>
@@ -436,7 +519,9 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
  <linearGradient id="synapse"><stop stop-color="#398cff" stop-opacity=".1"/><stop offset=".5" stop-color="#65d9ee" stop-opacity=".8"/><stop offset="1" stop-color="#17b8ad" stop-opacity=".1"/></linearGradient>
 </defs>
 <circle cx="320" cy="280" r="220" fill="url(#networkCore)"/>
-<g id="network-edges"></g><g id="network-pulses"></g><g id="network-nodes"></g>
+<g class="network-orbits" fill="none" pointer-events="none"><circle cx="320" cy="280" r="238"/><ellipse cx="320" cy="280" rx="274" ry="156" transform="rotate(-28 320 280)"/><ellipse cx="320" cy="280" rx="274" ry="156" transform="rotate(48 320 280)"/></g>
+<g class="network-constellation" pointer-events="none"><path d="M154 130L320 62L493 143L475 411L320 493L143 390Z"/><path d="M154 130L475 411M493 143L143 390M320 62L320 493"/></g>
+<g id="network-edges"></g><g id="network-pulses"></g><g id="network-particles" pointer-events="none"></g><g id="network-nodes"></g>
 <g class="network-labels" pointer-events="none"><text x="320" y="534" text-anchor="middle">SISTEMA DE RELACIONES · PRISMA</text></g>
 </svg></div></div>
 <div class="constellation-copy reveal delay1"><div class="eyebrow">03 / Inteligencia conectada</div><h2>Los datos muestran qué sucede. Las conexiones revelan por qué.</h2><p>PRISMA busca relaciones entre indicadores para encontrar señales que podrían pasar desapercibidas al revisar cada área por separado.</p>
@@ -513,6 +598,12 @@ const networkNodes=[
 const extraIds=['clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion','clientes','inventario','margen','energia','reputacion'];
 extraIds.forEach((id,i)=>{const a=i*2.3999632297,rad=105+(i%4)*27;networkNodes.push({id:id+'-'+i,topic:id,x:320+Math.cos(a)*rad*1.42,y:280+Math.sin(a)*rad*.93,type:'signal',label:''})});
 const edges=new Set();
+// Moving signal particles travel across selected cross-area relationships.
+const particleLayer=$('#network-particles');
+[['M154 130 Q238 165 320 280 Q408 172 493 143',8.5,0],['M143 390 Q235 335 320 280 Q392 350 475 411',10.5,-3.2],['M320 62 Q285 170 320 280 Q360 390 320 493',9.5,-5.4],['M493 143 Q390 195 320 280 Q220 355 143 390',12,-7.5]].forEach(([path,dur,delay],i)=>{
+ const p=document.createElementNS(svgNS,'path');p.setAttribute('id','network-route-'+i);p.setAttribute('d',path);p.setAttribute('fill','none');p.setAttribute('stroke','none');particleLayer.appendChild(p);
+ const c=document.createElementNS(svgNS,'circle');c.setAttribute('r',i===0?'3.4':'2.6');c.setAttribute('class','network-particle p'+i);c.innerHTML='<animateMotion dur="'+dur+'s" begin="'+delay+'s" repeatCount="indefinite" rotate="auto"><mpath href="#network-route-'+i+'"/></animateMotion>';particleLayer.appendChild(c);
+});
 networkNodes.forEach((n,i)=>{
  const nearest=networkNodes.map((m,j)=>({j,d:Math.hypot(n.x-m.x,n.y-m.y)})).filter(v=>v.j!==i).sort((a,b)=>a.d-b.d).slice(0,i===0?11:3);
  nearest.forEach(v=>{const key=[Math.min(i,v.j),Math.max(i,v.j)].join('-');edges.add(key)});
