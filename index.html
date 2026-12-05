@@ -145,7 +145,7 @@ footer{border-top:1px solid rgba(180,210,255,.12);padding:28px max(6vw,24px);col
 .prism-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;animation:pf-breathe 7s ease-in-out infinite alternate}
 @keyframes pf-breathe{from{transform:scale(.985)}to{transform:scale(1.015)}}
 #prism-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;outline:none}
-.prism-wrap.webgl-ready .prism-fallback{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+.prism-wrap.webgl-ready .prism-fallback{opacity:.24;visibility:visible;transition:opacity .45s ease}
 .prism-wordmark{position:relative;margin-top:-5%;text-shadow:0 8px 35px rgba(35,130,220,.22)}
 .stage .data-field{z-index:4;pointer-events:none}
 .stage .prism-wrap{z-index:3}
@@ -213,6 +213,65 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 .hero-inner .stage{overflow:visible}
 #prism-canvas{overflow:visible}
 @media(max-width:640px){.hero-inner .stage{overflow:visible}.prism-wrap{max-width:100%!important}}
+
+/* PRISMA 03 + 04 — movimiento ambiental, respuesta e interacción */
+.constellation-visual{isolation:isolate}
+.constellation-visual:after{content:"";position:absolute;width:76%;aspect-ratio:1;border:1px solid rgba(169,201,235,.13);border-radius:50%;pointer-events:none;box-shadow:0 0 55px rgba(57,120,200,.08),inset 0 0 45px rgba(24,183,170,.045);animation:prisma-orbit-breathe 6s ease-in-out infinite}
+.node-map{z-index:1;filter:drop-shadow(0 12px 35px rgba(20,92,170,.12));animation:prisma-map-float 7s ease-in-out infinite}
+.node-map:before,.node-map:after{content:"";position:absolute;inset:7%;border:1px dashed rgba(169,201,235,.16);border-radius:50%;pointer-events:none}
+.node-map:before{animation:prisma-orbit-spin 42s linear infinite}
+.node-map:after{inset:17%;border-color:rgba(24,183,170,.16);animation:prisma-orbit-spin 28s linear infinite reverse}
+#neural-network{position:relative;z-index:1;overflow:visible}
+#network-edges .synapse{animation:prisma-edge-breathe 5s ease-in-out infinite}
+#network-edges .synapse:nth-child(3n){animation-delay:-1.7s}
+#network-pulses .synapse-pulse{stroke-dasharray:2 24;animation:neuralFlow 3.1s linear infinite;filter:drop-shadow(0 0 4px rgba(169,201,235,.55))}
+#network-nodes .neuron-halo{animation-duration:3.1s}
+#network-nodes .neuron:nth-child(3n) .neuron-halo{animation-delay:-1.2s}
+.insight{position:relative;overflow:hidden;transition:border-color .35s,transform .35s,background .35s}
+.insight:before{content:"";position:absolute;inset:-1px auto -1px -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(169,201,235,.09),transparent);transform:skewX(-18deg);animation:prisma-insight-sheen 7s ease-in-out infinite;pointer-events:none}
+.insight:hover{transform:translateY(-4px);border-color:rgba(24,183,170,.42);background:linear-gradient(135deg,rgba(57,120,200,.16),rgba(24,183,170,.055))}
+.insight>*{position:relative}
+.score-section .section-head:after{content:"";display:block;width:clamp(70px,12vw,150px);height:1px;margin-top:24px;background:linear-gradient(90deg,var(--logo-teal),var(--logo-blue),transparent);transform-origin:left;animation:prisma-line-grow 1.5s ease both}
+.scoreboard{position:relative;isolation:isolate;overflow:hidden;transition:border-color .4s,transform .4s}
+.scoreboard:before{content:"";position:absolute;z-index:-1;inset:-40%;background:conic-gradient(from 0deg,transparent 0 65%,rgba(57,120,200,.11),rgba(24,183,170,.1),transparent 78%);animation:prisma-score-aura 22s linear infinite}
+.scoreboard:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,rgba(169,201,235,.035) 48%,transparent 72%);background-size:220% 100%;animation:prisma-score-sheen 8s ease-in-out infinite}
+.scoreboard:hover{border-color:rgba(169,201,235,.3);transform:translateY(-3px)}
+.score-ring{filter:drop-shadow(0 0 18px rgba(57,120,200,.15))}
+.score-ring:before{content:"";position:absolute;inset:9%;border:1px solid rgba(169,201,235,.12);border-radius:50%;animation:prisma-ring-pulse 4s ease-in-out infinite}
+.score-ring .value{text-shadow:0 0 28px rgba(169,201,235,.2)}
+.metric{position:relative;overflow:hidden;transition:opacity .65s ease,transform .65s ease,border-color .35s,background .35s!important}
+.metric:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(90deg,transparent,rgba(169,201,235,.08),transparent);transform:skewX(-18deg);pointer-events:none}
+.scoreboard.animated .metric:after{animation:prisma-metric-sheen 4.8s ease-in-out infinite}
+.scoreboard.animated .metric:nth-child(2):after{animation-delay:.7s}
+.scoreboard.animated .metric:nth-child(3):after{animation-delay:1.4s}
+.scoreboard.animated .metric:nth-child(4):after{animation-delay:2.1s}
+.metric:hover{border-color:rgba(24,183,170,.32);background:rgba(255,255,255,.065)}
+.metric-bar{height:4px;background:rgba(169,201,235,.1);box-shadow:0 0 12px rgba(57,120,200,.08)}
+.metric-bar i{position:relative;background:linear-gradient(90deg,var(--logo-blue),var(--logo-light),var(--logo-teal),var(--logo-orange));background-size:200% 100%;animation:prisma-bar-flow 4s linear infinite}
+.metric-bar i:after{content:"";position:absolute;right:0;top:-2px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--logo-teal),0 0 18px var(--logo-blue)}
+.process-card{position:relative;overflow:hidden;transition:transform .45s var(--ease),border-color .35s,background .35s}
+.process-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--logo-blue),var(--logo-teal),var(--logo-orange));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.process-card:hover{transform:translateY(-8px);border-color:rgba(169,201,235,.28);background:linear-gradient(145deg,rgba(57,120,200,.1),rgba(255,255,255,.035))}
+.process-card:hover:before{transform:scaleX(1)}
+.process-card .number{transition:transform .4s,color .4s}
+.process-card:hover .number{transform:translateY(-4px);color:var(--logo-teal)}
+@keyframes prisma-map-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes prisma-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes prisma-orbit-breathe{0%,100%{transform:scale(.96);opacity:.42}50%{transform:scale(1.035);opacity:.9}}
+@keyframes prisma-edge-breathe{0%,100%{opacity:.48}50%{opacity:1}}
+@keyframes prisma-insight-sheen{0%,65%{left:-45%}100%{left:130%}}
+@keyframes prisma-line-grow{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@keyframes prisma-score-aura{to{transform:rotate(360deg)}}
+@keyframes prisma-score-sheen{0%,100%{background-position:120% 0}50%{background-position:-30% 0}}
+@keyframes prisma-ring-pulse{0%,100%{transform:scale(.94);opacity:.28}50%{transform:scale(1.06);opacity:.8}}
+@keyframes prisma-metric-sheen{0%,70%{left:-70%}100%{left:140%}}
+@keyframes prisma-bar-flow{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){
+ .constellation-visual:after,.node-map,.node-map:before,.node-map:after,#network-edges .synapse,
+ .insight:before,.score-section .section-head:after,.scoreboard:before,.scoreboard:after,
+ .score-ring:before,.metric:after,.metric-bar i{animation:none!important}
+ .process-card,.insight,.scoreboard{transition:none!important}
+}
 </style>
 </head>
 <body>
