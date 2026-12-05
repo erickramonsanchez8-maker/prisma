@@ -693,6 +693,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exam
    incomingGroup.children.forEach(o=>{o.material.opacity=(o===inHalo?.12:.88)*(1-p*.24)});
    if(!reduced){root.rotation.y=Math.sin(t*.4)*.012;root.rotation.x=Math.sin(t*.29)*.009}
    renderer.render(scene,camera);
+   if(fallback)fallback.classList.add('is-hidden');
    const idx=Math.min(3,Math.floor(p*4));if(caption&&caption.dataset.index!==String(idx)){caption.dataset.index=String(idx);caption.textContent=captions[idx]}
   };
   const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduced)render()};
