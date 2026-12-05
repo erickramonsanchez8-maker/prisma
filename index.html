@@ -504,6 +504,42 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 }
 </style>
 
+ 
+<style id="section-01-premium-rebuild">
+/* Section 01 — arquitectura editorial: tres dimensiones, una lectura conectada. */
+.thesis-architecture{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;margin-top:4px;padding:27px 32px 22px;border:1px solid rgba(169,201,235,.17);border-radius:26px;background:linear-gradient(128deg,rgba(16,34,65,.82),rgba(9,24,44,.78) 48%,rgba(10,36,43,.72));box-shadow:0 30px 85px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12)}
+.thesis-architecture:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 16% 42%,rgba(57,120,200,.15),transparent 35%),radial-gradient(ellipse at 84% 52%,rgba(24,183,170,.12),transparent 35%),linear-gradient(110deg,transparent 20%,rgba(255,255,255,.035) 48%,transparent 75%);pointer-events:none}
+.architecture-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8299b8;font:700 9px Manrope,sans-serif;letter-spacing:.2em}
+.architecture-top span:last-child{display:flex;align-items:center;gap:9px;color:#7bd9cf;font-size:8px}
+.architecture-top i{width:6px;height:6px;border-radius:50%;background:#48d3c2;box-shadow:0 0 12px #48d3c2;animation:architecture-pulse 2.8s ease-in-out infinite}
+.architecture-track{position:relative;height:25px;margin:23px 11.5% 0}
+.track-line,.track-progress{position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(169,201,235,.17)}
+.track-progress{right:auto;width:100%;background:linear-gradient(90deg,var(--logo-blue),var(--logo-teal),var(--logo-orange));transform:scaleX(.15);transform-origin:left;filter:drop-shadow(0 0 5px rgba(24,183,170,.6));animation:architecture-flow 7s ease-in-out infinite}
+.track-point{position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:#0d2038;border:1px solid #8fc9ee;box-shadow:0 0 0 4px rgba(57,120,200,.1),0 0 13px rgba(95,194,239,.35)}
+.point-a{left:0}.point-b{left:50%;transform:translateX(-50%);border-color:#5cdbce;box-shadow:0 0 0 4px rgba(24,183,170,.1),0 0 13px rgba(24,183,170,.45)}.point-c{right:0;border-color:#e9b45d;box-shadow:0 0 0 4px rgba(233,154,60,.1),0 0 13px rgba(233,154,60,.4)}
+.architecture-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.architecture-dimension{position:relative;min-width:0;padding:9px 28px 17px;border-left:1px solid rgba(169,201,235,.12);transition:background .35s,transform .35s}
+.architecture-dimension:first-child{border-left:0;padding-left:0}.architecture-dimension:last-child{padding-right:0}
+.architecture-dimension:hover{background:linear-gradient(180deg,rgba(255,255,255,.035),transparent);transform:translateY(-3px)}
+.architecture-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#7189a9;font:700 9px Manrope,sans-serif;letter-spacing:.16em}
+.architecture-meta span:first-child{font-size:11px;color:#b4c9e3}
+.architecture-dimension h3{font:500 clamp(24px,3vw,34px) Manrope,sans-serif;letter-spacing:-.055em;margin:19px 0 10px;color:#f2f7ff}
+.architecture-dimension p{max-width:310px;min-height:68px;margin:0;color:#9aacc5;font-size:13px;line-height:1.7}
+.architecture-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.architecture-tags span{padding:5px 9px;border:1px solid rgba(169,201,235,.13);border-radius:99px;color:#91a8c7;font-size:9px;letter-spacing:.02em;background:rgba(255,255,255,.025)}
+.marketing-dim h3{color:#c6e1ff}.finance-dim h3{color:#9de9df}.sustain-dim h3{color:#f1d19a}
+.marketing-dim .architecture-meta span:first-child{color:#8dbcf0}.finance-dim .architecture-meta span:first-child{color:#6edbd0}.sustain-dim .architecture-meta span:first-child{color:#eab66a}
+.architecture-bottom{display:flex;align-items:center;gap:14px;margin-top:21px;padding-top:17px;border-top:1px solid rgba(169,201,235,.12)}
+.architecture-mark{display:grid;place-items:center;flex:none;width:31px;height:31px;border:1px solid rgba(111,205,222,.38);border-radius:10px;background:linear-gradient(145deg,rgba(57,120,200,.28),rgba(24,183,170,.2));font:800 15px Manrope;color:#eafaff;box-shadow:0 0 22px rgba(24,183,170,.1)}
+.architecture-bottom p{margin:0;color:#93a9c6;font-size:11px;line-height:1.55}.architecture-bottom p b{color:#eaf3ff;font-weight:600}
+.architecture-coordinate{margin-left:auto;white-space:nowrap;color:#7189a8;font:700 8px Manrope;letter-spacing:.15em}.architecture-coordinate i{padding:0 4px;color:#5bd4c5;font-style:normal}
+@keyframes architecture-pulse{50%{opacity:.38;box-shadow:0 0 4px #48d3c2}}
+@keyframes architecture-flow{0%,100%{transform:scaleX(.15);opacity:.55}50%{transform:scaleX(1);opacity:1}}
+@media(max-width:900px){.thesis-architecture{padding:24px 22px 19px}.architecture-dimension{padding-inline:18px}.architecture-dimension p{min-height:88px}}
+@media(max-width:640px){.thesis-architecture{padding:20px 17px 17px;border-radius:21px}.architecture-top{font-size:8px;letter-spacing:.13em}.architecture-top span:last-child{font-size:7px}.architecture-track{margin:20px 9% 0}.architecture-grid{grid-template-columns:1fr;gap:0}.architecture-dimension,.architecture-dimension:first-child,.architecture-dimension:last-child{padding:16px 0 17px;border-left:0;border-top:1px solid rgba(169,201,235,.12)}.architecture-dimension:first-child{border-top:0}.architecture-dimension h3{font-size:27px;margin:10px 0 6px}.architecture-dimension p{max-width:100%;min-height:0;font-size:12px}.architecture-tags{margin-top:12px}.architecture-bottom{align-items:flex-start;gap:10px}.architecture-bottom p{font-size:10px}.architecture-coordinate{display:none}}
+@media(prefers-reduced-motion:reduce){.architecture-top i,.track-progress{animation:none!important;transform:scaleX(1)}}
+</style>
+
 </head>
 <body>
 <div class="noise"></div><div class="grid-bg"></div><div class="cursor-glow" id="glow"></div>
@@ -547,18 +583,15 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 <section class="section" id="enfoque"><div class="container thesis">
 <div class="thesis-heading reveal"><div class="eyebrow">01 / El enfoque PRISMA</div><h2>Una empresa no funciona por partes. <span>Sus decisiones tampoco deberían hacerlo.</span></h2><div class="thesis-index"><span>UNA VISIÓN INTEGRAL</span><i></i><span>01 — 03</span></div></div>
 <div class="thesis-copy reveal delay1"><div class="microline"></div><p>Una decisión comercial puede modificar los costos. Un cambio operativo puede transformar la rentabilidad. Una inversión puede abrir oportunidades o generar nuevos riesgos.</p><p>PRISMA analiza esas conexiones para comprender el negocio como un sistema: no solo qué está pasando, sino qué lo provoca y dónde actuar.</p><div class="thesis-proof"><span class="proof-mark">↗</span><span><b>De indicadores aislados</b><small>a decisiones con contexto.</small></span><span class="proof-line"></span><span class="proof-end">PRISMA</span></div></div>
-<div class="thesis-system reveal">
- <div class="system-head"><span>EL NEGOCIO COMO SISTEMA</span><span class="system-live"><i></i> CONEXIONES ACTIVAS</span></div>
- <div class="system-flow">
-  <div class="system-source"><span class="system-icon">↗</span><b>Marketing</b><small>Demanda y clientes</small></div>
-  <div class="system-link"><i></i><i></i><i></i></div>
-  <div class="system-core"><span class="core-orbit"></span><span class="core-symbol">P</span><b>PRISMA</b><small>Interpreta relaciones</small></div>
-  <div class="system-link reverse"><i></i><i></i><i></i></div>
-  <div class="system-source finance"><span class="system-icon">⌁</span><b>Finanzas</b><small>Costos y rentabilidad</small></div>
-  <div class="system-bottom-link"><i></i><i></i><i></i></div>
-  <div class="system-source sustainability"><span class="system-icon">◌</span><b>Sustentabilidad</b><small>Recursos e impacto</small></div>
+<div class="thesis-architecture reveal" aria-label="Las tres dimensiones conectadas de PRISMA">
+ <div class="architecture-top"><span>UNA VISIÓN. TRES DIMENSIONES.</span><span><i></i> SISTEMA INTERCONECTADO</span></div>
+ <div class="architecture-track" aria-hidden="true"><span class="track-line"></span><span class="track-progress"></span><i class="track-point point-a"></i><i class="track-point point-b"></i><i class="track-point point-c"></i></div>
+ <div class="architecture-grid">
+  <article class="architecture-dimension marketing-dim"><div class="architecture-meta"><span>01</span><span>EL MERCADO</span></div><h3>Marketing</h3><p>Entender la demanda, el cliente y las oportunidades que impulsan el crecimiento.</p><div class="architecture-tags"><span>Clientes</span><span>Ventas</span><span>Posicionamiento</span></div></article>
+  <article class="architecture-dimension finance-dim"><div class="architecture-meta"><span>02</span><span>EL VALOR</span></div><h3>Finanzas</h3><p>Medir el efecto de cada decisión sobre costos, liquidez y rentabilidad.</p><div class="architecture-tags"><span>Costos</span><span>Margen</span><span>Liquidez</span></div></article>
+  <article class="architecture-dimension sustain-dim"><div class="architecture-meta"><span>03</span><span>EL IMPACTO</span></div><h3>Sustentabilidad</h3><p>Reconocer cómo se utilizan los recursos y dónde existe margen para mejorar.</p><div class="architecture-tags"><span>Recursos</span><span>Eficiencia</span><span>Impacto</span></div></article>
  </div>
- <div class="system-foot"><span>01 / DATOS</span><span>02 / RELACIONES</span><span>03 / DECISIONES</span></div>
+ <div class="architecture-bottom"><span class="architecture-mark">P</span><p><b>PRISMA encuentra la relación.</b> Una decisión en un área puede cambiar el resultado de las otras.</p><span class="architecture-coordinate">MKT <i>↔</i> FIN <i>↔</i> ESG</span></div>
 </div>
 </div></section>
 <section class="section" id="dimensiones"><div class="container">
