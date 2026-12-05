@@ -294,6 +294,10 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 }
 </style>
 <style id="prisma-optic-hero-styles">
+ .optic-fallback{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;overflow:visible;opacity:.9}
+ .optic-fallback.is-hidden{opacity:0;transition:opacity .7s ease}
+ #prisma-optic-canvas{z-index:1}
+ 
 /* PRISMA — optical intelligence hero */
 .prisma-optic-hero{height:165svh!important;min-height:0!important;display:block!important;padding:0!important;overflow:clip!important;position:relative!important;background:radial-gradient(ellipse at 76% 48%,rgba(24,92,170,.15),transparent 43%),linear-gradient(115deg,#070d1d 0%,#081226 58%,#060b18 100%)!important}
 .prisma-optic-hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.22;background-image:linear-gradient(rgba(150,190,240,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,240,.035) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(90deg,transparent 8%,#000 65%,transparent)}
@@ -363,7 +367,27 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
 <div class="hero-foot">Marketing · Finanzas · Sustentabilidad</div>
 </div>
 <div class="optic-visual" aria-label="Un haz de luz atraviesa un cristal y se transforma en tres redes de información">
- <canvas id="prisma-optic-canvas" aria-hidden="true"></canvas>
+ <svg class="optic-fallback" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+     <linearGradient id="of-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9edff" stop-opacity=".08"/><stop offset=".48" stop-color="#8ebcff" stop-opacity=".24"/><stop offset="1" stop-color="#d9edff" stop-opacity=".04"/></linearGradient>
+     <linearGradient id="of-white"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#f4f8ff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <filter id="of-glow"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+     <path d="M25 325H335" stroke="#dcecff" stroke-width="13" opacity=".18" filter="url(#of-glow)"/>
+     <path d="M25 325H335" stroke="url(#of-white)" stroke-width="2.5"/>
+     <path d="M337 325L480 205L480 445Z" fill="url(#of-glass)" stroke="#d8eaff" stroke-opacity=".72" stroke-width="2"/>
+     <path d="M355 325L465 235M355 325L465 415" stroke="#c8e2ff" stroke-opacity=".3"/>
+     <path d="M480 325Q590 260 855 145" stroke="#3978c8" stroke-width="3"/>
+     <path d="M480 325H865" stroke="#18b7aa" stroke-width="3"/>
+     <path d="M480 325Q590 390 855 505" stroke="#e99a3c" stroke-width="3"/>
+     <g stroke-width="1" opacity=".55"><path d="M610 267L680 225L745 250L820 175M610 267L650 330L735 300L820 175M590 390L665 435L735 410L825 485M650 330L735 410M680 225L735 300L820 350"/></g>
+     <g fill="#3978c8" stroke="none"><circle cx="610" cy="267" r="5"/><circle cx="680" cy="225" r="4"/><circle cx="745" cy="250" r="5"/><circle cx="820" cy="175" r="6"/></g>
+     <g fill="#18b7aa" stroke="none"><circle cx="610" cy="325" r="5"/><circle cx="650" cy="330" r="4"/><circle cx="735" cy="300" r="5"/><circle cx="820" cy="350" r="6"/></g>
+     <g fill="#e99a3c" stroke="none"><circle cx="590" cy="390" r="5"/><circle cx="665" cy="435" r="4"/><circle cx="735" cy="410" r="5"/><circle cx="825" cy="485" r="6"/></g>
+    </g>
+   </svg>
+   <canvas id="prisma-optic-canvas" aria-hidden="true"></canvas>
  <div class="optic-label optic-label-in">UNA SOLA FUENTE <span>Información empresarial</span></div>
  <div class="optic-label optic-label-marketing"><i></i> MARKETING</div>
  <div class="optic-label optic-label-finance"><i></i> FINANZAS</div>
@@ -498,11 +522,14 @@ scoreObserver.observe(scoreboard);
 </script>
 
 
-<script type="module" id="prisma-optic-engine">
+<script type="importmap" id="prisma-three-importmap">
+ {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+ </script>
+ <script type="module" id="prisma-optic-engine">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
 (()=>{
- const canvas=document.getElementById('prisma-optic-canvas'),hero=document.querySelector('.prisma-optic-hero'),caption=document.getElementById('optic-caption-text');
+ const canvas=document.getElementById('prisma-optic-canvas'),hero=document.querySelector('.prisma-optic-hero'),caption=document.getElementById('optic-caption-text'),fallback=document.querySelector('.optic-fallback');
  if(!canvas||!hero)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let renderer,scene,camera,root,prismGroup,beamGroup,networkGroup,progress=0,raf=0;
@@ -671,7 +698,7 @@ import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/exam
   const onVisibility=()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduced)render()};
   document.addEventListener('visibilitychange',onVisibility);
   render();
- }catch(err){console.warn('PRISMA optical scene unavailable:',err);canvas.style.display='none';}
+ }catch(err){console.warn('PRISMA optical scene unavailable:',err);canvas.style.display='none';if(fallback)fallback.classList.remove('is-hidden');}
 })();
 </script>
 </body></html>
