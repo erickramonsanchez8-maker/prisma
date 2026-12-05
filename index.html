@@ -49,7 +49,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.055em;line-height:1.04;
 .chart-line{stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1)}
 .chart-area{opacity:0;transition:opacity 1.6s ease .5s}
 .chart-points circle{fill:#071426;stroke:#65d9ee;stroke-width:2.5;opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.hist-bars rect{fill:url(#salesLine);opacity:.8;transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--bar-i,0)*100ms)}
+.hist-bars rect{fill:url(#histBarsGradient);opacity:.8;transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--bar-i,0)*100ms)}
 .hist-bars rect:nth-child(1){--bar-i:0}.hist-bars rect:nth-child(2){--bar-i:1}.hist-bars rect:nth-child(3){--bar-i:2}.hist-bars rect:nth-child(4){--bar-i:3}.hist-bars rect:nth-child(5){--bar-i:4}.hist-bars rect:nth-child(6){--bar-i:5}
 .score-charts.animated .chart-line{stroke-dashoffset:0}
 .score-charts.animated .chart-area{opacity:1}
@@ -466,9 +466,10 @@ h1 em{background:linear-gradient(105deg,#f5f7ff 0%,var(--logo-light) 27%,var(--l
   <div class="chart-head"><div><small>DISTRIBUCIÓN DE INGRESOS</small><h3>Histograma de ventas</h3></div><span class="chart-period">6 RANGOS</span></div>
   <div class="chart-legend histogram-legend"><i></i> Frecuencia de operaciones <b>124 registros</b></div>
   <svg class="hist-chart" viewBox="0 0 620 250" role="img" aria-label="Histograma ilustrativo de frecuencia de operaciones por rango de venta">
+   <defs><linearGradient id="histBarsGradient" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#398cff"/><stop offset="1" stop-color="#55d6ed"/></linearGradient></defs>
    <g class="chart-grid"><path d="M54 28H596M54 76H596M54 124H596M54 172H596M54 220H596"/></g>
    <g class="chart-ylabels"><text x="42" y="32" text-anchor="end">40</text><text x="42" y="80" text-anchor="end">30</text><text x="42" y="128" text-anchor="end">20</text><text x="42" y="176" text-anchor="end">10</text><text x="42" y="224" text-anchor="end">0</text></g>
-   <g class="hist-bars"><rect x="65" y="176" width="78" height="44" rx="5"/><rect x="153" y="124" width="78" height="96" rx="5"/><rect x="241" y="76" width="78" height="144" rx="5"/><rect x="329" y="52" width="78" height="168" rx="5"/><rect x="417" y="100" width="78" height="120" rx="5"/><rect x="505" y="157" width="78" height="63" rx="5"/></g>
+   <g class="hist-bars"><rect x="60" y="176" width="88" height="44"/><rect x="148" y="124" width="88" height="96"/><rect x="236" y="76" width="88" height="144"/><rect x="324" y="52" width="88" height="168"/><rect x="412" y="100" width="88" height="120"/><rect x="500" y="157" width="88" height="63"/></g>
    <g class="chart-xlabels"><text x="104" y="242" text-anchor="middle">0–1k</text><text x="192" y="242" text-anchor="middle">1–2k</text><text x="280" y="242" text-anchor="middle">2–3k</text><text x="368" y="242" text-anchor="middle">3–4k</text><text x="456" y="242" text-anchor="middle">4–5k</text><text x="544" y="242" text-anchor="middle">5k+</text></g>
   </svg>
   <div class="chart-foot"><span>Rango de mayor frecuencia</span><strong>$3k – $4k</strong></div>
