@@ -744,7 +744,7 @@ img,svg,canvas,iframe{max-width:100%}
 
             <div class="top-actions">
                 <button class="btn-import" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">Modo oscuro</button>
-                <button class="btn-import" onclick="runIntelAnalysis()">Ejecutar análisis</button>
+                <button class="btn-import" id="prismaImportBtn" type="button" onclick="openImportModal()">Cargar Archivo PRISMA</button><button class="btn-import" id="runIntelBtn" onclick="runIntelAnalysis()">Ejecutar análisis</button>
                 <div class="status">
                     <span class="status-dot" id="statusDot"></span>
                     <span id="statusText">Modelo sintético activo</span>
